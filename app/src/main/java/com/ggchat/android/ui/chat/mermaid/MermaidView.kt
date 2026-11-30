@@ -126,6 +126,14 @@ internal fun MermaidDiagram(
     val heightDp = (screen.screenHeightDp * BOX_HEIGHT_RATIO).toInt().coerceIn(220, 520)
     val renderWidthDp = (screen.screenWidthDp * BOX_WIDTH_RATIO * RENDER_WIDTH_FACTOR).toInt()
     val renderHeightDp = (heightDp * RENDER_HEIGHT_FACTOR).toInt()
+    // 多进程 WebView：API<28 没有 setDataDirectorySuffix，低版本不渲染图（否则会崩在多进程 WebView 上）
+    if (!com.ggchat.android.util.WebViewProcess.canUseWebViewInMainProcess()) {
+        Box(modifier = modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+            Text("图表渲染需要 Android 9 及以上", fontSize = 13.sp, color = colors.textSecondary)
+        }
+        return
+    }
+
 
     var state by remember { mutableStateOf<MermaidState>(MermaidState.Loading) }
     var ready by remember(dark) { mutableStateOf(false) }
@@ -170,6 +178,7 @@ internal fun MermaidDiagram(
                 .height(renderHeightDp.dp)
                 .alpha(0f),
             factory = { ctx ->
+                com.ggchat.android.util.WebViewProcess.ensure()
                 WebView(ctx).apply {
                     // 官方 WebSettings 就是这几项（全 APK 三 dex 零调用
                     // useWideViewPort / loadWithOverviewMode / setInitialScale，见 docs/RE/mermaid）

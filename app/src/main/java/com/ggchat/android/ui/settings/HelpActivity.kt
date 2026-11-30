@@ -56,6 +56,8 @@ class HelpActivity : ComponentActivity() {
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // 多进程 WebView：本进程先隔离数据目录（否则 :web 进程活着时主进程一建 WebView 就崩）
+        com.ggchat.android.util.WebViewProcess.ensure()
         // 通用 WebView 页：默认帮助中心，也可由调用方指定标题与 URL（服务协议 5 个链接复用本页）
         val title = intent.getStringExtra(EXTRA_TITLE) ?: "帮助与反馈"
         // M681：只加载 http/https。聊天正文 / 引用 / 导入归档里的 URL 都可能带

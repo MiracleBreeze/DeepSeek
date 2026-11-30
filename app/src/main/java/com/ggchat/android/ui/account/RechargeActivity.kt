@@ -35,6 +35,8 @@ class RechargeActivity : Activity() {
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // 多进程 WebView：本进程先隔离数据目录（否则 :web 进程活着时主进程一建 WebView 就崩）
+        com.ggchat.android.util.WebViewProcess.ensure()
         val path = intent?.getStringExtra("path") ?: "/top_up"
         val isUsage = path.contains("usage")
         val desktop = intent?.getBooleanExtra("pc", !isUsage) == true

@@ -31,6 +31,8 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // 多进程 WebView：本进程先隔离数据目录（否则 :web 进程活着时主进程一建 WebView 就崩）
+        com.ggchat.android.util.WebViewProcess.ensure()
         settings = SettingsStore(this)
         // M545：老用户迁移 —— 已经有 Key / 预设 / 会话的人直接是「高级模式」且跳过首启向导
         settings.migrateAdvancedModeOnce(

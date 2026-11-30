@@ -41,6 +41,8 @@ class WebLoginActivity : Activity() {
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // 多进程 WebView：本进程先隔离数据目录（否则 :web 进程活着时主进程一建 WebView 就崩）
+        com.ggchat.android.util.WebViewProcess.ensure()
         // M648：只支持开放平台登录（官方 App 登录已整体移除）
         target = "platform"
         val title = "登录开放平台"
