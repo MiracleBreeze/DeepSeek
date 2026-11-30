@@ -29,6 +29,10 @@ Kotlin + Jetpack Compose 实现；对话走 DeepSeek 公开的 API，**需要你
 | 首页 | 对话（文档提问 + 深度思考） |
 |---|---|
 | <img src="docs/screenshots/home.png" width="300"> | <img src="docs/screenshots/chat.png" width="300"> |
+
+| 设置 | 个性化（聊天背景） |
+|---|---|
+| <img src="docs/screenshots/settings.png" width="300"> | <img src="docs/screenshots/personalize.png" width="300"> |
 ## 构建
 
 要求：
