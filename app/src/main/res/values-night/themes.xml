@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Dsgoog" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@drawable/splash_bg_dark</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <!-- M286：同浅色，关掉导航栏对比度遮罩，避免盖住免责行 -->
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:enforceNavigationBarContrast">false</item>
+        <!-- M284：与浅色一致，照官方把 accent 指向 @color/primary（夜间 #ff507bf2），
+             否则 EditText 光标在深色下仍是 Material 默认 teal。 -->
+        <item name="android:colorAccent">@color/primary</item>
+        <item name="android:colorControlActivated">@color/primary</item>
+        <item name="android:colorControlHighlight">@color/primary</item>
+        <item name="android:colorPrimary">@color/primary</item>
+    </style>
+</resources>

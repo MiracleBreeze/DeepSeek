@@ -1,0 +1,88 @@
+<!doctype html>
+<!--
+  M497：Mermaid 宿主页。
+
+  为什么要有这一页：官方 App 的 Mermaid 也是 WebView（assets/viewer.html + viewer.js + vendors.js），
+  viewer.html 把 body 背景写死成黑色、用 prefers-color-scheme 判主题。我们换成自己的宿主页：
+  - 背景透明，跟聊天页的代码块底色走；
+  - 主题由原生通过 query（dark=1/0）传入，覆盖 matchMedia，避免"系统深色 + 应用浅色"错配；
+  - 只保留官方 viewer.js 的渲染能力（window.JSBridge.requestRenderMermaid）。
+-->
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <!--
+    M498：按**设备宽度**排版（WebView 里 CSS px == dp），再由 fitMermaid() 用 SVG 的
+    width/height 属性等比缩到「一屏放得下」。不要改 width=880 —— 那会触发 WebView 的
+    overview 缩放，和 SVG 自身的缩放互相打架（真机踩过：图表被放大/裁切）。
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    /* M500：容器高度由原生固定（所有图表同一块区域），图表整体等比缩进容器并居中 */
+    html, body { margin: 0; padding: 0; background: transparent; height: 100%; }
+    body { display: flex; justify-content: center; align-items: center; min-height: 0; overflow: hidden; }
+    body > div { display: flex; justify-content: center; align-items: center; max-width: 100%; }
+    svg { max-width: 100%; max-height: 100%; width: auto; height: auto; display: block; }
+  </style>
+  <script>
+    (function () {
+      var dark = /(?:^|[?&])dark=1(?:&|$)/.test(location.search);
+      window.isAndroid = true;
+      window.isIOS = false;
+      function stub(matches) {
+        return {
+          matches: matches, media: '', onchange: null,
+          addEventListener: function () {}, removeEventListener: function () {},
+          addListener: function () {}, removeListener: function () {},
+          dispatchEvent: function () { return false; }
+        };
+      }
+      var original = window.matchMedia ? window.matchMedia.bind(window) : null;
+      window.matchMedia = function (query) {
+        if (/prefers-color-scheme\s*:\s*dark/i.test(query)) return stub(dark);
+        if (/prefers-color-scheme\s*:\s*light/i.test(query)) return stub(!dark);
+        return original ? original(query) : stub(false);
+      };
+      function load(src) {
+        var s = document.createElement('script');
+        s.src = src;
+        s.defer = true;
+        document.head.appendChild(s);
+      }
+      /**
+       * M498：把 SVG 等比缩到给定上限内（官方也是「整图缩进可视区」，不用往下翻）。
+       * 参数/返回都是 CSS px（本页按设备宽度排版，CSS px == dp）。
+       * 用 width/height 属性而不是 transform —— transform 会和 WebView 的视觉缩放打架。
+       */
+      window.fitMermaid = function (maxW, maxH) {
+        var s = document.querySelector('svg');
+        if (!s) return { w: 0, h: 0, scale: 1 };
+        s.removeAttribute('width');
+        s.removeAttribute('height');
+        s.style.width = '';
+        s.style.height = '';
+        var r = s.getBoundingClientRect();
+        if (!r.width || !r.height) return { w: 0, h: 0, scale: 1 };
+        var scale = Math.min(1, maxW / r.width, maxH / r.height);
+        var w = Math.floor(r.width * scale);
+        var h = Math.floor(r.height * scale);
+        s.setAttribute('width', String(w));
+        s.setAttribute('height', String(h));
+        s.style.width = w + 'px';
+        s.style.height = h + 'px';
+        s.style.maxWidth = 'none';
+        return { w: w, h: h, scale: scale };
+      };
+      /**
+       * M499：mermaid 本体在官方 bundle 里是 webpack 模块，**没有挂到 window**（`window.mermaid` 是 undefined），
+       * 所以没法从外部 initialize 改字号/间距 —— 比例只能靠 fitMermaid() 的缩放框来控制（见 MermaidView.kt）。
+       * 这里只留 fit 能力。
+       */
+      // 官方 bundle：vendors.js 里是 mermaid 本体，viewer.js 负责 render 与桥
+      load('vendors.js');
+      load('viewer.js');
+    })();
+  </script>
+</head>
+<body></body>
+</html>

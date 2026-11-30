@@ -1,0 +1,2073 @@
+event: ready
+data: {"request_message_id":5,"response_message_id":6,"model_type":"default"}
+
+event: update_session
+data: {"updated_at":1794764932.3041918}
+
+data: {"v":{"response":{"message_id":6,"parent_id":5,"model":"","role":"ASSISTANT","thinking_enabled":true,"ban_edit":false,"ban_regenerate":false,"status":"WIP","incomplete_message":null,"accumulated_token_usage":328,"feedback":null,"inserted_at":1794764932.2962768,"search_enabled":true,"fragments":[{"id":2,"type":"THINK","content":"用户","elapsed_secs":null,"references":[],"stage_id":1}],"conversation_mode":"DEFAULT","has_pending_fragment":false,"auto_continue":false,"search_triggered":true,"extra_search_providers":[]}}}
+
+data: {"p":"response/conversation_mode","v":"DEEP_SEARCH"}
+
+data: {"p":"response/fragments/-1/content","o":"APPEND","v":"想知道"}
+
+data: {"v":"“"}
+
+data: {"v":"智能"}
+
+data: {"v":"搜索"}
+
+data: {"v":"模式"}
+
+data: {"v":"”"}
+
+data: {"v":"是什么"}
+
+data: {"v":"。"}
+
+data: {"v":"结合"}
+
+data: {"v":"之前的"}
+
+data: {"v":"对话"}
+
+data: {"v":"，"}
+
+data: {"v":"他"}
+
+data: {"v":"先"}
+
+data: {"v":"问了"}
+
+data: {"v":"“"}
+
+data: {"v":"普通"}
+
+data: {"v":"模式"}
+
+data: {"v":"”，"}
+
+data: {"v":"又"}
+
+data: {"v":"问了"}
+
+data: {"v":"“"}
+
+data: {"v":"深度"}
+
+data: {"v":"思考"}
+
+data: {"v":"模式"}
+
+data: {"v":"”，"}
+
+data: {"v":"现在"}
+
+data: {"v":"问"}
+
+data: {"v":"“"}
+
+data: {"v":"智能"}
+
+data: {"v":"搜索"}
+
+data: {"v":"模式"}
+
+data: {"v":"”。"}
+
+data: {"v":"这"}
+
+data: {"v":"很可能"}
+
+data: {"v":"是在"}
+
+data: {"v":"问"}
+
+data: {"v":"AI"}
+
+data: {"v":"助手"}
+
+data: {"v":"（"}
+
+data: {"v":"比如"}
+
+data: {"v":"Deep"}
+
+data: {"v":"Se"}
+
+data: {"v":"ek"}
+
+data: {"v":"）"}
+
+data: {"v":"的不同"}
+
+data: {"v":"模式"}
+
+data: {"v":"。"}
+
+data: {"v":"我需要"}
+
+data: {"v":"解释"}
+
+data: {"v":"“"}
+
+data: {"v":"智能"}
+
+data: {"v":"搜索"}
+
+data: {"v":"模式"}
+
+data: {"v":"”"}
+
+data: {"v":"的概念"}
+
+data: {"v":"、"}
+
+data: {"v":"功能"}
+
+data: {"v":"、"}
+
+data: {"v":"适用"}
+
+data: {"v":"场景"}
+
+data: {"v":"，"}
+
+data: {"v":"并"}
+
+data: {"v":"可能"}
+
+data: {"v":"对比"}
+
+data: {"v":"普通"}
+
+data: {"v":"模式和"}
+
+data: {"v":"深度"}
+
+data: {"v":"思考"}
+
+data: {"v":"模式"}
+
+data: {"v":"。\n\n"}
+
+data: {"v":"为了"}
+
+data: {"v":"全面"}
+
+data: {"v":"获取"}
+
+data: {"v":"信息"}
+
+data: {"v":"，"}
+
+data: {"v":"我将"}
+
+data: {"v":"同时"}
+
+data: {"v":"进行"}
+
+data: {"v":"多项"}
+
+data: {"v":"搜索"}
+
+data: {"v":"，"}
+
+data: {"v":"以"}
+
+data: {"v":"覆盖"}
+
+data: {"v":"AI"}
+
+data: {"v":"智能"}
+
+data: {"v":"搜索"}
+
+data: {"v":"模式的"}
+
+data: {"v":"通用"}
+
+data: {"v":"概念"}
+
+data: {"v":"、"}
+
+data: {"v":"Deep"}
+
+data: {"v":"Se"}
+
+data: {"v":"ek"}
+
+data: {"v":"的"}
+
+data: {"v":"智能"}
+
+data: {"v":"搜索"}
+
+data: {"v":"模式"}
+
+data: {"v":"特性"}
+
+data: {"v":"，"}
+
+data: {"v":"以及"}
+
+data: {"v":"与其他"}
+
+data: {"v":"模式的"}
+
+data: {"v":"对比"}
+
+data: {"v":"。"}
+
+data: {"p":"response/fragments/-1/elapsed_secs","o":"SET","v":1.725351949}
+
+data: {"p":"response/has_pending_fragment","v":true}
+
+data: {"p":"response","o":"BATCH","v":[{"p":"fragments","v":[{"id":2,"type":"THINK","content":"用户想知道“智能搜索模式”是什么。结合之前的对话，他先问了“普通模式”，又问了“深度思考模式”，现在问“智能搜索模式”。这很可能是在问AI助手（比如DeepSeek）的不同模式。我需要解释“智能搜索模式”的概念、功能、适用场景，并可能对比普通模式和深度思考模式。\n\n为了全面获取信息，我将同时进行多项搜索，以覆盖AI智能搜索模式的通用概念、DeepSeek的智能搜索模式特性，以及与其他模式的对比。","elapsed_secs":1.725351949,"references":[],"stage_id":1},{"id":3,"type":"TOOL_SEARCH","status":"WIP","content":null,"queries":[{"query":"AI 智能搜索模式 是什么"},{"query":"DeepSeek 智能搜索模式 功能"},{"query":"智能搜索模式 普通模式 深度思考 区别"}],"results":[],"stage_id":1}]},{"p":"has_pending_fragment","v":false}]}
+
+data: {"p":"response/fragments/-1/results","o":"SET","v":[{"url":"https://baike.baidu.com/item/AIMode/65463498?bst=1793731199.5517ed031988ed04&svcp_stk=1_L6J-RIBYUu7thXopVZiqRCU3hGRckvzlov5xKcZR6zUwRt51aikK1h-cRF1aSNE2TsOEgOeGFfr85YV_axrrpEj25CopjrRsJB7J9UlXTpCUmZqrocEZt7WkH5oBKRTA0Bf5askByuUAJMz9g42Hq82GxKevubxVNLH1_d9ZrLQ%3D#1","title":"AIMode - 人工智能搜索模式","snippet":"该模式作为谷歌搜索的一个独立选项，由Gemini AI模型（如Gemini 2.0/2.5）驱动，它允许用户提出更复杂、更长的查询，通过自然语言交互获取由AI生成的整合性答案，并支持多轮对话与多模态输入 [2-3] [9] [11-12]。","cite_index":null,"published_at":1791907200.0,"site_icon":"https://cdn.deepseek.com/site-icons/baidu.com","site_name":"百度百科","query_indexes":[0],"provider":null},{"url":"https://ai.zhiding.cn/2026/0525/3188087.shtml#1","title":"谷歌搜索正在发生本质性变革：新形态全面解析","snippet":"AI摘要是谷歌搜索中自动生成的简短答案，而AI模式更像是一个对话式的AI助手。在新版体验中，AI摘要可以无缝衔接到AI模式，用户可以在获得初步答案后继续追问，与AI展开多轮对话，直到获得满意的结果，而不再只是被动接收单次生成的答案。","cite_index":null,"published_at":1779638400.0,"site_icon":"https://cdn.deepseek.com/site-icons/zhiding.cn","site_name":"至顶网","query_indexes":[0],"provider":null},{"url":"https://www.racunalniske-novice.com/zh/%e8%b0%b7%e6%ad%8c%e6%90%9c%e7%b4%a2%e6%ad%a3%e5%9c%a8%e5%8f%91%e7%94%9f%e5%8f%98%e5%8c%96/","title":"谷歌搜索正在发生变化","snippet":"对于自然语言表达的问题，用户会更频繁地看到人工智能生成的答案摘要，即“AI概览”。 另一个重要的变化是AI概览和AI模式之间的切换。如果用户在概览中提出后续问题 ... 用户也可以通过在搜索框中附加文档、照片、视频或Chrome标签页直接跳转到AI模式。","cite_index":null,"published_at":1779206400.0,"site_icon":"https://cdn.deepseek.com/site-icons/racunalniske-novice.com","site_name":"Računalniške novice","query_indexes":[0],"provider":null},{"url":"https://bizit.pcmarket.com.hk/google-io-2026-search-revolution-ai-mode-information-agents-gemini-35-flash/","title":"【Google I/O 2026】Google Search 迎來 25 年最大革新 代理式搜尋開創主動智能時代","snippet":"超越傳統自動完成，它加入 AI 驅動的智慧建議，能預測用戶意圖、精煉問題，並支援多模態輸入——包括文字、圖像、影片、檔案，甚至 Chrome 分頁 ... 用戶可在 AI Overviews 中直接追問...","cite_index":null,"published_at":1779206400.0,"site_icon":"https://cdn.deepseek.com/site-icons/pcmarket.com.hk","site_name":"電腦廣場","query_indexes":[0],"provider":null},{"url":"https://www.exmoo.com/article/260411.html","title":"Google搜尋全面AI化 推智慧搜尋框與「資訊代理」功能","snippet":"Google在GoogleI/O2026開發者大會上，大幅展示旗下搜尋服務的AI化轉型方向，宣布正式把全球AI模式（AIMode）預設模型升級為最新Gemini3.5Flash，同時推出被形容為「25年來最大改版」的Google搜尋框更新，進一步把搜尋從傳統關鍵字工具，推向具備推理、代理與長期任務管理能力的AI平台。","cite_index":null,"published_at":1779379200.0,"site_icon":"https://cdn.deepseek.com/site-icons/exmoo.com","site_name":"Exmoo","query_indexes":[0],"provider":null},{"url":"https://qazinform.com/news/google-unveils-biggest-search-overhaul-in-more-than-25-years-28bb4b#1","title":"Google unveils biggest Search overhaul in more than 25 years - Google unveils biggest Search overhaul in more than 25 years","snippet":"The redesigned interface allows users to submit longer and more detailed questions using text, images, videos, files and even Chrome tabs. The company said the ... Google is also introducing what it calls “Search agents,” AI systems designed to monitor information continuously in the background. The agents will scan websites...","cite_index":null,"published_at":1779206400.0,"site_icon":"https://cdn.deepseek.com/site-icons/qazinform.com","site_name":"qazinform.com","query_indexes":[0],"provider":null},{"url":"https://m.163.com/dy/article/KTCNJSAJ0511BLFD.html?spss=adap_pc&referFrom=","title":"Google在AI时代重塑搜索框：Gemini 3.5加持 搜索进入智能对话新阶段","snippet":"新版搜索不仅由 AI 驱动，还以最新发布的 Gemini 3.5 Flash 模型为核心，为全球用户提供全新的搜索体验 ... 它会主动预测用户意图，并通过 AI 驱动的智能建议协助用户完善提问，功能远不止以往的自动补全那样简单。","cite_index":null,"published_at":1779206400.0,"site_icon":"https://cdn.deepseek.com/site-icons/163.com","site_name":"手机网易网","query_indexes":[0],"provider":null},{"url":"https://api-docs.deepseek.com/updates/","title":"Change Log | DeepSeek API Docs","snippet":"DeepSeek Search is an AI-native general-purpose search engine that indexes hundreds of billions of web pages, supports multilingual search ... It filters SEO spam, GEO manipulation, and low-quality AIGC through strict detection mechanisms, ensuring authoritative and trustworthy information for users and LLMs. For usage details...","cite_index":null,"published_at":1794499200.0,"site_icon":"https://cdn.deepseek.com/site-icons/deepseek.com","site_name":"DeepSeek","query_indexes":[0],"provider":null},{"url":"https://api-docs.deepseek.com/zh-cn/news/news261113/","title":"DeepSeek 发布全家桶应用 API | DeepSeek API Docs","snippet":"联网搜索：在非思考模式下，打开deepseek_web_search 工具后，模型可根据提问自动发起网页或图片搜索并附引用作答； - 深度思考搜索：在思考模式下，打开deepseek_web_search 工具后，模型可在多步推理中自主联网搜索与阅读链接...","cite_index":null,"published_at":1794499200.0,"site_icon":"https://cdn.deepseek.com/site-icons/deepseek.com","site_name":"DeepSeek","query_indexes":[0],"provider":null},{"url":"https://ai.zol.com.cn/1272/12726822.html","title":"DeepSeek正式开放全功能API：集成搜索、文件处理、语音交互与安全管控","snippet":"联网搜索：在常规对话模式下启用deepseek_web_search工具，模型可依据用户提问自动执行网页或图片检索，并在回答中附带引用来源； 深度思考搜索：切换至思考模式后启用同一工具，模型将自主规划多步推理路径，在过程中动态发起搜索、阅读网页、交叉验证信息，实现更深层的问题求解...","cite_index":null,"published_at":1794585600.0,"site_icon":"https://cdn.deepseek.com/site-icons/zol.com.cn","site_name":"中关村在线","query_indexes":[0],"provider":null},{"url":"https://api-docs.deepseek.com/zh-cn/guides/web_tools.md","title":"","snippet":"[联网搜索](#web-search) | 声明 `deepseek_web_search`，关闭思考 | 模型根据提问自动发起搜索，并附引用作答","cite_index":null,"published_at":null,"site_icon":"https://cdn.deepseek.com/site-icons/deepseek.com","site_name":"DeepSeek","query_indexes":[0],"provider":null},{"url":"https://www.chinaz.com/ainews/26907.shtml#1","title":"DeepSeek 推出专家模式，智能搜索再升级 - DeepSeek 推出专家模式，智能搜索再升级","snippet":"“快速模式” 专为日常对话设计，具备即时响应的能力，并支持识别图片和文件中的文字，便于用户快速获取信息。而 “专家模式” 则专注于解决复杂的问题，支持更深入的思考和智能搜索。尽管当前此模式不支持文件上传及多模态功能...","cite_index":null,"published_at":1775577600.0,"site_icon":"https://cdn.deepseek.com/site-icons/chinaz.com","site_name":"CHINAZ","query_indexes":[0],"provider":null},{"url":"https://deepseek-fr.ai/guide/deepseek-web-search/#1","title":"Recherche web avec DeepSeek : mode d’emploi et sources - Aucun résultat","snippet":"La recherche web avec DeepSeek permet de rechercher des informations sur Internet pour répondre à une question, plutôt que de s’appuyer uniquement sur les connaissances du modèle. ... Search et DeepThink ne remplissent pas le même rôle : la recherche récupère des informations externes, tandis que le raisonnement aide le modèle à traiter une tâche. ... Son annonce officielle de l’application présente également la recherche web","cite_index":null,"published_at":1793376000.0,"site_icon":"https://cdn.deepseek.com/site-icons/deepseek-fr.ai","site_name":"DeepSeek en Français","query_indexes":[0],"provider":null},{"url":"https://tech.ifeng.com/c/8y1pujRn4tY","title":"DeepSeek发布全家桶应用API：开发者将能1:1复刻完整DeepSeek App","snippet":"联网搜索：在非思考模式下，打开 deepseek_web_search 工具后，模型可根据提问自动发起网页或图片搜索并附引用作答； 深度思考搜索：在思考模式下，打开 deepseek_web_search 工具后，模型可在多步推理中自主联网搜索与阅读链接...","cite_index":null,"published_at":1794499200.0,"site_icon":"https://cdn.deepseek.com/site-icons/ifeng.com","site_name":"凤凰网科技","query_indexes":[0],"provider":null},{"url":"https://deepseek.fr/deepseek-search-api/","title":"DeepSeek Search : moteur maison et API Search testés - DeepSeek","snippet":"grâce à une API Search et une API Fetch, les programmes et les agents IA peuvent désormais effectuer des recherches sur le Web et récupérer des pages sous forme de texte. ... Search renvoie des résultats de recherche, Fetch convertit une page Web en texte (Markdown).","cite_index":null,"published_at":1793030400.0,"site_icon":"https://cdn.deepseek.com/site-icons/deepseek.fr","site_name":"DeepSeek","query_indexes":[0],"provider":null},{"url":"https://ngabbs.com/read.php?page=1&tid=43269724&rand=900","title":"deepseek这三个模式有什么区别吗？","snippet":"普通模式，效率最快的，但信息可信度是最差的，因为老是把剧情人物和关键点搞混，因为当时不懂这些还把它混淆的数据加了进来，成为了我卡里的屎山代码。","cite_index":null,"published_at":null,"site_icon":"https://cdn.deepseek.com/site-icons/ngabbs.com","site_name":"NGA玩家社区","query_indexes":[0],"provider":null},{"url":"https://mundobytes.com/zh-CN/Copilot-%E7%9A%84%E5%BF%AB%E9%80%9F%E5%93%8D%E5%BA%94%E6%A8%A1%E5%BC%8F%E3%80%81%E6%B7%B1%E5%BA%A6%E6%80%9D%E8%80%83%E6%A8%A1%E5%BC%8F%E3%80%81%E5%AD%A6%E4%B9%A0%E6%A8%A1%E5%BC%8F%E5%92%8C%E6%90%9C%E7%B4%A2%E6%A8%A1%E5%BC%8F%E5%88%86%E5%88%AB%E7%94%A8%E4%BA%8E%E4%BB%80%E4%B9%88%E7%94%A8%E9%80%94%EF%BC%9F/#1","title":"快速响应、深入思考、学习和搜索分别有什么作用？ - Copilot 的快速响应模式、深度思考模式、学习模式和搜索模式分别用于什么用途？","snippet":"“学习与探索”和“智能搜索”的功能 ... - 深入思考（深度推理）： 形成更周全的回答需要更长的时间（最多几秒钟） ... - 在“深入思考”和“智能思考”模式下，副驾驶可能需要更长的时间来进行推理。 在此期间 ... “深度思考”是 Copilot 的深思熟虑推理模式。它的目标是超越表面现象...","cite_index":null,"published_at":1763395200.0,"site_icon":"https://cdn.deepseek.com/site-icons/mundobytes.com","site_name":"Mundobytes","query_indexes":[0],"provider":null},{"url":"https://book.qq.com/book-read/56107431/9","title":"DeepSeek实操应用大全","snippet":"除了普通的提问模式，在DeepSeek中还有“深度思考”与“联网搜索”两种拓展模式可供用户使用 ... 基础的提问模式使用的是基础模型，它的特点是高效便捷，回答的内容高度依赖于我们所提的问题，适用于绝大多数的任务。 而深度思考模式所用的则是推理模型，适用于复杂推理和深度分析任务。这一模式所给出的回答是发散式的...","cite_index":null,"published_at":1756915200.0,"site_icon":"https://cdn.deepseek.com/site-icons/qq.com","site_name":"QQ阅读","query_indexes":[0],"provider":null},{"url":"https://docs.thoughtspot.com/cloud/26.11.0.cl/spotter-research-mode","title":"Search and Deep analysis modes :: ThoughtSpot Documentation","snippet":"Both modes utilize the same agentic tool calls— such as executing Python code ... or searching unstructured apps like Slack– but they differ fundamentally in their reasoning and prompt complexity. ... Designed for high-frequency, quick insights. ... If Search mode is a high-speed calculator that gives you the right sum instantly, Deep analysis mode is the mathematician who shows the entire proof...","cite_index":null,"published_at":null,"site_icon":"https://cdn.deepseek.com/site-icons/thoughtspot.com","site_name":"ThoughtSpot","query_indexes":[0],"provider":null},{"url":"https://mundobytes.com/zh-TW/Copilot-%E7%9A%84%E5%BF%AB%E9%80%9F%E5%8F%8D%E6%87%89%E6%A8%A1%E5%BC%8F%E3%80%81%E6%B7%B1%E5%BA%A6%E6%80%9D%E8%80%83%E6%A8%A1%E5%BC%8F%E3%80%81%E5%AD%B8%E7%BF%92%E6%A8%A1%E5%BC%8F%E5%92%8C%E6%90%9C%E5%B0%8B%E6%A8%A1%E5%BC%8F%E5%88%86%E5%88%A5%E7%94%A8%E6%96%BC%E4%BD%95%E7%A8%AE%E7%94%A8%E9%80%94%EF%BC%9F/#content#1","title":"快速反應、深入思考、學習和搜尋分別有什麼作用？ - Copilot 的快速反應模式、深度思考模式、學習模式和搜尋模式分別用於何種用途？","snippet":"的快速反應模式、深度思考模式、學習模式和搜尋模式分別用於何種用途 ... - 快速響應： 非常適合即時、簡單的查詢。速度至關重要 ... - 深入思考（深度推理）： 形成更周全的回答需要更長的時間（最多幾秒鐘） ... - 智能（智慧）： 他使用 GPT-5 模型 ... 「深入思考」是 Copilot 的深思熟慮推理模式。 他們的使命是超越表面現象...","cite_index":null,"published_at":1763395200.0,"site_icon":"https://cdn.deepseek.com/site-icons/mundobytes.com","site_name":"Mundobytes","query_indexes":[0],"provider":null},{"url":"https://book.qq.com/book-read/59897488/32","title":"DeepSeek助力短视频创作拍摄、剪辑、调色与特效制作（剪映+Premiere·全彩微课版）","snippet":"· 深度思考（R1）：适用于复杂推理、代码开发、数学问题等需要深度分析思考的场景。该模式逻辑性强、思维链完整，但响应速度相对较慢。 · 联网搜索：适用于查询最新信息...","cite_index":null,"published_at":1784044800.0,"site_icon":"https://cdn.deepseek.com/site-icons/qq.com","site_name":"QQ阅读","query_indexes":[0],"provider":null}]}
+
+data: {"p":"response/fragments/-1","o":"BATCH","v":[{"p":"status","v":"FINISHED"},{"p":"content","v":"搜索到 21 个网页"}]}
+
+data: {"p":"response/has_pending_fragment","o":"SET","v":true}
+
+data: {"p":"response","o":"BATCH","v":[{"p":"fragments","v":[{"id":2,"type":"THINK","content":"用户想知道“智能搜索模式”是什么。结合之前的对话，他先问了“普通模式”，又问了“深度思考模式”，现在问“智能搜索模式”。这很可能是在问AI助手（比如DeepSeek）的不同模式。我需要解释“智能搜索模式”的概念、功能、适用场景，并可能对比普通模式和深度思考模式。\n\n为了全面获取信息，我将同时进行多项搜索，以覆盖AI智能搜索模式的通用概念、DeepSeek的智能搜索模式特性，以及与其他模式的对比。","elapsed_secs":1.725351949,"references":[],"stage_id":1},{"id":3,"type":"TOOL_SEARCH","status":"FINISHED","content":"搜索到 21 个网页","queries":[{"query":"AI 智能搜索模式 是什么"},{"query":"DeepSeek 智能搜索模式 功能"},{"query":"智能搜索模式 普通模式 深度思考 区别"}],"results":[{"url":"https://baike.baidu.com/item/AIMode/65463498?bst=1793731199.5517ed031988ed04&svcp_stk=1_L6J-RIBYUu7thXopVZiqRCU3hGRckvzlov5xKcZR6zUwRt51aikK1h-cRF1aSNE2TsOEgOeGFfr85YV_axrrpEj25CopjrRsJB7J9UlXTpCUmZqrocEZt7WkH5oBKRTA0Bf5askByuUAJMz9g42Hq82GxKevubxVNLH1_d9ZrLQ%3D#1","title":"AIMode - 人工智能搜索模式","snippet":"该模式作为谷歌搜索的一个独立选项，由Gemini AI模型（如Gemini 2.0/2.5）驱动，它允许用户提出更复杂、更长的查询，通过自然语言交互获取由AI生成的整合性答案，并支持多轮对话与多模态输入 [2-3] [9] [11-12]。","cite_index":null,"published_at":1791907200.0,"site_icon":"https://cdn.deepseek.com/site-icons/baidu.com","site_name":"百度百科","query_indexes":[0],"provider":null},{"url":"https://ai.zhiding.cn/2026/0525/3188087.shtml#1","title":"谷歌搜索正在发生本质性变革：新形态全面解析","snippet":"AI摘要是谷歌搜索中自动生成的简短答案，而AI模式更像是一个对话式的AI助手。在新版体验中，AI摘要可以无缝衔接到AI模式，用户可以在获得初步答案后继续追问，与AI展开多轮对话，直到获得满意的结果，而不再只是被动接收单次生成的答案。","cite_index":null,"published_at":1779638400.0,"site_icon":"https://cdn.deepseek.com/site-icons/zhiding.cn","site_name":"至顶网","query_indexes":[0],"provider":null},{"url":"https://www.racunalniske-novice.com/zh/%e8%b0%b7%e6%ad%8c%e6%90%9c%e7%b4%a2%e6%ad%a3%e5%9c%a8%e5%8f%91%e7%94%9f%e5%8f%98%e5%8c%96/","title":"谷歌搜索正在发生变化","snippet":"对于自然语言表达的问题，用户会更频繁地看到人工智能生成的答案摘要，即“AI概览”。 另一个重要的变化是AI概览和AI模式之间的切换。如果用户在概览中提出后续问题 ... 用户也可以通过在搜索框中附加文档、照片、视频或Chrome标签页直接跳转到AI模式。","cite_index":null,"published_at":1779206400.0,"site_icon":"https://cdn.deepseek.com/site-icons/racunalniske-novice.com","site_name":"Računalniške novice","query_indexes":[0],"provider":null},{"url":"https://bizit.pcmarket.com.hk/google-io-2026-search-revolution-ai-mode-information-agents-gemini-35-flash/","title":"【Google I/O 2026】Google Search 迎來 25 年最大革新 代理式搜尋開創主動智能時代","snippet":"超越傳統自動完成，它加入 AI 驅動的智慧建議，能預測用戶意圖、精煉問題，並支援多模態輸入——包括文字、圖像、影片、檔案，甚至 Chrome 分頁 ... 用戶可在 AI Overviews 中直接追問...","cite_index":null,"published_at":1779206400.0,"site_icon":"https://cdn.deepseek.com/site-icons/pcmarket.com.hk","site_name":"電腦廣場","query_indexes":[0],"provider":null},{"url":"https://www.exmoo.com/article/260411.html","title":"Google搜尋全面AI化 推智慧搜尋框與「資訊代理」功能","snippet":"Google在GoogleI/O2026開發者大會上，大幅展示旗下搜尋服務的AI化轉型方向，宣布正式把全球AI模式（AIMode）預設模型升級為最新Gemini3.5Flash，同時推出被形容為「25年來最大改版」的Google搜尋框更新，進一步把搜尋從傳統關鍵字工具，推向具備推理、代理與長期任務管理能力的AI平台。","cite_index":null,"published_at":1779379200.0,"site_icon":"https://cdn.deepseek.com/site-icons/exmoo.com","site_name":"Exmoo","query_indexes":[0],"provider":null},{"url":"https://qazinform.com/news/google-unveils-biggest-search-overhaul-in-more-than-25-years-28bb4b#1","title":"Google unveils biggest Search overhaul in more than 25 years - Google unveils biggest Search overhaul in more than 25 years","snippet":"The redesigned interface allows users to submit longer and more detailed questions using text, images, videos, files and even Chrome tabs. The company said the ... Google is also introducing what it calls “Search agents,” AI systems designed to monitor information continuously in the background. The agents will scan websites...","cite_index":null,"published_at":1779206400.0,"site_icon":"https://cdn.deepseek.com/site-icons/qazinform.com","site_name":"qazinform.com","query_indexes":[0],"provider":null},{"url":"https://m.163.com/dy/article/KTCNJSAJ0511BLFD.html?spss=adap_pc&referFrom=","title":"Google在AI时代重塑搜索框：Gemini 3.5加持 搜索进入智能对话新阶段","snippet":"新版搜索不仅由 AI 驱动，还以最新发布的 Gemini 3.5 Flash 模型为核心，为全球用户提供全新的搜索体验 ... 它会主动预测用户意图，并通过 AI 驱动的智能建议协助用户完善提问，功能远不止以往的自动补全那样简单。","cite_index":null,"published_at":1779206400.0,"site_icon":"https://cdn.deepseek.com/site-icons/163.com","site_name":"手机网易网","query_indexes":[0],"provider":null},{"url":"https://api-docs.deepseek.com/updates/","title":"Change Log | DeepSeek API Docs","snippet":"DeepSeek Search is an AI-native general-purpose search engine that indexes hundreds of billions of web pages, supports multilingual search ... It filters SEO spam, GEO manipulation, and low-quality AIGC through strict detection mechanisms, ensuring authoritative and trustworthy information for users and LLMs. For usage details...","cite_index":null,"published_at":1794499200.0,"site_icon":"https://cdn.deepseek.com/site-icons/deepseek.com","site_name":"DeepSeek","query_indexes":[0],"provider":null},{"url":"https://api-docs.deepseek.com/zh-cn/news/news261113/","title":"DeepSeek 发布全家桶应用 API | DeepSeek API Docs","snippet":"联网搜索：在非思考模式下，打开deepseek_web_search 工具后，模型可根据提问自动发起网页或图片搜索并附引用作答； - 深度思考搜索：在思考模式下，打开deepseek_web_search 工具后，模型可在多步推理中自主联网搜索与阅读链接...","cite_index":null,"published_at":1794499200.0,"site_icon":"https://cdn.deepseek.com/site-icons/deepseek.com","site_name":"DeepSeek","query_indexes":[0],"provider":null},{"url":"https://ai.zol.com.cn/1272/12726822.html","title":"DeepSeek正式开放全功能API：集成搜索、文件处理、语音交互与安全管控","snippet":"联网搜索：在常规对话模式下启用deepseek_web_search工具，模型可依据用户提问自动执行网页或图片检索，并在回答中附带引用来源； 深度思考搜索：切换至思考模式后启用同一工具，模型将自主规划多步推理路径，在过程中动态发起搜索、阅读网页、交叉验证信息，实现更深层的问题求解...","cite_index":null,"published_at":1794585600.0,"site_icon":"https://cdn.deepseek.com/site-icons/zol.com.cn","site_name":"中关村在线","query_indexes":[0],"provider":null},{"url":"https://api-docs.deepseek.com/zh-cn/guides/web_tools.md","title":"","snippet":"[联网搜索](#web-search) | 声明 `deepseek_web_search`，关闭思考 | 模型根据提问自动发起搜索，并附引用作答","cite_index":null,"published_at":null,"site_icon":"https://cdn.deepseek.com/site-icons/deepseek.com","site_name":"DeepSeek","query_indexes":[0],"provider":null},{"url":"https://www.chinaz.com/ainews/26907.shtml#1","title":"DeepSeek 推出专家模式，智能搜索再升级 - DeepSeek 推出专家模式，智能搜索再升级","snippet":"“快速模式” 专为日常对话设计，具备即时响应的能力，并支持识别图片和文件中的文字，便于用户快速获取信息。而 “专家模式” 则专注于解决复杂的问题，支持更深入的思考和智能搜索。尽管当前此模式不支持文件上传及多模态功能...","cite_index":null,"published_at":1775577600.0,"site_icon":"https://cdn.deepseek.com/site-icons/chinaz.com","site_name":"CHINAZ","query_indexes":[0],"provider":null},{"url":"https://deepseek-fr.ai/guide/deepseek-web-search/#1","title":"Recherche web avec DeepSeek : mode d’emploi et sources - Aucun résultat","snippet":"La recherche web avec DeepSeek permet de rechercher des informations sur Internet pour répondre à une question, plutôt que de s’appuyer uniquement sur les connaissances du modèle. ... Search et DeepThink ne remplissent pas le même rôle : la recherche récupère des informations externes, tandis que le raisonnement aide le modèle à traiter une tâche. ... Son annonce officielle de l’application présente également la recherche web","cite_index":null,"published_at":1793376000.0,"site_icon":"https://cdn.deepseek.com/site-icons/deepseek-fr.ai","site_name":"DeepSeek en Français","query_indexes":[0],"provider":null},{"url":"https://tech.ifeng.com/c/8y1pujRn4tY","title":"DeepSeek发布全家桶应用API：开发者将能1:1复刻完整DeepSeek App","snippet":"联网搜索：在非思考模式下，打开 deepseek_web_search 工具后，模型可根据提问自动发起网页或图片搜索并附引用作答； 深度思考搜索：在思考模式下，打开 deepseek_web_search 工具后，模型可在多步推理中自主联网搜索与阅读链接...","cite_index":null,"published_at":1794499200.0,"site_icon":"https://cdn.deepseek.com/site-icons/ifeng.com","site_name":"凤凰网科技","query_indexes":[0],"provider":null},{"url":"https://deepseek.fr/deepseek-search-api/","title":"DeepSeek Search : moteur maison et API Search testés - DeepSeek","snippet":"grâce à une API Search et une API Fetch, les programmes et les agents IA peuvent désormais effectuer des recherches sur le Web et récupérer des pages sous forme de texte. ... Search renvoie des résultats de recherche, Fetch convertit une page Web en texte (Markdown).","cite_index":null,"published_at":1793030400.0,"site_icon":"https://cdn.deepseek.com/site-icons/deepseek.fr","site_name":"DeepSeek","query_indexes":[0],"provider":null},{"url":"https://ngabbs.com/read.php?page=1&tid=43269724&rand=900","title":"deepseek这三个模式有什么区别吗？","snippet":"普通模式，效率最快的，但信息可信度是最差的，因为老是把剧情人物和关键点搞混，因为当时不懂这些还把它混淆的数据加了进来，成为了我卡里的屎山代码。","cite_index":null,"published_at":null,"site_icon":"https://cdn.deepseek.com/site-icons/ngabbs.com","site_name":"NGA玩家社区","query_indexes":[0],"provider":null},{"url":"https://mundobytes.com/zh-CN/Copilot-%E7%9A%84%E5%BF%AB%E9%80%9F%E5%93%8D%E5%BA%94%E6%A8%A1%E5%BC%8F%E3%80%81%E6%B7%B1%E5%BA%A6%E6%80%9D%E8%80%83%E6%A8%A1%E5%BC%8F%E3%80%81%E5%AD%A6%E4%B9%A0%E6%A8%A1%E5%BC%8F%E5%92%8C%E6%90%9C%E7%B4%A2%E6%A8%A1%E5%BC%8F%E5%88%86%E5%88%AB%E7%94%A8%E4%BA%8E%E4%BB%80%E4%B9%88%E7%94%A8%E9%80%94%EF%BC%9F/#1","title":"快速响应、深入思考、学习和搜索分别有什么作用？ - Copilot 的快速响应模式、深度思考模式、学习模式和搜索模式分别用于什么用途？","snippet":"“学习与探索”和“智能搜索”的功能 ... - 深入思考（深度推理）： 形成更周全的回答需要更长的时间（最多几秒钟） ... - 在“深入思考”和“智能思考”模式下，副驾驶可能需要更长的时间来进行推理。 在此期间 ... “深度思考”是 Copilot 的深思熟虑推理模式。它的目标是超越表面现象...","cite_index":null,"published_at":1763395200.0,"site_icon":"https://cdn.deepseek.com/site-icons/mundobytes.com","site_name":"Mundobytes","query_indexes":[0],"provider":null},{"url":"https://book.qq.com/book-read/56107431/9","title":"DeepSeek实操应用大全","snippet":"除了普通的提问模式，在DeepSeek中还有“深度思考”与“联网搜索”两种拓展模式可供用户使用 ... 基础的提问模式使用的是基础模型，它的特点是高效便捷，回答的内容高度依赖于我们所提的问题，适用于绝大多数的任务。 而深度思考模式所用的则是推理模型，适用于复杂推理和深度分析任务。这一模式所给出的回答是发散式的...","cite_index":null,"published_at":1756915200.0,"site_icon":"https://cdn.deepseek.com/site-icons/qq.com","site_name":"QQ阅读","query_indexes":[0],"provider":null},{"url":"https://docs.thoughtspot.com/cloud/26.11.0.cl/spotter-research-mode","title":"Search and Deep analysis modes :: ThoughtSpot Documentation","snippet":"Both modes utilize the same agentic tool calls— such as executing Python code ... or searching unstructured apps like Slack– but they differ fundamentally in their reasoning and prompt complexity. ... Designed for high-frequency, quick insights. ... If Search mode is a high-speed calculator that gives you the right sum instantly, Deep analysis mode is the mathematician who shows the entire proof...","cite_index":null,"published_at":null,"site_icon":"https://cdn.deepseek.com/site-icons/thoughtspot.com","site_name":"ThoughtSpot","query_indexes":[0],"provider":null},{"url":"https://mundobytes.com/zh-TW/Copilot-%E7%9A%84%E5%BF%AB%E9%80%9F%E5%8F%8D%E6%87%89%E6%A8%A1%E5%BC%8F%E3%80%81%E6%B7%B1%E5%BA%A6%E6%80%9D%E8%80%83%E6%A8%A1%E5%BC%8F%E3%80%81%E5%AD%B8%E7%BF%92%E6%A8%A1%E5%BC%8F%E5%92%8C%E6%90%9C%E5%B0%8B%E6%A8%A1%E5%BC%8F%E5%88%86%E5%88%A5%E7%94%A8%E6%96%BC%E4%BD%95%E7%A8%AE%E7%94%A8%E9%80%94%EF%BC%9F/#content#1","title":"快速反應、深入思考、學習和搜尋分別有什麼作用？ - Copilot 的快速反應模式、深度思考模式、學習模式和搜尋模式分別用於何種用途？","snippet":"的快速反應模式、深度思考模式、學習模式和搜尋模式分別用於何種用途 ... - 快速響應： 非常適合即時、簡單的查詢。速度至關重要 ... - 深入思考（深度推理）： 形成更周全的回答需要更長的時間（最多幾秒鐘） ... - 智能（智慧）： 他使用 GPT-5 模型 ... 「深入思考」是 Copilot 的深思熟慮推理模式。 他們的使命是超越表面現象...","cite_index":null,"published_at":1763395200.0,"site_icon":"https://cdn.deepseek.com/site-icons/mundobytes.com","site_name":"Mundobytes","query_indexes":[0],"provider":null},{"url":"https://book.qq.com/book-read/59897488/32","title":"DeepSeek助力短视频创作拍摄、剪辑、调色与特效制作（剪映+Premiere·全彩微课版）","snippet":"· 深度思考（R1）：适用于复杂推理、代码开发、数学问题等需要深度分析思考的场景。该模式逻辑性强、思维链完整，但响应速度相对较慢。 · 联网搜索：适用于查询最新信息...","cite_index":null,"published_at":1784044800.0,"site_icon":"https://cdn.deepseek.com/site-icons/qq.com","site_name":"QQ阅读","query_indexes":[0],"provider":null}],"stage_id":1},{"id":4,"type":"THINK","content":"搜索结果","elapsed_secs":null,"references":[],"stage_id":2}]},{"p":"has_pending_fragment","v":false}]}
+
+data: {"p":"response/fragments/-1/content","o":"APPEND","v":"出来了"}
+
+data: {"v":"。"}
+
+data: {"v":"结果"}
+
+data: {"v":"0"}
+
+data: {"v":"是"}
+
+data: {"v":"“"}
+
+data: {"v":"A"}
+
+data: {"v":"IM"}
+
+data: {"v":"ode"}
+
+data: {"v":" -"}
+
+data: {"v":" "}
+
+data: {"v":"人工智能"}
+
+data: {"v":"搜索"}
+
+data: {"v":"模式"}
+
+data: {"v":"”，"}
+
+data: {"v":"来自"}
+
+data: {"v":"百度"}
+
+data: {"v":"百科"}
+
+data: {"v":"，"}
+
+data: {"v":"描述了"}
+
+data: {"v":"Google"}
+
+data: {"v":"的"}
+
+data: {"v":"AI"}
+
+data: {"v":" Mode"}
+
+data: {"v":"。"}
+
+data: {"v":"结果"}
+
+data: {"v":"1"}
+
+data: {"v":"和"}
+
+data: {"v":"2"}
+
+data: {"v":"是"}
+
+data: {"v":"Deep"}
+
+data: {"v":"Se"}
+
+data: {"v":"ek"}
+
+data: {"v":"的"}
+
+data: {"v":"API"}
+
+data: {"v":"文档"}
+
+data: {"v":"，"}
+
+data: {"v":"提到了"}
+
+data: {"v":"“"}
+
+data: {"v":"联网"}
+
+data: {"v":"搜索"}
+
+data: {"v":"”"}
+
+data: {"v":"和"}
+
+data: {"v":"“"}
+
+data: {"v":"深度"}
+
+data: {"v":"思考"}
+
+data: {"v":"搜索"}
+
+data: {"v":"”。"}
+
+data: {"v":"结果"}
+
+data: {"v":"5"}
+
+data: {"v":"提到"}
+
+data: {"v":"Deep"}
+
+data: {"v":"Se"}
+
+data: {"v":"ek"}
+
+data: {"v":"有"}
+
+data: {"v":"“"}
+
+data: {"v":"联网"}
+
+data: {"v":"搜索"}
+
+data: {"v":"”"}
+
+data: {"v":"模式"}
+
+data: {"v":"。"}
+
+data: {"v":"结果"}
+
+data: {"v":"0"}
+
+data: {"v":"（"}
+
+data: {"v":"来自"}
+
+data: {"v":"ng"}
+
+data: {"v":"ab"}
+
+data: {"v":"bs"}
+
+data: {"v":".com"}
+
+data: {"v":"）"}
+
+data: {"v":"讨论了"}
+
+data: {"v":"Deep"}
+
+data: {"v":"Se"}
+
+data: {"v":"ek"}
+
+data: {"v":"的模式"}
+
+data: {"v":"区别"}
+
+data: {"v":"。"}
+
+data: {"v":"结果"}
+
+data: {"v":"1"}
+
+data: {"v":"-"}
+
+data: {"v":"4"}
+
+data: {"v":"提到了"}
+
+data: {"v":"Microsoft"}
+
+data: {"v":" Cop"}
+
+data: {"v":"ilot"}
+
+data: {"v":"的模式"}
+
+data: {"v":"，"}
+
+data: {"v":"包括"}
+
+data: {"v":"“"}
+
+data: {"v":"智能"}
+
+data: {"v":"”"}
+
+data: {"v":"模式"}
+
+data: {"v":"。\n\n"}
+
+data: {"v":"用户"}
+
+data: {"v":"可能"}
+
+data: {"v":"是在"}
+
+data: {"v":"问"}
+
+data: {"v":"AI"}
+
+data: {"v":"助手"}
+
+data: {"v":"（"}
+
+data: {"v":"比如"}
+
+data: {"v":"Deep"}
+
+data: {"v":"Se"}
+
+data: {"v":"ek"}
+
+data: {"v":"）"}
+
+data: {"v":"的"}
+
+data: {"v":"“"}
+
+data: {"v":"智能"}
+
+data: {"v":"搜索"}
+
+data: {"v":"模式"}
+
+data: {"v":"”。"}
+
+data: {"v":"我需要"}
+
+data: {"v":"综合"}
+
+data: {"v":"这些"}
+
+data: {"v":"信息"}
+
+data: {"v":"来解释"}
+
+data: {"v":"。"}
+
+data: {"v":"为了"}
+
+data: {"v":"全面"}
+
+data: {"v":"了解"}
+
+data: {"v":"不同"}
+
+data: {"v":"平台"}
+
+data: {"v":"（"}
+
+data: {"v":"Deep"}
+
+data: {"v":"Se"}
+
+data: {"v":"ek"}
+
+data: {"v":"、"}
+
+data: {"v":"Google"}
+
+data: {"v":"、"}
+
+data: {"v":"Cop"}
+
+data: {"v":"ilot"}
+
+data: {"v":"）"}
+
+data: {"v":"的"}
+
+data: {"v":"“"}
+
+data: {"v":"智能"}
+
+data: {"v":"搜索"}
+
+data: {"v":"模式"}
+
+data: {"v":"”，"}
+
+data: {"v":"我需要"}
+
+data: {"v":"同时"}
+
+data: {"v":"打开"}
+
+data: {"v":"这些"}
+
+data: {"v":"相关的"}
+
+data: {"v":"链接"}
+
+data: {"v":"。"}
+
+data: {"p":"response/fragments/-1/elapsed_secs","o":"SET","v":1.242525644}
+
+data: {"p":"response/has_pending_fragment","v":true}
+
+data: {"p":"response/fragments","v":[{"id":2,"type":"THINK","content":"用户想知道“智能搜索模式”是什么。结合之前的对话，他先问了“普通模式”，又问了“深度思考模式”，现在问“智能搜索模式”。这很可能是在问AI助手（比如DeepSeek）的不同模式。我需要解释“智能搜索模式”的概念、功能、适用场景，并可能对比普通模式和深度思考模式。\n\n为了全面获取信息，我将同时进行多项搜索，以覆盖AI智能搜索模式的通用概念、DeepSeek的智能搜索模式特性，以及与其他模式的对比。","elapsed_secs":1.725351949,"references":[],"stage_id":1},{"id":3,"type":"TOOL_SEARCH","status":"FINISHED","content":"搜索到 21 个网页","queries":[{"query":"AI 智能搜索模式 是什么"},{"query":"DeepSeek 智能搜索模式 功能"},{"query":"智能搜索模式 普通模式 深度思考 区别"}],"results":[{"url":"https://baike.baidu.com/item/AIMode/65463498?bst=1793731199.5517ed031988ed04&svcp_stk=1_L6J-RIBYUu7thXopVZiqRCU3hGRckvzlov5xKcZR6zUwRt51aikK1h-cRF1aSNE2TsOEgOeGFfr85YV_axrrpEj25CopjrRsJB7J9UlXTpCUmZqrocEZt7WkH5oBKRTA0Bf5askByuUAJMz9g42Hq82GxKevubxVNLH1_d9ZrLQ%3D#1","title":"AIMode - 人工智能搜索模式","snippet":"该模式作为谷歌搜索的一个独立选项，由Gemini AI模型（如Gemini 2.0/2.5）驱动，它允许用户提出更复杂、更长的查询，通过自然语言交互获取由AI生成的整合性答案，并支持多轮对话与多模态输入 [2-3] [9] [11-12]。","cite_index":null,"published_at":1791907200.0,"site_icon":"https://cdn.deepseek.com/site-icons/baidu.com","site_name":"百度百科","query_indexes":[0],"provider":null},{"url":"https://ai.zhiding.cn/2026/0525/3188087.shtml#1","title":"谷歌搜索正在发生本质性变革：新形态全面解析","snippet":"AI摘要是谷歌搜索中自动生成的简短答案，而AI模式更像是一个对话式的AI助手。在新版体验中，AI摘要可以无缝衔接到AI模式，用户可以在获得初步答案后继续追问，与AI展开多轮对话，直到获得满意的结果，而不再只是被动接收单次生成的答案。","cite_index":null,"published_at":1779638400.0,"site_icon":"https://cdn.deepseek.com/site-icons/zhiding.cn","site_name":"至顶网","query_indexes":[0],"provider":null},{"url":"https://www.racunalniske-novice.com/zh/%e8%b0%b7%e6%ad%8c%e6%90%9c%e7%b4%a2%e6%ad%a3%e5%9c%a8%e5%8f%91%e7%94%9f%e5%8f%98%e5%8c%96/","title":"谷歌搜索正在发生变化","snippet":"对于自然语言表达的问题，用户会更频繁地看到人工智能生成的答案摘要，即“AI概览”。 另一个重要的变化是AI概览和AI模式之间的切换。如果用户在概览中提出后续问题 ... 用户也可以通过在搜索框中附加文档、照片、视频或Chrome标签页直接跳转到AI模式。","cite_index":null,"published_at":1779206400.0,"site_icon":"https://cdn.deepseek.com/site-icons/racunalniske-novice.com","site_name":"Računalniške novice","query_indexes":[0],"provider":null},{"url":"https://bizit.pcmarket.com.hk/google-io-2026-search-revolution-ai-mode-information-agents-gemini-35-flash/","title":"【Google I/O 2026】Google Search 迎來 25 年最大革新 代理式搜尋開創主動智能時代","snippet":"超越傳統自動完成，它加入 AI 驅動的智慧建議，能預測用戶意圖、精煉問題，並支援多模態輸入——包括文字、圖像、影片、檔案，甚至 Chrome 分頁 ... 用戶可在 AI Overviews 中直接追問...","cite_index":null,"published_at":1779206400.0,"site_icon":"https://cdn.deepseek.com/site-icons/pcmarket.com.hk","site_name":"電腦廣場","query_indexes":[0],"provider":null},{"url":"https://www.exmoo.com/article/260411.html","title":"Google搜尋全面AI化 推智慧搜尋框與「資訊代理」功能","snippet":"Google在GoogleI/O2026開發者大會上，大幅展示旗下搜尋服務的AI化轉型方向，宣布正式把全球AI模式（AIMode）預設模型升級為最新Gemini3.5Flash，同時推出被形容為「25年來最大改版」的Google搜尋框更新，進一步把搜尋從傳統關鍵字工具，推向具備推理、代理與長期任務管理能力的AI平台。","cite_index":null,"published_at":1779379200.0,"site_icon":"https://cdn.deepseek.com/site-icons/exmoo.com","site_name":"Exmoo","query_indexes":[0],"provider":null},{"url":"https://qazinform.com/news/google-unveils-biggest-search-overhaul-in-more-than-25-years-28bb4b#1","title":"Google unveils biggest Search overhaul in more than 25 years - Google unveils biggest Search overhaul in more than 25 years","snippet":"The redesigned interface allows users to submit longer and more detailed questions using text, images, videos, files and even Chrome tabs. The company said the ... Google is also introducing what it calls “Search agents,” AI systems designed to monitor information continuously in the background. The agents will scan websites...","cite_index":null,"published_at":1779206400.0,"site_icon":"https://cdn.deepseek.com/site-icons/qazinform.com","site_name":"qazinform.com","query_indexes":[0],"provider":null},{"url":"https://m.163.com/dy/article/KTCNJSAJ0511BLFD.html?spss=adap_pc&referFrom=","title":"Google在AI时代重塑搜索框：Gemini 3.5加持 搜索进入智能对话新阶段","snippet":"新版搜索不仅由 AI 驱动，还以最新发布的 Gemini 3.5 Flash 模型为核心，为全球用户提供全新的搜索体验 ... 它会主动预测用户意图，并通过 AI 驱动的智能建议协助用户完善提问，功能远不止以往的自动补全那样简单。","cite_index":null,"published_at":1779206400.0,"site_icon":"https://cdn.deepseek.com/site-icons/163.com","site_name":"手机网易网","query_indexes":[0],"provider":null},{"url":"https://api-docs.deepseek.com/updates/","title":"Change Log | DeepSeek API Docs","snippet":"DeepSeek Search is an AI-native general-purpose search engine that indexes hundreds of billions of web pages, supports multilingual search ... It filters SEO spam, GEO manipulation, and low-quality AIGC through strict detection mechanisms, ensuring authoritative and trustworthy information for users and LLMs. For usage details...","cite_index":null,"published_at":1794499200.0,"site_icon":"https://cdn.deepseek.com/site-icons/deepseek.com","site_name":"DeepSeek","query_indexes":[0],"provider":null},{"url":"https://api-docs.deepseek.com/zh-cn/news/news261113/","title":"DeepSeek 发布全家桶应用 API | DeepSeek API Docs","snippet":"联网搜索：在非思考模式下，打开deepseek_web_search 工具后，模型可根据提问自动发起网页或图片搜索并附引用作答； - 深度思考搜索：在思考模式下，打开deepseek_web_search 工具后，模型可在多步推理中自主联网搜索与阅读链接...","cite_index":null,"published_at":1794499200.0,"site_icon":"https://cdn.deepseek.com/site-icons/deepseek.com","site_name":"DeepSeek","query_indexes":[0],"provider":null},{"url":"https://ai.zol.com.cn/1272/12726822.html","title":"DeepSeek正式开放全功能API：集成搜索、文件处理、语音交互与安全管控","snippet":"联网搜索：在常规对话模式下启用deepseek_web_search工具，模型可依据用户提问自动执行网页或图片检索，并在回答中附带引用来源； 深度思考搜索：切换至思考模式后启用同一工具，模型将自主规划多步推理路径，在过程中动态发起搜索、阅读网页、交叉验证信息，实现更深层的问题求解...","cite_index":null,"published_at":1794585600.0,"site_icon":"https://cdn.deepseek.com/site-icons/zol.com.cn","site_name":"中关村在线","query_indexes":[0],"provider":null},{"url":"https://api-docs.deepseek.com/zh-cn/guides/web_tools.md","title":"","snippet":"[联网搜索](#web-search) | 声明 `deepseek_web_search`，关闭思考 | 模型根据提问自动发起搜索，并附引用作答","cite_index":null,"published_at":null,"site_icon":"https://cdn.deepseek.com/site-icons/deepseek.com","site_name":"DeepSeek","query_indexes":[0],"provider":null},{"url":"https://www.chinaz.com/ainews/26907.shtml#1","title":"DeepSeek 推出专家模式，智能搜索再升级 - DeepSeek 推出专家模式，智能搜索再升级","snippet":"“快速模式” 专为日常对话设计，具备即时响应的能力，并支持识别图片和文件中的文字，便于用户快速获取信息。而 “专家模式” 则专注于解决复杂的问题，支持更深入的思考和智能搜索。尽管当前此模式不支持文件上传及多模态功能...","cite_index":null,"published_at":1775577600.0,"site_icon":"https://cdn.deepseek.com/site-icons/chinaz.com","site_name":"CHINAZ","query_indexes":[0],"provider":null},{"url":"https://deepseek-fr.ai/guide/deepseek-web-search/#1","title":"Recherche web avec DeepSeek : mode d’emploi et sources - Aucun résultat","snippet":"La recherche web avec DeepSeek permet de rechercher des informations sur Internet pour répondre à une question, plutôt que de s’appuyer uniquement sur les connaissances du modèle. ... Search et DeepThink ne remplissent pas le même rôle : la recherche récupère des informations externes, tandis que le raisonnement aide le modèle à traiter une tâche. ... Son annonce officielle de l’application présente également la recherche web","cite_index":null,"published_at":1793376000.0,"site_icon":"https://cdn.deepseek.com/site-icons/deepseek-fr.ai","site_name":"DeepSeek en Français","query_indexes":[0],"provider":null},{"url":"https://tech.ifeng.com/c/8y1pujRn4tY","title":"DeepSeek发布全家桶应用API：开发者将能1:1复刻完整DeepSeek App","snippet":"联网搜索：在非思考模式下，打开 deepseek_web_search 工具后，模型可根据提问自动发起网页或图片搜索并附引用作答； 深度思考搜索：在思考模式下，打开 deepseek_web_search 工具后，模型可在多步推理中自主联网搜索与阅读链接...","cite_index":null,"published_at":1794499200.0,"site_icon":"https://cdn.deepseek.com/site-icons/ifeng.com","site_name":"凤凰网科技","query_indexes":[0],"provider":null},{"url":"https://deepseek.fr/deepseek-search-api/","title":"DeepSeek Search : moteur maison et API Search testés - DeepSeek","snippet":"grâce à une API Search et une API Fetch, les programmes et les agents IA peuvent désormais effectuer des recherches sur le Web et récupérer des pages sous forme de texte. ... Search renvoie des résultats de recherche, Fetch convertit une page Web en texte (Markdown).","cite_index":null,"published_at":1793030400.0,"site_icon":"https://cdn.deepseek.com/site-icons/deepseek.fr","site_name":"DeepSeek","query_indexes":[0],"provider":null},{"url":"https://ngabbs.com/read.php?page=1&tid=43269724&rand=900","title":"deepseek这三个模式有什么区别吗？","snippet":"普通模式，效率最快的，但信息可信度是最差的，因为老是把剧情人物和关键点搞混，因为当时不懂这些还把它混淆的数据加了进来，成为了我卡里的屎山代码。","cite_index":null,"published_at":null,"site_icon":"https://cdn.deepseek.com/site-icons/ngabbs.com","site_name":"NGA玩家社区","query_indexes":[0],"provider":null},{"url":"https://mundobytes.com/zh-CN/Copilot-%E7%9A%84%E5%BF%AB%E9%80%9F%E5%93%8D%E5%BA%94%E6%A8%A1%E5%BC%8F%E3%80%81%E6%B7%B1%E5%BA%A6%E6%80%9D%E8%80%83%E6%A8%A1%E5%BC%8F%E3%80%81%E5%AD%A6%E4%B9%A0%E6%A8%A1%E5%BC%8F%E5%92%8C%E6%90%9C%E7%B4%A2%E6%A8%A1%E5%BC%8F%E5%88%86%E5%88%AB%E7%94%A8%E4%BA%8E%E4%BB%80%E4%B9%88%E7%94%A8%E9%80%94%EF%BC%9F/#1","title":"快速响应、深入思考、学习和搜索分别有什么作用？ - Copilot 的快速响应模式、深度思考模式、学习模式和搜索模式分别用于什么用途？","snippet":"“学习与探索”和“智能搜索”的功能 ... - 深入思考（深度推理）： 形成更周全的回答需要更长的时间（最多几秒钟） ... - 在“深入思考”和“智能思考”模式下，副驾驶可能需要更长的时间来进行推理。 在此期间 ... “深度思考”是 Copilot 的深思熟虑推理模式。它的目标是超越表面现象...","cite_index":null,"published_at":1763395200.0,"site_icon":"https://cdn.deepseek.com/site-icons/mundobytes.com","site_name":"Mundobytes","query_indexes":[0],"provider":null},{"url":"https://book.qq.com/book-read/56107431/9","title":"DeepSeek实操应用大全","snippet":"除了普通的提问模式，在DeepSeek中还有“深度思考”与“联网搜索”两种拓展模式可供用户使用 ... 基础的提问模式使用的是基础模型，它的特点是高效便捷，回答的内容高度依赖于我们所提的问题，适用于绝大多数的任务。 而深度思考模式所用的则是推理模型，适用于复杂推理和深度分析任务。这一模式所给出的回答是发散式的...","cite_index":null,"published_at":1756915200.0,"site_icon":"https://cdn.deepseek.com/site-icons/qq.com","site_name":"QQ阅读","query_indexes":[0],"provider":null},{"url":"https://docs.thoughtspot.com/cloud/26.11.0.cl/spotter-research-mode","title":"Search and Deep analysis modes :: ThoughtSpot Documentation","snippet":"Both modes utilize the same agentic tool calls— such as executing Python code ... or searching unstructured apps like Slack– but they differ fundamentally in their reasoning and prompt complexity. ... Designed for high-frequency, quick insights. ... If Search mode is a high-speed calculator that gives you the right sum instantly, Deep analysis mode is the mathematician who shows the entire proof...","cite_index":null,"published_at":null,"site_icon":"https://cdn.deepseek.com/site-icons/thoughtspot.com","site_name":"ThoughtSpot","query_indexes":[0],"provider":null},{"url":"https://mundobytes.com/zh-TW/Copilot-%E7%9A%84%E5%BF%AB%E9%80%9F%E5%8F%8D%E6%87%89%E6%A8%A1%E5%BC%8F%E3%80%81%E6%B7%B1%E5%BA%A6%E6%80%9D%E8%80%83%E6%A8%A1%E5%BC%8F%E3%80%81%E5%AD%B8%E7%BF%92%E6%A8%A1%E5%BC%8F%E5%92%8C%E6%90%9C%E5%B0%8B%E6%A8%A1%E5%BC%8F%E5%88%86%E5%88%A5%E7%94%A8%E6%96%BC%E4%BD%95%E7%A8%AE%E7%94%A8%E9%80%94%EF%BC%9F/#content#1","title":"快速反應、深入思考、學習和搜尋分別有什麼作用？ - Copilot 的快速反應模式、深度思考模式、學習模式和搜尋模式分別用於何種用途？","snippet":"的快速反應模式、深度思考模式、學習模式和搜尋模式分別用於何種用途 ... - 快速響應： 非常適合即時、簡單的查詢。速度至關重要 ... - 深入思考（深度推理）： 形成更周全的回答需要更長的時間（最多幾秒鐘） ... - 智能（智慧）： 他使用 GPT-5 模型 ... 「深入思考」是 Copilot 的深思熟慮推理模式。 他們的使命是超越表面現象...","cite_index":null,"published_at":1763395200.0,"site_icon":"https://cdn.deepseek.com/site-icons/mundobytes.com","site_name":"Mundobytes","query_indexes":[0],"provider":null},{"url":"https://book.qq.com/book-read/59897488/32","title":"DeepSeek助力短视频创作拍摄、剪辑、调色与特效制作（剪映+Premiere·全彩微课版）","snippet":"· 深度思考（R1）：适用于复杂推理、代码开发、数学问题等需要深度分析思考的场景。该模式逻辑性强、思维链完整，但响应速度相对较慢。 · 联网搜索：适用于查询最新信息...","cite_index":null,"published_at":1784044800.0,"site_icon":"https://cdn.deepseek.com/site-icons/qq.com","site_name":"QQ阅读","query_indexes":[0],"provider":null}],"stage_id":1},{"id":4,"type":"THINK","content":"搜索结果出来了。结果0是“AIMode - 人工智能搜索模式”，来自百度百科，描述了Google的AI Mode。结果1和2是DeepSeek的API文档，提到了“联网搜索”和“深度思考搜索”。结果5提到DeepSeek有“联网搜索”模式。结果0（来自ngabbs.com）讨论了DeepSeek的模式区别。结果1-4提到了Microsoft Copilot的模式，包括“智能”模式。\n\n用户可能是在问AI助手（比如DeepSeek）的“智能搜索模式”。我需要综合这些信息来解释。为了全面了解不同平台（DeepSeek、Google、Copilot）的“智能搜索模式”，我需要同时打开这些相关的链接。","elapsed_secs":1.242525644,"references":[],"stage_id":2},{"id":5,"type":"TOOL_OPEN","status":"WIP","result":{"url":"https://baike.baidu.com/item/AIMode/65463498?bst=1793731199.5517ed031988ed04&svcp_stk=1_L6J-RIBYUu7thXopVZiqRCU3hGRckvzlov5xKcZR6zUwRt51aikK1h-cRF1aSNE2TsOEgOeGFfr85YV_axrrpEj25CopjrRsJB7J9UlXTpCUmZqrocEZt7WkH5oBKRTA0Bf5askByuUAJMz9g42Hq82GxKevubxVNLH1_d9ZrLQ%3D#1","title":"AIMode - 人工智能搜索模式","snippet":"该模式作为谷歌搜索的一个独立选项，由Gemini AI模型（如Gemini 2.0/2.5）驱动，它允许用户提出更复杂、更长的查询，通过自然语言交互获取由AI生成的整合性答案，并支持多轮对话与多模态输入 [2-3] [9] [11-12]。","cite_index":null,"published_at":1791907200.0,"site_icon":"https://cdn.deepseek.com/site-icons/baidu.com","site_name":"百度百科","query_indexes":[0],"provider":null},"reference":{"id":3,"type":"TOOL_SEARCH","urls":[]},"stage_id":2},{"id":6,"type":"TOOL_OPEN","status":"WIP","result":{"url":"https://api-docs.deepseek.com/updates/","title":"Change Log | DeepSeek API Docs","snippet":"DeepSeek Search is an AI-native general-purpose search engine that indexes hundreds of billions of web pages, supports multilingual search ... It filters SEO spam, GEO manipulation, and low-quality AIGC through strict detection mechanisms, ensuring authoritative and trustworthy information for users and LLMs. For usage details...","cite_index":null,"published_at":1794499200.0,"site_icon":"https://cdn.deepseek.com/site-icons/deepseek.com","site_name":"DeepSeek","query_indexes":[0],"provider":null},"reference":{"id":3,"type":"TOOL_SEARCH","urls":[]},"stage_id":2},{"id":7,"type":"TOOL_OPEN","status":"WIP","result":{"url":"https://api-docs.deepseek.com/zh-cn/news/news261113/","title":"DeepSeek 发布全家桶应用 API | DeepSeek API Docs","snippet":"联网搜索：在非思考模式下，打开deepseek_web_search 工具后，模型可根据提问自动发起网页或图片搜索并附引用作答； - 深度思考搜索：在思考模式下，打开deepseek_web_search 工具后，模型可在多步推理中自主联网搜索与阅读链接...","cite_index":null,"published_at":1794499200.0,"site_icon":"https://cdn.deepseek.com/site-icons/deepseek.com","site_name":"DeepSeek","query_indexes":[0],"provider":null},"reference":{"id":3,"type":"TOOL_SEARCH","urls":[]},"stage_id":2},{"id":8,"type":"TOOL_OPEN","status":"WIP","result":{"url":"https://ngabbs.com/read.php?page=1&tid=43269724&rand=900","title":"deepseek这三个模式有什么区别吗？","snippet":"普通模式，效率最快的，但信息可信度是最差的，因为老是把剧情人物和关键点搞混，因为当时不懂这些还把它混淆的数据加了进来，成为了我卡里的屎山代码。","cite_index":null,"published_at":null,"site_icon":"https://cdn.deepseek.com/site-icons/ngabbs.com","site_name":"NGA玩家社区","query_indexes":[0],"provider":null},"reference":{"id":3,"type":"TOOL_SEARCH","urls":[]},"stage_id":2}]}
+
+data: {"p":"response","o":"BATCH","v":[{"p":"fragments","v":[{"id":2,"type":"THINK","content":"用户想知道“智能搜索模式”是什么。结合之前的对话，他先问了“普通模式”，又问了“深度思考模式”，现在问“智能搜索模式”。这很可能是在问AI助手（比如DeepSeek）的不同模式。我需要解释“智能搜索模式”的概念、功能、适用场景，并可能对比普通模式和深度思考模式。\n\n为了全面获取信息，我将同时进行多项搜索，以覆盖AI智能搜索模式的通用概念、DeepSeek的智能搜索模式特性，以及与其他模式的对比。","elapsed_secs":1.725351949,"references":[],"stage_id":1},{"id":3,"type":"TOOL_SEARCH","status":"FINISHED","content":"搜索到 21 个网页","queries":[{"query":"AI 智能搜索模式 是什么"},{"query":"DeepSeek 智能搜索模式 功能"},{"query":"智能搜索模式 普通模式 深度思考 区别"}],"results":[{"url":"https://baike.baidu.com/item/AIMode/65463498?bst=1793731199.5517ed031988ed04&svcp_stk=1_L6J-RIBYUu7thXopVZiqRCU3hGRckvzlov5xKcZR6zUwRt51aikK1h-cRF1aSNE2TsOEgOeGFfr85YV_axrrpEj25CopjrRsJB7J9UlXTpCUmZqrocEZt7WkH5oBKRTA0Bf5askByuUAJMz9g42Hq82GxKevubxVNLH1_d9ZrLQ%3D#1","title":"AIMode - 人工智能搜索模式","snippet":"该模式作为谷歌搜索的一个独立选项，由Gemini AI模型（如Gemini 2.0/2.5）驱动，它允许用户提出更复杂、更长的查询，通过自然语言交互获取由AI生成的整合性答案，并支持多轮对话与多模态输入 [2-3] [9] [11-12]。","cite_index":null,"published_at":1791907200.0,"site_icon":"https://cdn.deepseek.com/site-icons/baidu.com","site_name":"百度百科","query_indexes":[0],"provider":null},{"url":"https://ai.zhiding.cn/2026/0525/3188087.shtml#1","title":"谷歌搜索正在发生本质性变革：新形态全面解析","snippet":"AI摘要是谷歌搜索中自动生成的简短答案，而AI模式更像是一个对话式的AI助手。在新版体验中，AI摘要可以无缝衔接到AI模式，用户可以在获得初步答案后继续追问，与AI展开多轮对话，直到获得满意的结果，而不再只是被动接收单次生成的答案。","cite_index":null,"published_at":1779638400.0,"site_icon":"https://cdn.deepseek.com/site-icons/zhiding.cn","site_name":"至顶网","query_indexes":[0],"provider":null},{"url":"https://www.racunalniske-novice.com/zh/%e8%b0%b7%e6%ad%8c%e6%90%9c%e7%b4%a2%e6%ad%a3%e5%9c%a8%e5%8f%91%e7%94%9f%e5%8f%98%e5%8c%96/","title":"谷歌搜索正在发生变化","snippet":"对于自然语言表达的问题，用户会更频繁地看到人工智能生成的答案摘要，即“AI概览”。 另一个重要的变化是AI概览和AI模式之间的切换。如果用户在概览中提出后续问题 ... 用户也可以通过在搜索框中附加文档、照片、视频或Chrome标签页直接跳转到AI模式。","cite_index":null,"published_at":1779206400.0,"site_icon":"https://cdn.deepseek.com/site-icons/racunalniske-novice.com","site_name":"Računalniške novice","query_indexes":[0],"provider":null},{"url":"https://bizit.pcmarket.com.hk/google-io-2026-search-revolution-ai-mode-information-agents-gemini-35-flash/","title":"【Google I/O 2026】Google Search 迎來 25 年最大革新 代理式搜尋開創主動智能時代","snippet":"超越傳統自動完成，它加入 AI 驅動的智慧建議，能預測用戶意圖、精煉問題，並支援多模態輸入——包括文字、圖像、影片、檔案，甚至 Chrome 分頁 ... 用戶可在 AI Overviews 中直接追問...","cite_index":null,"published_at":1779206400.0,"site_icon":"https://cdn.deepseek.com/site-icons/pcmarket.com.hk","site_name":"電腦廣場","query_indexes":[0],"provider":null},{"url":"https://www.exmoo.com/article/260411.html","title":"Google搜尋全面AI化 推智慧搜尋框與「資訊代理」功能","snippet":"Google在GoogleI/O2026開發者大會上，大幅展示旗下搜尋服務的AI化轉型方向，宣布正式把全球AI模式（AIMode）預設模型升級為最新Gemini3.5Flash，同時推出被形容為「25年來最大改版」的Google搜尋框更新，進一步把搜尋從傳統關鍵字工具，推向具備推理、代理與長期任務管理能力的AI平台。","cite_index":null,"published_at":1779379200.0,"site_icon":"https://cdn.deepseek.com/site-icons/exmoo.com","site_name":"Exmoo","query_indexes":[0],"provider":null},{"url":"https://qazinform.com/news/google-unveils-biggest-search-overhaul-in-more-than-25-years-28bb4b#1","title":"Google unveils biggest Search overhaul in more than 25 years - Google unveils biggest Search overhaul in more than 25 years","snippet":"The redesigned interface allows users to submit longer and more detailed questions using text, images, videos, files and even Chrome tabs. The company said the ... Google is also introducing what it calls “Search agents,” AI systems designed to monitor information continuously in the background. The agents will scan websites...","cite_index":null,"published_at":1779206400.0,"site_icon":"https://cdn.deepseek.com/site-icons/qazinform.com","site_name":"qazinform.com","query_indexes":[0],"provider":null},{"url":"https://m.163.com/dy/article/KTCNJSAJ0511BLFD.html?spss=adap_pc&referFrom=","title":"Google在AI时代重塑搜索框：Gemini 3.5加持 搜索进入智能对话新阶段","snippet":"新版搜索不仅由 AI 驱动，还以最新发布的 Gemini 3.5 Flash 模型为核心，为全球用户提供全新的搜索体验 ... 它会主动预测用户意图，并通过 AI 驱动的智能建议协助用户完善提问，功能远不止以往的自动补全那样简单。","cite_index":null,"published_at":1779206400.0,"site_icon":"https://cdn.deepseek.com/site-icons/163.com","site_name":"手机网易网","query_indexes":[0],"provider":null},{"url":"https://api-docs.deepseek.com/updates/","title":"Change Log | DeepSeek API Docs","snippet":"DeepSeek Search is an AI-native general-purpose search engine that indexes hundreds of billions of web pages, supports multilingual search ... It filters SEO spam, GEO manipulation, and low-quality AIGC through strict detection mechanisms, ensuring authoritative and trustworthy information for users and LLMs. For usage details...","cite_index":null,"published_at":1794499200.0,"site_icon":"https://cdn.deepseek.com/site-icons/deepseek.com","site_name":"DeepSeek","query_indexes":[0],"provider":null},{"url":"https://api-docs.deepseek.com/zh-cn/news/news261113/","title":"DeepSeek 发布全家桶应用 API | DeepSeek API Docs","snippet":"联网搜索：在非思考模式下，打开deepseek_web_search 工具后，模型可根据提问自动发起网页或图片搜索并附引用作答； - 深度思考搜索：在思考模式下，打开deepseek_web_search 工具后，模型可在多步推理中自主联网搜索与阅读链接...","cite_index":null,"published_at":1794499200.0,"site_icon":"https://cdn.deepseek.com/site-icons/deepseek.com","site_name":"DeepSeek","query_indexes":[0],"provider":null},{"url":"https://ai.zol.com.cn/1272/12726822.html","title":"DeepSeek正式开放全功能API：集成搜索、文件处理、语音交互与安全管控","snippet":"联网搜索：在常规对话模式下启用deepseek_web_search工具，模型可依据用户提问自动执行网页或图片检索，并在回答中附带引用来源； 深度思考搜索：切换至思考模式后启用同一工具，模型将自主规划多步推理路径，在过程中动态发起搜索、阅读网页、交叉验证信息，实现更深层的问题求解...","cite_index":null,"published_at":1794585600.0,"site_icon":"https://cdn.deepseek.com/site-icons/zol.com.cn","site_name":"中关村在线","query_indexes":[0],"provider":null},{"url":"https://api-docs.deepseek.com/zh-cn/guides/web_tools.md","title":"","snippet":"[联网搜索](#web-search) | 声明 `deepseek_web_search`，关闭思考 | 模型根据提问自动发起搜索，并附引用作答","cite_index":null,"published_at":null,"site_icon":"https://cdn.deepseek.com/site-icons/deepseek.com","site_name":"DeepSeek","query_indexes":[0],"provider":null},{"url":"https://www.chinaz.com/ainews/26907.shtml#1","title":"DeepSeek 推出专家模式，智能搜索再升级 - DeepSeek 推出专家模式，智能搜索再升级","snippet":"“快速模式” 专为日常对话设计，具备即时响应的能力，并支持识别图片和文件中的文字，便于用户快速获取信息。而 “专家模式” 则专注于解决复杂的问题，支持更深入的思考和智能搜索。尽管当前此模式不支持文件上传及多模态功能...","cite_index":null,"published_at":1775577600.0,"site_icon":"https://cdn.deepseek.com/site-icons/chinaz.com","site_name":"CHINAZ","query_indexes":[0],"provider":null},{"url":"https://deepseek-fr.ai/guide/deepseek-web-search/#1","title":"Recherche web avec DeepSeek : mode d’emploi et sources - Aucun résultat","snippet":"La recherche web avec DeepSeek permet de rechercher des informations sur Internet pour répondre à une question, plutôt que de s’appuyer uniquement sur les connaissances du modèle. ... Search et DeepThink ne remplissent pas le même rôle : la recherche récupère des informations externes, tandis que le raisonnement aide le modèle à traiter une tâche. ... Son annonce officielle de l’application présente également la recherche web","cite_index":null,"published_at":1793376000.0,"site_icon":"https://cdn.deepseek.com/site-icons/deepseek-fr.ai","site_name":"DeepSeek en Français","query_indexes":[0],"provider":null},{"url":"https://tech.ifeng.com/c/8y1pujRn4tY","title":"DeepSeek发布全家桶应用API：开发者将能1:1复刻完整DeepSeek App","snippet":"联网搜索：在非思考模式下，打开 deepseek_web_search 工具后，模型可根据提问自动发起网页或图片搜索并附引用作答； 深度思考搜索：在思考模式下，打开 deepseek_web_search 工具后，模型可在多步推理中自主联网搜索与阅读链接...","cite_index":null,"published_at":1794499200.0,"site_icon":"https://cdn.deepseek.com/site-icons/ifeng.com","site_name":"凤凰网科技","query_indexes":[0],"provider":null},{"url":"https://deepseek.fr/deepseek-search-api/","title":"DeepSeek Search : moteur maison et API Search testés - DeepSeek","snippet":"grâce à une API Search et une API Fetch, les programmes et les agents IA peuvent désormais effectuer des recherches sur le Web et récupérer des pages sous forme de texte. ... Search renvoie des résultats de recherche, Fetch convertit une page Web en texte (Markdown).","cite_index":null,"published_at":1793030400.0,"site_icon":"https://cdn.deepseek.com/site-icons/deepseek.fr","site_name":"DeepSeek","query_indexes":[0],"provider":null},{"url":"https://ngabbs.com/read.php?page=1&tid=43269724&rand=900","title":"deepseek这三个模式有什么区别吗？","snippet":"普通模式，效率最快的，但信息可信度是最差的，因为老是把剧情人物和关键点搞混，因为当时不懂这些还把它混淆的数据加了进来，成为了我卡里的屎山代码。","cite_index":null,"published_at":null,"site_icon":"https://cdn.deepseek.com/site-icons/ngabbs.com","site_name":"NGA玩家社区","query_indexes":[0],"provider":null},{"url":"https://mundobytes.com/zh-CN/Copilot-%E7%9A%84%E5%BF%AB%E9%80%9F%E5%93%8D%E5%BA%94%E6%A8%A1%E5%BC%8F%E3%80%81%E6%B7%B1%E5%BA%A6%E6%80%9D%E8%80%83%E6%A8%A1%E5%BC%8F%E3%80%81%E5%AD%A6%E4%B9%A0%E6%A8%A1%E5%BC%8F%E5%92%8C%E6%90%9C%E7%B4%A2%E6%A8%A1%E5%BC%8F%E5%88%86%E5%88%AB%E7%94%A8%E4%BA%8E%E4%BB%80%E4%B9%88%E7%94%A8%E9%80%94%EF%BC%9F/#1","title":"快速响应、深入思考、学习和搜索分别有什么作用？ - Copilot 的快速响应模式、深度思考模式、学习模式和搜索模式分别用于什么用途？","snippet":"“学习与探索”和“智能搜索”的功能 ... - 深入思考（深度推理）： 形成更周全的回答需要更长的时间（最多几秒钟） ... - 在“深入思考”和“智能思考”模式下，副驾驶可能需要更长的时间来进行推理。 在此期间 ... “深度思考”是 Copilot 的深思熟虑推理模式。它的目标是超越表面现象...","cite_index":null,"published_at":1763395200.0,"site_icon":"https://cdn.deepseek.com/site-icons/mundobytes.com","site_name":"Mundobytes","query_indexes":[0],"provider":null},{"url":"https://book.qq.com/book-read/56107431/9","title":"DeepSeek实操应用大全","snippet":"除了普通的提问模式，在DeepSeek中还有“深度思考”与“联网搜索”两种拓展模式可供用户使用 ... 基础的提问模式使用的是基础模型，它的特点是高效便捷，回答的内容高度依赖于我们所提的问题，适用于绝大多数的任务。 而深度思考模式所用的则是推理模型，适用于复杂推理和深度分析任务。这一模式所给出的回答是发散式的...","cite_index":null,"published_at":1756915200.0,"site_icon":"https://cdn.deepseek.com/site-icons/qq.com","site_name":"QQ阅读","query_indexes":[0],"provider":null},{"url":"https://docs.thoughtspot.com/cloud/26.11.0.cl/spotter-research-mode","title":"Search and Deep analysis modes :: ThoughtSpot Documentation","snippet":"Both modes utilize the same agentic tool calls— such as executing Python code ... or searching unstructured apps like Slack– but they differ fundamentally in their reasoning and prompt complexity. ... Designed for high-frequency, quick insights. ... If Search mode is a high-speed calculator that gives you the right sum instantly, Deep analysis mode is the mathematician who shows the entire proof...","cite_index":null,"published_at":null,"site_icon":"https://cdn.deepseek.com/site-icons/thoughtspot.com","site_name":"ThoughtSpot","query_indexes":[0],"provider":null},{"url":"https://mundobytes.com/zh-TW/Copilot-%E7%9A%84%E5%BF%AB%E9%80%9F%E5%8F%8D%E6%87%89%E6%A8%A1%E5%BC%8F%E3%80%81%E6%B7%B1%E5%BA%A6%E6%80%9D%E8%80%83%E6%A8%A1%E5%BC%8F%E3%80%81%E5%AD%B8%E7%BF%92%E6%A8%A1%E5%BC%8F%E5%92%8C%E6%90%9C%E5%B0%8B%E6%A8%A1%E5%BC%8F%E5%88%86%E5%88%A5%E7%94%A8%E6%96%BC%E4%BD%95%E7%A8%AE%E7%94%A8%E9%80%94%EF%BC%9F/#content#1","title":"快速反應、深入思考、學習和搜尋分別有什麼作用？ - Copilot 的快速反應模式、深度思考模式、學習模式和搜尋模式分別用於何種用途？","snippet":"的快速反應模式、深度思考模式、學習模式和搜尋模式分別用於何種用途 ... - 快速響應： 非常適合即時、簡單的查詢。速度至關重要 ... - 深入思考（深度推理）： 形成更周全的回答需要更長的時間（最多幾秒鐘） ... - 智能（智慧）： 他使用 GPT-5 模型 ... 「深入思考」是 Copilot 的深思熟慮推理模式。 他們的使命是超越表面現象...","cite_index":null,"published_at":1763395200.0,"site_icon":"https://cdn.deepseek.com/site-icons/mundobytes.com","site_name":"Mundobytes","query_indexes":[0],"provider":null},{"url":"https://book.qq.com/book-read/59897488/32","title":"DeepSeek助力短视频创作拍摄、剪辑、调色与特效制作（剪映+Premiere·全彩微课版）","snippet":"· 深度思考（R1）：适用于复杂推理、代码开发、数学问题等需要深度分析思考的场景。该模式逻辑性强、思维链完整，但响应速度相对较慢。 · 联网搜索：适用于查询最新信息...","cite_index":null,"published_at":1784044800.0,"site_icon":"https://cdn.deepseek.com/site-icons/qq.com","site_name":"QQ阅读","query_indexes":[0],"provider":null}],"stage_id":1},{"id":4,"type":"THINK","content":"搜索结果出来了。结果0是“AIMode - 人工智能搜索模式”，来自百度百科，描述了Google的AI Mode。结果1和2是DeepSeek的API文档，提到了“联网搜索”和“深度思考搜索”。结果5提到DeepSeek有“联网搜索”模式。结果0（来自ngabbs.com）讨论了DeepSeek的模式区别。结果1-4提到了Microsoft Copilot的模式，包括“智能”模式。\n\n用户可能是在问AI助手（比如DeepSeek）的“智能搜索模式”。我需要综合这些信息来解释。为了全面了解不同平台（DeepSeek、Google、Copilot）的“智能搜索模式”，我需要同时打开这些相关的链接。","elapsed_secs":1.242525644,"references":[],"stage_id":2},{"id":5,"type":"TOOL_OPEN","status":"WIP","result":{"url":"https://baike.baidu.com/item/AIMode/65463498?bst=1793731199.5517ed031988ed04&svcp_stk=1_L6J-RIBYUu7thXopVZiqRCU3hGRckvzlov5xKcZR6zUwRt51aikK1h-cRF1aSNE2TsOEgOeGFfr85YV_axrrpEj25CopjrRsJB7J9UlXTpCUmZqrocEZt7WkH5oBKRTA0Bf5askByuUAJMz9g42Hq82GxKevubxVNLH1_d9ZrLQ%3D#1","title":"AIMode - 人工智能搜索模式","snippet":"该模式作为谷歌搜索的一个独立选项，由Gemini AI模型（如Gemini 2.0/2.5）驱动，它允许用户提出更复杂、更长的查询，通过自然语言交互获取由AI生成的整合性答案，并支持多轮对话与多模态输入 [2-3] [9] [11-12]。","cite_index":null,"published_at":1791907200.0,"site_icon":"https://cdn.deepseek.com/site-icons/baidu.com","site_name":"百度百科","query_indexes":[0],"provider":null},"reference":{"id":3,"type":"TOOL_SEARCH","urls":[]},"stage_id":2},{"id":6,"type":"TOOL_OPEN","status":"WIP","result":{"url":"https://api-docs.deepseek.com/updates/","title":"Change Log | DeepSeek API Docs","snippet":"DeepSeek Search is an AI-native general-purpose search engine that indexes hundreds of billions of web pages, supports multilingual search ... It filters SEO spam, GEO manipulation, and low-quality AIGC through strict detection mechanisms, ensuring authoritative and trustworthy information for users and LLMs. For usage details...","cite_index":null,"published_at":1794499200.0,"site_icon":"https://cdn.deepseek.com/site-icons/deepseek.com","site_name":"DeepSeek","query_indexes":[0],"provider":null},"reference":{"id":3,"type":"TOOL_SEARCH","urls":[]},"stage_id":2},{"id":7,"type":"TOOL_OPEN","status":"WIP","result":{"url":"https://api-docs.deepseek.com/zh-cn/news/news261113/","title":"DeepSeek 发布全家桶应用 API | DeepSeek API Docs","snippet":"联网搜索：在非思考模式下，打开deepseek_web_search 工具后，模型可根据提问自动发起网页或图片搜索并附引用作答； - 深度思考搜索：在思考模式下，打开deepseek_web_search 工具后，模型可在多步推理中自主联网搜索与阅读链接...","cite_index":null,"published_at":1794499200.0,"site_icon":"https://cdn.deepseek.com/site-icons/deepseek.com","site_name":"DeepSeek","query_indexes":[0],"provider":null},"reference":{"id":3,"type":"TOOL_SEARCH","urls":[]},"stage_id":2},{"id":8,"type":"TOOL_OPEN","status":"WIP","result":{"url":"https://ngabbs.com/read.php?page=1&tid=43269724&rand=900","title":"deepseek这三个模式有什么区别吗？","snippet":"普通模式，效率最快的，但信息可信度是最差的，因为老是把剧情人物和关键点搞混，因为当时不懂这些还把它混淆的数据加了进来，成为了我卡里的屎山代码。","cite_index":null,"published_at":null,"site_icon":"https://cdn.deepseek.com/site-icons/ngabbs.com","site_name":"NGA玩家社区","query_indexes":[0],"provider":null},"reference":{"id":3,"type":"TOOL_SEARCH","urls":[]},"stage_id":2},{"id":9,"type":"TOOL_SEARCH","status":"WIP","content":null,"queries":[{"query":"Copilot 智能 模式 搜索 功能"}],"results":[],"stage_id":2}]},{"p":"has_pending_fragment","v":false}]}
+
+data: {"p":"response/fragments/-2/status","o":"SET","v":"FINISHED"}
+
+data: {"p":"response/fragments/-3/status","v":"FINISHED"}
+
+data: {"p":"response/fragments/-4/status","v":"FINISHED"}
+
+data: {"p":"response/fragments/-1/results","v":[{"url":"https://www.computerwoche.de/article/4219293/6-tipps-um-mit-microsoft-copilot-besser-zu-recherchieren.html#1","title":"6 Tipps, um mit Microsoft Copilot besser zu recherchieren - 6 Tipps, um mit Microsoft Copilot besser zu recherchieren","snippet":"Standardmäßig ist die Option „Smart“ eingestellt. ... - Der Smart-Modus ist der richtige, wenn Sie so schnell wie möglich Ergebnisse erhalten wollen. ... - Der Search-Modus liefert hingegen Quellenangaben und Links für Ihre Recherche und ist zwei- bis viermal langsamer als der Smart-Modus.","cite_index":null,"published_at":1789660800.0,"site_icon":"https://cdn.deepseek.com/site-icons/computerwoche.de","site_name":"Computerwoche","query_indexes":[0],"provider":null},{"url":"https://searchenginewatch.com/bing-ai-mode-official-copilot-search-ai-overview/","title":"Microsoft makes Bing AI Mode official as it splits Copilot Search into AI Mode and AI Overview","snippet":"AI Mode and AI Overview Bing now has two distinct AI search experiences, AI Mode and AI Overview, both powered by Microsoft’s Copilot technology. ... AI Mode for conversational research and AI Overview for quick summaries in regular search results. Both are powered by Copilot. ... AI Mode, meanwhile, offers a conversational experience for researching topics in depth and comparing ... Best for...","cite_index":null,"published_at":1793462400.0,"site_icon":"https://cdn.deepseek.com/site-icons/searchenginewatch.com","site_name":"Search Engine Watch","query_indexes":[0],"provider":null},{"url":"https://keywordseverywhere.com/news/microsoft-copilot-updates/copilot-search/","title":"Copilot Search: Launch, the Copilot App Search Mode, Copilot Mode's Retirement and the Sign-In Wall, With Sources","snippet":"A Search mode reached the Copilot app on 7th Nov 2025, with prominent citations and a sources pane. ... - A Search mode arrives inside the Copilot appCopilot gained a Search mode: prominent, clickable citations and a sources pane on copilot.com, iOS, Android and Edge.","cite_index":null,"published_at":1761148800.0,"site_icon":"https://cdn.deepseek.com/site-icons/keywordseverywhere.com","site_name":"Keywords Everywhere","query_indexes":[0],"provider":null},{"url":"https://canaltech.com.br/apps/resposta-rapida-smart-e-mais-como-funcionam-os-modelos-de-ia-do-copilot/%22/#1","title":"Resposta rápida, Smart e mais: como funcionam os modelos de IA do Copilot - Publicidade","snippet":"O modo Search conecta o Copilot diretamente à web, trazendo informações atualizadas com citações de fontes. Quando você precisa de dados recentes, notícias, estatísticas ou qualquer conteúdo que vá além do conhecimento já integrado ao sistema, esse modelo é o ideal.","cite_index":null,"published_at":1762012800.0,"site_icon":"https://cdn.deepseek.com/site-icons/canaltech.com.br","site_name":"Canaltech","query_indexes":[0],"provider":null}]}
+
+data: {"p":"response/fragments/-1","o":"BATCH","v":[{"p":"status","v":"FINISHED"},{"p":"content","v":"搜索到 4 个网页"}]}
+
+data: {"p":"response/fragments/-5/status","o":"SET","v":"FINISHED"}
+
+data: {"p":"response/has_pending_fragment","v":true}
+
+data: {"p":"response","o":"BATCH","v":[{"p":"fragments","v":[{"id":2,"type":"THINK","content":"用户想知道“智能搜索模式”是什么。结合之前的对话，他先问了“普通模式”，又问了“深度思考模式”，现在问“智能搜索模式”。这很可能是在问AI助手（比如DeepSeek）的不同模式。我需要解释“智能搜索模式”的概念、功能、适用场景，并可能对比普通模式和深度思考模式。\n\n为了全面获取信息，我将同时进行多项搜索，以覆盖AI智能搜索模式的通用概念、DeepSeek的智能搜索模式特性，以及与其他模式的对比。","elapsed_secs":1.725351949,"references":[],"stage_id":1},{"id":3,"type":"TOOL_SEARCH","status":"FINISHED","content":"搜索到 21 个网页","queries":[{"query":"AI 智能搜索模式 是什么"},{"query":"DeepSeek 智能搜索模式 功能"},{"query":"智能搜索模式 普通模式 深度思考 区别"}],"results":[{"url":"https://baike.baidu.com/item/AIMode/65463498?bst=1793731199.5517ed031988ed04&svcp_stk=1_L6J-RIBYUu7thXopVZiqRCU3hGRckvzlov5xKcZR6zUwRt51aikK1h-cRF1aSNE2TsOEgOeGFfr85YV_axrrpEj25CopjrRsJB7J9UlXTpCUmZqrocEZt7WkH5oBKRTA0Bf5askByuUAJMz9g42Hq82GxKevubxVNLH1_d9ZrLQ%3D#1","title":"AIMode - 人工智能搜索模式","snippet":"该模式作为谷歌搜索的一个独立选项，由Gemini AI模型（如Gemini 2.0/2.5）驱动，它允许用户提出更复杂、更长的查询，通过自然语言交互获取由AI生成的整合性答案，并支持多轮对话与多模态输入 [2-3] [9] [11-12]。","cite_index":null,"published_at":1791907200.0,"site_icon":"https://cdn.deepseek.com/site-icons/baidu.com","site_name":"百度百科","query_indexes":[0],"provider":null},{"url":"https://ai.zhiding.cn/2026/0525/3188087.shtml#1","title":"谷歌搜索正在发生本质性变革：新形态全面解析","snippet":"AI摘要是谷歌搜索中自动生成的简短答案，而AI模式更像是一个对话式的AI助手。在新版体验中，AI摘要可以无缝衔接到AI模式，用户可以在获得初步答案后继续追问，与AI展开多轮对话，直到获得满意的结果，而不再只是被动接收单次生成的答案。","cite_index":null,"published_at":1779638400.0,"site_icon":"https://cdn.deepseek.com/site-icons/zhiding.cn","site_name":"至顶网","query_indexes":[0],"provider":null},{"url":"https://www.racunalniske-novice.com/zh/%e8%b0%b7%e6%ad%8c%e6%90%9c%e7%b4%a2%e6%ad%a3%e5%9c%a8%e5%8f%91%e7%94%9f%e5%8f%98%e5%8c%96/","title":"谷歌搜索正在发生变化","snippet":"对于自然语言表达的问题，用户会更频繁地看到人工智能生成的答案摘要，即“AI概览”。 另一个重要的变化是AI概览和AI模式之间的切换。如果用户在概览中提出后续问题 ... 用户也可以通过在搜索框中附加文档、照片、视频或Chrome标签页直接跳转到AI模式。","cite_index":null,"published_at":1779206400.0,"site_icon":"https://cdn.deepseek.com/site-icons/racunalniske-novice.com","site_name":"Računalniške novice","query_indexes":[0],"provider":null},{"url":"https://bizit.pcmarket.com.hk/google-io-2026-search-revolution-ai-mode-information-agents-gemini-35-flash/","title":"【Google I/O 2026】Google Search 迎來 25 年最大革新 代理式搜尋開創主動智能時代","snippet":"超越傳統自動完成，它加入 AI 驅動的智慧建議，能預測用戶意圖、精煉問題，並支援多模態輸入——包括文字、圖像、影片、檔案，甚至 Chrome 分頁 ... 用戶可在 AI Overviews 中直接追問...","cite_index":null,"published_at":1779206400.0,"site_icon":"https://cdn.deepseek.com/site-icons/pcmarket.com.hk","site_name":"電腦廣場","query_indexes":[0],"provider":null},{"url":"https://www.exmoo.com/article/260411.html","title":"Google搜尋全面AI化 推智慧搜尋框與「資訊代理」功能","snippet":"Google在GoogleI/O2026開發者大會上，大幅展示旗下搜尋服務的AI化轉型方向，宣布正式把全球AI模式（AIMode）預設模型升級為最新Gemini3.5Flash，同時推出被形容為「25年來最大改版」的Google搜尋框更新，進一步把搜尋從傳統關鍵字工具，推向具備推理、代理與長期任務管理能力的AI平台。","cite_index":null,"published_at":1779379200.0,"site_icon":"https://cdn.deepseek.com/site-icons/exmoo.com","site_name":"Exmoo","query_indexes":[0],"provider":null},{"url":"https://qazinform.com/news/google-unveils-biggest-search-overhaul-in-more-than-25-years-28bb4b#1","title":"Google unveils biggest Search overhaul in more than 25 years - Google unveils biggest Search overhaul in more than 25 years","snippet":"The redesigned interface allows users to submit longer and more detailed questions using text, images, videos, files and even Chrome tabs. The company said the ... Google is also introducing what it calls “Search agents,” AI systems designed to monitor information continuously in the background. The agents will scan websites...","cite_index":null,"published_at":1779206400.0,"site_icon":"https://cdn.deepseek.com/site-icons/qazinform.com","site_name":"qazinform.com","query_indexes":[0],"provider":null},{"url":"https://m.163.com/dy/article/KTCNJSAJ0511BLFD.html?spss=adap_pc&referFrom=","title":"Google在AI时代重塑搜索框：Gemini 3.5加持 搜索进入智能对话新阶段","snippet":"新版搜索不仅由 AI 驱动，还以最新发布的 Gemini 3.5 Flash 模型为核心，为全球用户提供全新的搜索体验 ... 它会主动预测用户意图，并通过 AI 驱动的智能建议协助用户完善提问，功能远不止以往的自动补全那样简单。","cite_index":null,"published_at":1779206400.0,"site_icon":"https://cdn.deepseek.com/site-icons/163.com","site_name":"手机网易网","query_indexes":[0],"provider":null},{"url":"https://api-docs.deepseek.com/updates/","title":"Change Log | DeepSeek API Docs","snippet":"DeepSeek Search is an AI-native general-purpose search engine that indexes hundreds of billions of web pages, supports multilingual search ... It filters SEO spam, GEO manipulation, and low-quality AIGC through strict detection mechanisms, ensuring authoritative and trustworthy information for users and LLMs. For usage details...","cite_index":null,"published_at":1794499200.0,"site_icon":"https://cdn.deepseek.com/site-icons/deepseek.com","site_name":"DeepSeek","query_indexes":[0],"provider":null},{"url":"https://api-docs.deepseek.com/zh-cn/news/news261113/","title":"DeepSeek 发布全家桶应用 API | DeepSeek API Docs","snippet":"联网搜索：在非思考模式下，打开deepseek_web_search 工具后，模型可根据提问自动发起网页或图片搜索并附引用作答； - 深度思考搜索：在思考模式下，打开deepseek_web_search 工具后，模型可在多步推理中自主联网搜索与阅读链接...","cite_index":null,"published_at":1794499200.0,"site_icon":"https://cdn.deepseek.com/site-icons/deepseek.com","site_name":"DeepSeek","query_indexes":[0],"provider":null},{"url":"https://ai.zol.com.cn/1272/12726822.html","title":"DeepSeek正式开放全功能API：集成搜索、文件处理、语音交互与安全管控","snippet":"联网搜索：在常规对话模式下启用deepseek_web_search工具，模型可依据用户提问自动执行网页或图片检索，并在回答中附带引用来源； 深度思考搜索：切换至思考模式后启用同一工具，模型将自主规划多步推理路径，在过程中动态发起搜索、阅读网页、交叉验证信息，实现更深层的问题求解...","cite_index":null,"published_at":1794585600.0,"site_icon":"https://cdn.deepseek.com/site-icons/zol.com.cn","site_name":"中关村在线","query_indexes":[0],"provider":null},{"url":"https://api-docs.deepseek.com/zh-cn/guides/web_tools.md","title":"","snippet":"[联网搜索](#web-search) | 声明 `deepseek_web_search`，关闭思考 | 模型根据提问自动发起搜索，并附引用作答","cite_index":null,"published_at":null,"site_icon":"https://cdn.deepseek.com/site-icons/deepseek.com","site_name":"DeepSeek","query_indexes":[0],"provider":null},{"url":"https://www.chinaz.com/ainews/26907.shtml#1","title":"DeepSeek 推出专家模式，智能搜索再升级 - DeepSeek 推出专家模式，智能搜索再升级","snippet":"“快速模式” 专为日常对话设计，具备即时响应的能力，并支持识别图片和文件中的文字，便于用户快速获取信息。而 “专家模式” 则专注于解决复杂的问题，支持更深入的思考和智能搜索。尽管当前此模式不支持文件上传及多模态功能...","cite_index":null,"published_at":1775577600.0,"site_icon":"https://cdn.deepseek.com/site-icons/chinaz.com","site_name":"CHINAZ","query_indexes":[0],"provider":null},{"url":"https://deepseek-fr.ai/guide/deepseek-web-search/#1","title":"Recherche web avec DeepSeek : mode d’emploi et sources - Aucun résultat","snippet":"La recherche web avec DeepSeek permet de rechercher des informations sur Internet pour répondre à une question, plutôt que de s’appuyer uniquement sur les connaissances du modèle. ... Search et DeepThink ne remplissent pas le même rôle : la recherche récupère des informations externes, tandis que le raisonnement aide le modèle à traiter une tâche. ... Son annonce officielle de l’application présente également la recherche web","cite_index":null,"published_at":1793376000.0,"site_icon":"https://cdn.deepseek.com/site-icons/deepseek-fr.ai","site_name":"DeepSeek en Français","query_indexes":[0],"provider":null},{"url":"https://tech.ifeng.com/c/8y1pujRn4tY","title":"DeepSeek发布全家桶应用API：开发者将能1:1复刻完整DeepSeek App","snippet":"联网搜索：在非思考模式下，打开 deepseek_web_search 工具后，模型可根据提问自动发起网页或图片搜索并附引用作答； 深度思考搜索：在思考模式下，打开 deepseek_web_search 工具后，模型可在多步推理中自主联网搜索与阅读链接...","cite_index":null,"published_at":1794499200.0,"site_icon":"https://cdn.deepseek.com/site-icons/ifeng.com","site_name":"凤凰网科技","query_indexes":[0],"provider":null},{"url":"https://deepseek.fr/deepseek-search-api/","title":"DeepSeek Search : moteur maison et API Search testés - DeepSeek","snippet":"grâce à une API Search et une API Fetch, les programmes et les agents IA peuvent désormais effectuer des recherches sur le Web et récupérer des pages sous forme de texte. ... Search renvoie des résultats de recherche, Fetch convertit une page Web en texte (Markdown).","cite_index":null,"published_at":1793030400.0,"site_icon":"https://cdn.deepseek.com/site-icons/deepseek.fr","site_name":"DeepSeek","query_indexes":[0],"provider":null},{"url":"https://ngabbs.com/read.php?page=1&tid=43269724&rand=900","title":"deepseek这三个模式有什么区别吗？","snippet":"普通模式，效率最快的，但信息可信度是最差的，因为老是把剧情人物和关键点搞混，因为当时不懂这些还把它混淆的数据加了进来，成为了我卡里的屎山代码。","cite_index":null,"published_at":null,"site_icon":"https://cdn.deepseek.com/site-icons/ngabbs.com","site_name":"NGA玩家社区","query_indexes":[0],"provider":null},{"url":"https://mundobytes.com/zh-CN/Copilot-%E7%9A%84%E5%BF%AB%E9%80%9F%E5%93%8D%E5%BA%94%E6%A8%A1%E5%BC%8F%E3%80%81%E6%B7%B1%E5%BA%A6%E6%80%9D%E8%80%83%E6%A8%A1%E5%BC%8F%E3%80%81%E5%AD%A6%E4%B9%A0%E6%A8%A1%E5%BC%8F%E5%92%8C%E6%90%9C%E7%B4%A2%E6%A8%A1%E5%BC%8F%E5%88%86%E5%88%AB%E7%94%A8%E4%BA%8E%E4%BB%80%E4%B9%88%E7%94%A8%E9%80%94%EF%BC%9F/#1","title":"快速响应、深入思考、学习和搜索分别有什么作用？ - Copilot 的快速响应模式、深度思考模式、学习模式和搜索模式分别用于什么用途？","snippet":"“学习与探索”和“智能搜索”的功能 ... - 深入思考（深度推理）： 形成更周全的回答需要更长的时间（最多几秒钟） ... - 在“深入思考”和“智能思考”模式下，副驾驶可能需要更长的时间来进行推理。 在此期间 ... “深度思考”是 Copilot 的深思熟虑推理模式。它的目标是超越表面现象...","cite_index":null,"published_at":1763395200.0,"site_icon":"https://cdn.deepseek.com/site-icons/mundobytes.com","site_name":"Mundobytes","query_indexes":[0],"provider":null},{"url":"https://book.qq.com/book-read/56107431/9","title":"DeepSeek实操应用大全","snippet":"除了普通的提问模式，在DeepSeek中还有“深度思考”与“联网搜索”两种拓展模式可供用户使用 ... 基础的提问模式使用的是基础模型，它的特点是高效便捷，回答的内容高度依赖于我们所提的问题，适用于绝大多数的任务。 而深度思考模式所用的则是推理模型，适用于复杂推理和深度分析任务。这一模式所给出的回答是发散式的...","cite_index":null,"published_at":1756915200.0,"site_icon":"https://cdn.deepseek.com/site-icons/qq.com","site_name":"QQ阅读","query_indexes":[0],"provider":null},{"url":"https://docs.thoughtspot.com/cloud/26.11.0.cl/spotter-research-mode","title":"Search and Deep analysis modes :: ThoughtSpot Documentation","snippet":"Both modes utilize the same agentic tool calls— such as executing Python code ... or searching unstructured apps like Slack– but they differ fundamentally in their reasoning and prompt complexity. ... Designed for high-frequency, quick insights. ... If Search mode is a high-speed calculator that gives you the right sum instantly, Deep analysis mode is the mathematician who shows the entire proof...","cite_index":null,"published_at":null,"site_icon":"https://cdn.deepseek.com/site-icons/thoughtspot.com","site_name":"ThoughtSpot","query_indexes":[0],"provider":null},{"url":"https://mundobytes.com/zh-TW/Copilot-%E7%9A%84%E5%BF%AB%E9%80%9F%E5%8F%8D%E6%87%89%E6%A8%A1%E5%BC%8F%E3%80%81%E6%B7%B1%E5%BA%A6%E6%80%9D%E8%80%83%E6%A8%A1%E5%BC%8F%E3%80%81%E5%AD%B8%E7%BF%92%E6%A8%A1%E5%BC%8F%E5%92%8C%E6%90%9C%E5%B0%8B%E6%A8%A1%E5%BC%8F%E5%88%86%E5%88%A5%E7%94%A8%E6%96%BC%E4%BD%95%E7%A8%AE%E7%94%A8%E9%80%94%EF%BC%9F/#content#1","title":"快速反應、深入思考、學習和搜尋分別有什麼作用？ - Copilot 的快速反應模式、深度思考模式、學習模式和搜尋模式分別用於何種用途？","snippet":"的快速反應模式、深度思考模式、學習模式和搜尋模式分別用於何種用途 ... - 快速響應： 非常適合即時、簡單的查詢。速度至關重要 ... - 深入思考（深度推理）： 形成更周全的回答需要更長的時間（最多幾秒鐘） ... - 智能（智慧）： 他使用 GPT-5 模型 ... 「深入思考」是 Copilot 的深思熟慮推理模式。 他們的使命是超越表面現象...","cite_index":null,"published_at":1763395200.0,"site_icon":"https://cdn.deepseek.com/site-icons/mundobytes.com","site_name":"Mundobytes","query_indexes":[0],"provider":null},{"url":"https://book.qq.com/book-read/59897488/32","title":"DeepSeek助力短视频创作拍摄、剪辑、调色与特效制作（剪映+Premiere·全彩微课版）","snippet":"· 深度思考（R1）：适用于复杂推理、代码开发、数学问题等需要深度分析思考的场景。该模式逻辑性强、思维链完整，但响应速度相对较慢。 · 联网搜索：适用于查询最新信息...","cite_index":null,"published_at":1784044800.0,"site_icon":"https://cdn.deepseek.com/site-icons/qq.com","site_name":"QQ阅读","query_indexes":[0],"provider":null}],"stage_id":1},{"id":4,"type":"THINK","content":"搜索结果出来了。结果0是“AIMode - 人工智能搜索模式”，来自百度百科，描述了Google的AI Mode。结果1和2是DeepSeek的API文档，提到了“联网搜索”和“深度思考搜索”。结果5提到DeepSeek有“联网搜索”模式。结果0（来自ngabbs.com）讨论了DeepSeek的模式区别。结果1-4提到了Microsoft Copilot的模式，包括“智能”模式。\n\n用户可能是在问AI助手（比如DeepSeek）的“智能搜索模式”。我需要综合这些信息来解释。为了全面了解不同平台（DeepSeek、Google、Copilot）的“智能搜索模式”，我需要同时打开这些相关的链接。","elapsed_secs":1.242525644,"references":[],"stage_id":2},{"id":5,"type":"TOOL_OPEN","status":"FINISHED","result":{"url":"https://baike.baidu.com/item/AIMode/65463498?bst=1793731199.5517ed031988ed04&svcp_stk=1_L6J-RIBYUu7thXopVZiqRCU3hGRckvzlov5xKcZR6zUwRt51aikK1h-cRF1aSNE2TsOEgOeGFfr85YV_axrrpEj25CopjrRsJB7J9UlXTpCUmZqrocEZt7WkH5oBKRTA0Bf5askByuUAJMz9g42Hq82GxKevubxVNLH1_d9ZrLQ%3D#1","title":"AIMode - 人工智能搜索模式","snippet":"该模式作为谷歌搜索的一个独立选项，由Gemini AI模型（如Gemini 2.0/2.5）驱动，它允许用户提出更复杂、更长的查询，通过自然语言交互获取由AI生成的整合性答案，并支持多轮对话与多模态输入 [2-3] [9] [11-12]。","cite_index":null,"published_at":1791907200.0,"site_icon":"https://cdn.deepseek.com/site-icons/baidu.com","site_name":"百度百科","query_indexes":[0],"provider":null},"reference":{"id":3,"type":"TOOL_SEARCH","urls":[]},"stage_id":2},{"id":6,"type":"TOOL_OPEN","status":"FINISHED","result":{"url":"https://api-docs.deepseek.com/updates/","title":"Change Log | DeepSeek API Docs","snippet":"DeepSeek Search is an AI-native general-purpose search engine that indexes hundreds of billions of web pages, supports multilingual search ... It filters SEO spam, GEO manipulation, and low-quality AIGC through strict detection mechanisms, ensuring authoritative and trustworthy information for users and LLMs. For usage details...","cite_index":null,"published_at":1794499200.0,"site_icon":"https://cdn.deepseek.com/site-icons/deepseek.com","site_name":"DeepSeek","query_indexes":[0],"provider":null},"reference":{"id":3,"type":"TOOL_SEARCH","urls":[]},"stage_id":2},{"id":7,"type":"TOOL_OPEN","status":"FINISHED","result":{"url":"https://api-docs.deepseek.com/zh-cn/news/news261113/","title":"DeepSeek 发布全家桶应用 API | DeepSeek API Docs","snippet":"联网搜索：在非思考模式下，打开deepseek_web_search 工具后，模型可根据提问自动发起网页或图片搜索并附引用作答； - 深度思考搜索：在思考模式下，打开deepseek_web_search 工具后，模型可在多步推理中自主联网搜索与阅读链接...","cite_index":null,"published_at":1794499200.0,"site_icon":"https://cdn.deepseek.com/site-icons/deepseek.com","site_name":"DeepSeek","query_indexes":[0],"provider":null},"reference":{"id":3,"type":"TOOL_SEARCH","urls":[]},"stage_id":2},{"id":8,"type":"TOOL_OPEN","status":"FINISHED","result":{"url":"https://ngabbs.com/read.php?page=1&tid=43269724&rand=900","title":"deepseek这三个模式有什么区别吗？","snippet":"普通模式，效率最快的，但信息可信度是最差的，因为老是把剧情人物和关键点搞混，因为当时不懂这些还把它混淆的数据加了进来，成为了我卡里的屎山代码。","cite_index":null,"published_at":null,"site_icon":"https://cdn.deepseek.com/site-icons/ngabbs.com","site_name":"NGA玩家社区","query_indexes":[0],"provider":null},"reference":{"id":3,"type":"TOOL_SEARCH","urls":[]},"stage_id":2},{"id":9,"type":"TOOL_SEARCH","status":"FINISHED","content":"搜索到 4 个网页","queries":[{"query":"Copilot 智能 模式 搜索 功能"}],"results":[{"url":"https://www.computerwoche.de/article/4219293/6-tipps-um-mit-microsoft-copilot-besser-zu-recherchieren.html#1","title":"6 Tipps, um mit Microsoft Copilot besser zu recherchieren - 6 Tipps, um mit Microsoft Copilot besser zu recherchieren","snippet":"Standardmäßig ist die Option „Smart“ eingestellt. ... - Der Smart-Modus ist der richtige, wenn Sie so schnell wie möglich Ergebnisse erhalten wollen. ... - Der Search-Modus liefert hingegen Quellenangaben und Links für Ihre Recherche und ist zwei- bis viermal langsamer als der Smart-Modus.","cite_index":null,"published_at":1789660800.0,"site_icon":"https://cdn.deepseek.com/site-icons/computerwoche.de","site_name":"Computerwoche","query_indexes":[0],"provider":null},{"url":"https://searchenginewatch.com/bing-ai-mode-official-copilot-search-ai-overview/","title":"Microsoft makes Bing AI Mode official as it splits Copilot Search into AI Mode and AI Overview","snippet":"AI Mode and AI Overview Bing now has two distinct AI search experiences, AI Mode and AI Overview, both powered by Microsoft’s Copilot technology. ... AI Mode for conversational research and AI Overview for quick summaries in regular search results. Both are powered by Copilot. ... AI Mode, meanwhile, offers a conversational experience for researching topics in depth and comparing ... Best for...","cite_index":null,"published_at":1793462400.0,"site_icon":"https://cdn.deepseek.com/site-icons/searchenginewatch.com","site_name":"Search Engine Watch","query_indexes":[0],"provider":null},{"url":"https://keywordseverywhere.com/news/microsoft-copilot-updates/copilot-search/","title":"Copilot Search: Launch, the Copilot App Search Mode, Copilot Mode's Retirement and the Sign-In Wall, With Sources","snippet":"A Search mode reached the Copilot app on 7th Nov 2025, with prominent citations and a sources pane. ... - A Search mode arrives inside the Copilot appCopilot gained a Search mode: prominent, clickable citations and a sources pane on copilot.com, iOS, Android and Edge.","cite_index":null,"published_at":1761148800.0,"site_icon":"https://cdn.deepseek.com/site-icons/keywordseverywhere.com","site_name":"Keywords Everywhere","query_indexes":[0],"provider":null},{"url":"https://canaltech.com.br/apps/resposta-rapida-smart-e-mais-como-funcionam-os-modelos-de-ia-do-copilot/%22/#1","title":"Resposta rápida, Smart e mais: como funcionam os modelos de IA do Copilot - Publicidade","snippet":"O modo Search conecta o Copilot diretamente à web, trazendo informações atualizadas com citações de fontes. Quando você precisa de dados recentes, notícias, estatísticas ou qualquer conteúdo que vá além do conhecimento já integrado ao sistema, esse modelo é o ideal.","cite_index":null,"published_at":1762012800.0,"site_icon":"https://cdn.deepseek.com/site-icons/canaltech.com.br","site_name":"Canaltech","query_indexes":[0],"provider":null}],"stage_id":2},{"id":10,"type":"THINK","content":"这些","elapsed_secs":null,"references":[],"stage_id":3}]},{"p":"has_pending_fragment","v":false}]}
+
+data: {"p":"response/fragments/-1/content","o":"APPEND","v":"搜索结果"}
+
+data: {"v":"提供了"}
+
+data: {"v":"关于"}
+
+data: {"v":"“"}
+
+data: {"v":"智能"}
+
+data: {"v":"搜索"}
+
+data: {"v":"模式"}
+
+data: {"v":"”"}
+
+data: {"v":"的"}
+
+data: {"v":"多种"}
+
+data: {"v":"视角"}
+
+data: {"v":"。"}
+
+data: {"v":"谷歌"}
+
+data: {"v":"的"}
+
+data: {"v":"“"}
+
+data: {"v":"AI"}
+
+data: {"v":" Mode"}
+
+data: {"v":"”"}
+
+data: {"v":"是一个"}
+
+data: {"v":"独立"}
+
+data: {"v":"选项"}
+
+data: {"v":"，"}
+
+data: {"v":"由"}
+
+data: {"v":"Gem"}
+
+data: {"v":"ini"}
+
+data: {"v":"驱动"}
+
+data: {"v":"，"}
+
+data: {"v":"支持"}
+
+data: {"v":"复杂"}
+
+data: {"v":"查询"}
+
+data: {"v":"和多"}
+
+data: {"v":"轮"}
+
+data: {"v":"对话"}
+
+data: {"v":"。"}
+
+data: {"v":"Deep"}
+
+data: {"v":"Se"}
+
+data: {"v":"ek"}
+
+data: {"v":"有"}
+
+data: {"v":"“"}
+
+data: {"v":"联网"}
+
+data: {"v":"搜索"}
+
+data: {"v":"”"}
+
+data: {"v":"模式"}
+
+data: {"v":"，"}
+
+data: {"v":"可以在"}
+
+data: {"v":"非"}
+
+data: {"v":"思考"}
+
+data: {"v":"模式下"}
+
+data: {"v":"进行"}
+
+data: {"v":"网页"}
+
+data: {"v":"搜索"}
+
+data: {"v":"并"}
+
+data: {"v":"附"}
+
+data: {"v":"上"}
+
+data: {"v":"引用"}
+
+data: {"v":"，"}
+
+data: {"v":"而在"}
+
+data: {"v":"思考"}
+
+data: {"v":"模式下"}
+
+data: {"v":"则"}
+
+data: {"v":"可以进行"}
+
+data: {"v":"“"}
+
+data: {"v":"深度"}
+
+data: {"v":"思考"}
+
+data: {"v":"搜索"}
+
+data: {"v":"”。"}
+
+data: {"v":"Cop"}
+
+data: {"v":"ilot"}
+
+data: {"v":"也有"}
+
+data: {"v":"“"}
+
+data: {"v":"智能"}
+
+data: {"v":"”"}
+
+data: {"v":"模式"}
+
+data: {"v":"，"}
+
+data: {"v":"注重"}
+
+data: {"v":"快速"}
+
+data: {"v":"给出"}
+
+data: {"v":"结果"}
+
+data: {"v":"。\n\n"}
+
+data: {"v":"用户"}
+
+data: {"v":"可能"}
+
+data: {"v":"是在"}
+
+data: {"v":"问"}
+
+data: {"v":"AI"}
+
+data: {"v":"助手"}
+
+data: {"v":"（"}
+
+data: {"v":"比如"}
+
+data: {"v":"Deep"}
+
+data: {"v":"Se"}
+
+data: {"v":"ek"}
+
+data: {"v":"）"}
+
+data: {"v":"的"}
+
+data: {"v":"“"}
+
+data: {"v":"智能"}
+
+data: {"v":"搜索"}
+
+data: {"v":"模式"}
+
+data: {"v":"”。"}
+
+data: {"v":"我的"}
+
+data: {"v":"回答"}
+
+data: {"v":"需要"}
+
+data: {"v":"解释"}
+
+data: {"v":"这个概念"}
+
+data: {"v":"，"}
+
+data: {"v":"并"}
+
+data: {"v":"重点"}
+
+data: {"v":"说明"}
+
+data: {"v":"它与"}
+
+data: {"v":"“"}
+
+data: {"v":"普通"}
+
+data: {"v":"模式"}
+
+data: {"v":"”"}
+
+data: {"v":"和"}
+
+data: {"v":"“"}
+
+data: {"v":"深度"}
+
+data: {"v":"思考"}
+
+data: {"v":"模式"}
+
+data: {"v":"”"}
+
+data: {"v":"的区别"}
+
+data: {"v":"。"}
+
+data: {"v":"我可以"}
+
+data: {"v":"从"}
+
+data: {"v":"几个"}
+
+data: {"v":"层面"}
+
+data: {"v":"来"}
+
+data: {"v":"组织"}
+
+data: {"v":"回答"}
+
+data: {"v":"："}
+
+data: {"v":"先"}
+
+data: {"v":"给出"}
+
+data: {"v":"一个"}
+
+data: {"v":"概括"}
+
+data: {"v":"性的"}
+
+data: {"v":"定义"}
+
+data: {"v":"，"}
+
+data: {"v":"然后"}
+
+data: {"v":"分"}
+
+data: {"v":"平台"}
+
+data: {"v":"（"}
+
+data: {"v":"Deep"}
+
+data: {"v":"Se"}
+
+data: {"v":"ek"}
+
+data: {"v":"、"}
+
+data: {"v":"Google"}
+
+data: {"v":"、"}
+
+data: {"v":"Cop"}
+
+data: {"v":"ilot"}
+
+data: {"v":"）"}
+
+data: {"v":"具体"}
+
+data: {"v":"说明"}
+
+data: {"v":"，"}
+
+data: {"v":"最后"}
+
+data: {"v":"用一个"}
+
+data: {"v":"对比"}
+
+data: {"v":"表格"}
+
+data: {"v":"来"}
+
+data: {"v":"总结"}
+
+data: {"v":"。"}
+
+data: {"p":"response/fragments/-1/elapsed_secs","o":"SET","v":1.011093799}
+
+data: {"p":"response/fragments","v":[{"id":2,"type":"THINK","content":"用户想知道“智能搜索模式”是什么。结合之前的对话，他先问了“普通模式”，又问了“深度思考模式”，现在问“智能搜索模式”。这很可能是在问AI助手（比如DeepSeek）的不同模式。我需要解释“智能搜索模式”的概念、功能、适用场景，并可能对比普通模式和深度思考模式。\n\n为了全面获取信息，我将同时进行多项搜索，以覆盖AI智能搜索模式的通用概念、DeepSeek的智能搜索模式特性，以及与其他模式的对比。","elapsed_secs":1.725351949,"references":[],"stage_id":1},{"id":3,"type":"TOOL_SEARCH","status":"FINISHED","content":"搜索到 21 个网页","queries":[{"query":"AI 智能搜索模式 是什么"},{"query":"DeepSeek 智能搜索模式 功能"},{"query":"智能搜索模式 普通模式 深度思考 区别"}],"results":[{"url":"https://baike.baidu.com/item/AIMode/65463498?bst=1793731199.5517ed031988ed04&svcp_stk=1_L6J-RIBYUu7thXopVZiqRCU3hGRckvzlov5xKcZR6zUwRt51aikK1h-cRF1aSNE2TsOEgOeGFfr85YV_axrrpEj25CopjrRsJB7J9UlXTpCUmZqrocEZt7WkH5oBKRTA0Bf5askByuUAJMz9g42Hq82GxKevubxVNLH1_d9ZrLQ%3D#1","title":"AIMode - 人工智能搜索模式","snippet":"该模式作为谷歌搜索的一个独立选项，由Gemini AI模型（如Gemini 2.0/2.5）驱动，它允许用户提出更复杂、更长的查询，通过自然语言交互获取由AI生成的整合性答案，并支持多轮对话与多模态输入 [2-3] [9] [11-12]。","cite_index":null,"published_at":1791907200.0,"site_icon":"https://cdn.deepseek.com/site-icons/baidu.com","site_name":"百度百科","query_indexes":[0],"provider":null},{"url":"https://ai.zhiding.cn/2026/0525/3188087.shtml#1","title":"谷歌搜索正在发生本质性变革：新形态全面解析","snippet":"AI摘要是谷歌搜索中自动生成的简短答案，而AI模式更像是一个对话式的AI助手。在新版体验中，AI摘要可以无缝衔接到AI模式，用户可以在获得初步答案后继续追问，与AI展开多轮对话，直到获得满意的结果，而不再只是被动接收单次生成的答案。","cite_index":null,"published_at":1779638400.0,"site_icon":"https://cdn.deepseek.com/site-icons/zhiding.cn","site_name":"至顶网","query_indexes":[0],"provider":null},{"url":"https://www.racunalniske-novice.com/zh/%e8%b0%b7%e6%ad%8c%e6%90%9c%e7%b4%a2%e6%ad%a3%e5%9c%a8%e5%8f%91%e7%94%9f%e5%8f%98%e5%8c%96/","title":"谷歌搜索正在发生变化","snippet":"对于自然语言表达的问题，用户会更频繁地看到人工智能生成的答案摘要，即“AI概览”。 另一个重要的变化是AI概览和AI模式之间的切换。如果用户在概览中提出后续问题 ... 用户也可以通过在搜索框中附加文档、照片、视频或Chrome标签页直接跳转到AI模式。","cite_index":null,"published_at":1779206400.0,"site_icon":"https://cdn.deepseek.com/site-icons/racunalniske-novice.com","site_name":"Računalniške novice","query_indexes":[0],"provider":null},{"url":"https://bizit.pcmarket.com.hk/google-io-2026-search-revolution-ai-mode-information-agents-gemini-35-flash/","title":"【Google I/O 2026】Google Search 迎來 25 年最大革新 代理式搜尋開創主動智能時代","snippet":"超越傳統自動完成，它加入 AI 驅動的智慧建議，能預測用戶意圖、精煉問題，並支援多模態輸入——包括文字、圖像、影片、檔案，甚至 Chrome 分頁 ... 用戶可在 AI Overviews 中直接追問...","cite_index":null,"published_at":1779206400.0,"site_icon":"https://cdn.deepseek.com/site-icons/pcmarket.com.hk","site_name":"電腦廣場","query_indexes":[0],"provider":null},{"url":"https://www.exmoo.com/article/260411.html","title":"Google搜尋全面AI化 推智慧搜尋框與「資訊代理」功能","snippet":"Google在GoogleI/O2026開發者大會上，大幅展示旗下搜尋服務的AI化轉型方向，宣布正式把全球AI模式（AIMode）預設模型升級為最新Gemini3.5Flash，同時推出被形容為「25年來最大改版」的Google搜尋框更新，進一步把搜尋從傳統關鍵字工具，推向具備推理、代理與長期任務管理能力的AI平台。","cite_index":null,"published_at":1779379200.0,"site_icon":"https://cdn.deepseek.com/site-icons/exmoo.com","site_name":"Exmoo","query_indexes":[0],"provider":null},{"url":"https://qazinform.com/news/google-unveils-biggest-search-overhaul-in-more-than-25-years-28bb4b#1","title":"Google unveils biggest Search overhaul in more than 25 years - Google unveils biggest Search overhaul in more than 25 years","snippet":"The redesigned interface allows users to submit longer and more detailed questions using text, images, videos, files and even Chrome tabs. The company said the ... Google is also introducing what it calls “Search agents,” AI systems designed to monitor information continuously in the background. The agents will scan websites...","cite_index":null,"published_at":1779206400.0,"site_icon":"https://cdn.deepseek.com/site-icons/qazinform.com","site_name":"qazinform.com","query_indexes":[0],"provider":null},{"url":"https://m.163.com/dy/article/KTCNJSAJ0511BLFD.html?spss=adap_pc&referFrom=","title":"Google在AI时代重塑搜索框：Gemini 3.5加持 搜索进入智能对话新阶段","snippet":"新版搜索不仅由 AI 驱动，还以最新发布的 Gemini 3.5 Flash 模型为核心，为全球用户提供全新的搜索体验 ... 它会主动预测用户意图，并通过 AI 驱动的智能建议协助用户完善提问，功能远不止以往的自动补全那样简单。","cite_index":null,"published_at":1779206400.0,"site_icon":"https://cdn.deepseek.com/site-icons/163.com","site_name":"手机网易网","query_indexes":[0],"provider":null},{"url":"https://api-docs.deepseek.com/updates/","title":"Change Log | DeepSeek API Docs","snippet":"DeepSeek Search is an AI-native general-purpose search engine that indexes hundreds of billions of web pages, supports multilingual search ... It filters SEO spam, GEO manipulation, and low-quality AIGC through strict detection mechanisms, ensuring authoritative and trustworthy information for users and LLMs. For usage details...","cite_index":null,"published_at":1794499200.0,"site_icon":"https://cdn.deepseek.com/site-icons/deepseek.com","site_name":"DeepSeek","query_indexes":[0],"provider":null},{"url":"https://api-docs.deepseek.com/zh-cn/news/news261113/","title":"DeepSeek 发布全家桶应用 API | DeepSeek API Docs","snippet":"联网搜索：在非思考模式下，打开deepseek_web_search 工具后，模型可根据提问自动发起网页或图片搜索并附引用作答； - 深度思考搜索：在思考模式下，打开deepseek_web_search 工具后，模型可在多步推理中自主联网搜索与阅读链接...","cite_index":null,"published_at":1794499200.0,"site_icon":"https://cdn.deepseek.com/site-icons/deepseek.com","site_name":"DeepSeek","query_indexes":[0],"provider":null},{"url":"https://ai.zol.com.cn/1272/12726822.html","title":"DeepSeek正式开放全功能API：集成搜索、文件处理、语音交互与安全管控","snippet":"联网搜索：在常规对话模式下启用deepseek_web_search工具，模型可依据用户提问自动执行网页或图片检索，并在回答中附带引用来源； 深度思考搜索：切换至思考模式后启用同一工具，模型将自主规划多步推理路径，在过程中动态发起搜索、阅读网页、交叉验证信息，实现更深层的问题求解...","cite_index":null,"published_at":1794585600.0,"site_icon":"https://cdn.deepseek.com/site-icons/zol.com.cn","site_name":"中关村在线","query_indexes":[0],"provider":null},{"url":"https://api-docs.deepseek.com/zh-cn/guides/web_tools.md","title":"","snippet":"[联网搜索](#web-search) | 声明 `deepseek_web_search`，关闭思考 | 模型根据提问自动发起搜索，并附引用作答","cite_index":null,"published_at":null,"site_icon":"https://cdn.deepseek.com/site-icons/deepseek.com","site_name":"DeepSeek","query_indexes":[0],"provider":null},{"url":"https://www.chinaz.com/ainews/26907.shtml#1","title":"DeepSeek 推出专家模式，智能搜索再升级 - DeepSeek 推出专家模式，智能搜索再升级","snippet":"“快速模式” 专为日常对话设计，具备即时响应的能力，并支持识别图片和文件中的文字，便于用户快速获取信息。而 “专家模式” 则专注于解决复杂的问题，支持更深入的思考和智能搜索。尽管当前此模式不支持文件上传及多模态功能...","cite_index":null,"published_at":1775577600.0,"site_icon":"https://cdn.deepseek.com/site-icons/chinaz.com","site_name":"CHINAZ","query_indexes":[0],"provider":null},{"url":"https://deepseek-fr.ai/guide/deepseek-web-search/#1","title":"Recherche web avec DeepSeek : mode d’emploi et sources - Aucun résultat","snippet":"La recherche web avec DeepSeek permet de rechercher des informations sur Internet pour répondre à une question, plutôt que de s’appuyer uniquement sur les connaissances du modèle. ... Search et DeepThink ne remplissent pas le même rôle : la recherche récupère des informations externes, tandis que le raisonnement aide le modèle à traiter une tâche. ... Son annonce officielle de l’application présente également la recherche web","cite_index":null,"published_at":1793376000.0,"site_icon":"https://cdn.deepseek.com/site-icons/deepseek-fr.ai","site_name":"DeepSeek en Français","query_indexes":[0],"provider":null},{"url":"https://tech.ifeng.com/c/8y1pujRn4tY","title":"DeepSeek发布全家桶应用API：开发者将能1:1复刻完整DeepSeek App","snippet":"联网搜索：在非思考模式下，打开 deepseek_web_search 工具后，模型可根据提问自动发起网页或图片搜索并附引用作答； 深度思考搜索：在思考模式下，打开 deepseek_web_search 工具后，模型可在多步推理中自主联网搜索与阅读链接...","cite_index":null,"published_at":1794499200.0,"site_icon":"https://cdn.deepseek.com/site-icons/ifeng.com","site_name":"凤凰网科技","query_indexes":[0],"provider":null},{"url":"https://deepseek.fr/deepseek-search-api/","title":"DeepSeek Search : moteur maison et API Search testés - DeepSeek","snippet":"grâce à une API Search et une API Fetch, les programmes et les agents IA peuvent désormais effectuer des recherches sur le Web et récupérer des pages sous forme de texte. ... Search renvoie des résultats de recherche, Fetch convertit une page Web en texte (Markdown).","cite_index":null,"published_at":1793030400.0,"site_icon":"https://cdn.deepseek.com/site-icons/deepseek.fr","site_name":"DeepSeek","query_indexes":[0],"provider":null},{"url":"https://ngabbs.com/read.php?page=1&tid=43269724&rand=900","title":"deepseek这三个模式有什么区别吗？","snippet":"普通模式，效率最快的，但信息可信度是最差的，因为老是把剧情人物和关键点搞混，因为当时不懂这些还把它混淆的数据加了进来，成为了我卡里的屎山代码。","cite_index":null,"published_at":null,"site_icon":"https://cdn.deepseek.com/site-icons/ngabbs.com","site_name":"NGA玩家社区","query_indexes":[0],"provider":null},{"url":"https://mundobytes.com/zh-CN/Copilot-%E7%9A%84%E5%BF%AB%E9%80%9F%E5%93%8D%E5%BA%94%E6%A8%A1%E5%BC%8F%E3%80%81%E6%B7%B1%E5%BA%A6%E6%80%9D%E8%80%83%E6%A8%A1%E5%BC%8F%E3%80%81%E5%AD%A6%E4%B9%A0%E6%A8%A1%E5%BC%8F%E5%92%8C%E6%90%9C%E7%B4%A2%E6%A8%A1%E5%BC%8F%E5%88%86%E5%88%AB%E7%94%A8%E4%BA%8E%E4%BB%80%E4%B9%88%E7%94%A8%E9%80%94%EF%BC%9F/#1","title":"快速响应、深入思考、学习和搜索分别有什么作用？ - Copilot 的快速响应模式、深度思考模式、学习模式和搜索模式分别用于什么用途？","snippet":"“学习与探索”和“智能搜索”的功能 ... - 深入思考（深度推理）： 形成更周全的回答需要更长的时间（最多几秒钟） ... - 在“深入思考”和“智能思考”模式下，副驾驶可能需要更长的时间来进行推理。 在此期间 ... “深度思考”是 Copilot 的深思熟虑推理模式。它的目标是超越表面现象...","cite_index":null,"published_at":1763395200.0,"site_icon":"https://cdn.deepseek.com/site-icons/mundobytes.com","site_name":"Mundobytes","query_indexes":[0],"provider":null},{"url":"https://book.qq.com/book-read/56107431/9","title":"DeepSeek实操应用大全","snippet":"除了普通的提问模式，在DeepSeek中还有“深度思考”与“联网搜索”两种拓展模式可供用户使用 ... 基础的提问模式使用的是基础模型，它的特点是高效便捷，回答的内容高度依赖于我们所提的问题，适用于绝大多数的任务。 而深度思考模式所用的则是推理模型，适用于复杂推理和深度分析任务。这一模式所给出的回答是发散式的...","cite_index":null,"published_at":1756915200.0,"site_icon":"https://cdn.deepseek.com/site-icons/qq.com","site_name":"QQ阅读","query_indexes":[0],"provider":null},{"url":"https://docs.thoughtspot.com/cloud/26.11.0.cl/spotter-research-mode","title":"Search and Deep analysis modes :: ThoughtSpot Documentation","snippet":"Both modes utilize the same agentic tool calls— such as executing Python code ... or searching unstructured apps like Slack– but they differ fundamentally in their reasoning and prompt complexity. ... Designed for high-frequency, quick insights. ... If Search mode is a high-speed calculator that gives you the right sum instantly, Deep analysis mode is the mathematician who shows the entire proof...","cite_index":null,"published_at":null,"site_icon":"https://cdn.deepseek.com/site-icons/thoughtspot.com","site_name":"ThoughtSpot","query_indexes":[0],"provider":null},{"url":"https://mundobytes.com/zh-TW/Copilot-%E7%9A%84%E5%BF%AB%E9%80%9F%E5%8F%8D%E6%87%89%E6%A8%A1%E5%BC%8F%E3%80%81%E6%B7%B1%E5%BA%A6%E6%80%9D%E8%80%83%E6%A8%A1%E5%BC%8F%E3%80%81%E5%AD%B8%E7%BF%92%E6%A8%A1%E5%BC%8F%E5%92%8C%E6%90%9C%E5%B0%8B%E6%A8%A1%E5%BC%8F%E5%88%86%E5%88%A5%E7%94%A8%E6%96%BC%E4%BD%95%E7%A8%AE%E7%94%A8%E9%80%94%EF%BC%9F/#content#1","title":"快速反應、深入思考、學習和搜尋分別有什麼作用？ - Copilot 的快速反應模式、深度思考模式、學習模式和搜尋模式分別用於何種用途？","snippet":"的快速反應模式、深度思考模式、學習模式和搜尋模式分別用於何種用途 ... - 快速響應： 非常適合即時、簡單的查詢。速度至關重要 ... - 深入思考（深度推理）： 形成更周全的回答需要更長的時間（最多幾秒鐘） ... - 智能（智慧）： 他使用 GPT-5 模型 ... 「深入思考」是 Copilot 的深思熟慮推理模式。 他們的使命是超越表面現象...","cite_index":null,"published_at":1763395200.0,"site_icon":"https://cdn.deepseek.com/site-icons/mundobytes.com","site_name":"Mundobytes","query_indexes":[0],"provider":null},{"url":"https://book.qq.com/book-read/59897488/32","title":"DeepSeek助力短视频创作拍摄、剪辑、调色与特效制作（剪映+Premiere·全彩微课版）","snippet":"· 深度思考（R1）：适用于复杂推理、代码开发、数学问题等需要深度分析思考的场景。该模式逻辑性强、思维链完整，但响应速度相对较慢。 · 联网搜索：适用于查询最新信息...","cite_index":null,"published_at":1784044800.0,"site_icon":"https://cdn.deepseek.com/site-icons/qq.com","site_name":"QQ阅读","query_indexes":[0],"provider":null}],"stage_id":1},{"id":4,"type":"THINK","content":"搜索结果出来了。结果0是“AIMode - 人工智能搜索模式”，来自百度百科，描述了Google的AI Mode。结果1和2是DeepSeek的API文档，提到了“联网搜索”和“深度思考搜索”。结果5提到DeepSeek有“联网搜索”模式。结果0（来自ngabbs.com）讨论了DeepSeek的模式区别。结果1-4提到了Microsoft Copilot的模式，包括“智能”模式。\n\n用户可能是在问AI助手（比如DeepSeek）的“智能搜索模式”。我需要综合这些信息来解释。为了全面了解不同平台（DeepSeek、Google、Copilot）的“智能搜索模式”，我需要同时打开这些相关的链接。","elapsed_secs":1.242525644,"references":[],"stage_id":2},{"id":5,"type":"TOOL_OPEN","status":"FINISHED","result":{"url":"https://baike.baidu.com/item/AIMode/65463498?bst=1793731199.5517ed031988ed04&svcp_stk=1_L6J-RIBYUu7thXopVZiqRCU3hGRckvzlov5xKcZR6zUwRt51aikK1h-cRF1aSNE2TsOEgOeGFfr85YV_axrrpEj25CopjrRsJB7J9UlXTpCUmZqrocEZt7WkH5oBKRTA0Bf5askByuUAJMz9g42Hq82GxKevubxVNLH1_d9ZrLQ%3D#1","title":"AIMode - 人工智能搜索模式","snippet":"该模式作为谷歌搜索的一个独立选项，由Gemini AI模型（如Gemini 2.0/2.5）驱动，它允许用户提出更复杂、更长的查询，通过自然语言交互获取由AI生成的整合性答案，并支持多轮对话与多模态输入 [2-3] [9] [11-12]。","cite_index":null,"published_at":1791907200.0,"site_icon":"https://cdn.deepseek.com/site-icons/baidu.com","site_name":"百度百科","query_indexes":[0],"provider":null},"reference":{"id":3,"type":"TOOL_SEARCH","urls":[]},"stage_id":2},{"id":6,"type":"TOOL_OPEN","status":"FINISHED","result":{"url":"https://api-docs.deepseek.com/updates/","title":"Change Log | DeepSeek API Docs","snippet":"DeepSeek Search is an AI-native general-purpose search engine that indexes hundreds of billions of web pages, supports multilingual search ... It filters SEO spam, GEO manipulation, and low-quality AIGC through strict detection mechanisms, ensuring authoritative and trustworthy information for users and LLMs. For usage details...","cite_index":null,"published_at":1794499200.0,"site_icon":"https://cdn.deepseek.com/site-icons/deepseek.com","site_name":"DeepSeek","query_indexes":[0],"provider":null},"reference":{"id":3,"type":"TOOL_SEARCH","urls":[]},"stage_id":2},{"id":7,"type":"TOOL_OPEN","status":"FINISHED","result":{"url":"https://api-docs.deepseek.com/zh-cn/news/news261113/","title":"DeepSeek 发布全家桶应用 API | DeepSeek API Docs","snippet":"联网搜索：在非思考模式下，打开deepseek_web_search 工具后，模型可根据提问自动发起网页或图片搜索并附引用作答； - 深度思考搜索：在思考模式下，打开deepseek_web_search 工具后，模型可在多步推理中自主联网搜索与阅读链接...","cite_index":null,"published_at":1794499200.0,"site_icon":"https://cdn.deepseek.com/site-icons/deepseek.com","site_name":"DeepSeek","query_indexes":[0],"provider":null},"reference":{"id":3,"type":"TOOL_SEARCH","urls":[]},"stage_id":2},{"id":8,"type":"TOOL_OPEN","status":"FINISHED","result":{"url":"https://ngabbs.com/read.php?page=1&tid=43269724&rand=900","title":"deepseek这三个模式有什么区别吗？","snippet":"普通模式，效率最快的，但信息可信度是最差的，因为老是把剧情人物和关键点搞混，因为当时不懂这些还把它混淆的数据加了进来，成为了我卡里的屎山代码。","cite_index":null,"published_at":null,"site_icon":"https://cdn.deepseek.com/site-icons/ngabbs.com","site_name":"NGA玩家社区","query_indexes":[0],"provider":null},"reference":{"id":3,"type":"TOOL_SEARCH","urls":[]},"stage_id":2},{"id":9,"type":"TOOL_SEARCH","status":"FINISHED","content":"搜索到 4 个网页","queries":[{"query":"Copilot 智能 模式 搜索 功能"}],"results":[{"url":"https://www.computerwoche.de/article/4219293/6-tipps-um-mit-microsoft-copilot-besser-zu-recherchieren.html#1","title":"6 Tipps, um mit Microsoft Copilot besser zu recherchieren - 6 Tipps, um mit Microsoft Copilot besser zu recherchieren","snippet":"Standardmäßig ist die Option „Smart“ eingestellt. ... - Der Smart-Modus ist der richtige, wenn Sie so schnell wie möglich Ergebnisse erhalten wollen. ... - Der Search-Modus liefert hingegen Quellenangaben und Links für Ihre Recherche und ist zwei- bis viermal langsamer als der Smart-Modus.","cite_index":null,"published_at":1789660800.0,"site_icon":"https://cdn.deepseek.com/site-icons/computerwoche.de","site_name":"Computerwoche","query_indexes":[0],"provider":null},{"url":"https://searchenginewatch.com/bing-ai-mode-official-copilot-search-ai-overview/","title":"Microsoft makes Bing AI Mode official as it splits Copilot Search into AI Mode and AI Overview","snippet":"AI Mode and AI Overview Bing now has two distinct AI search experiences, AI Mode and AI Overview, both powered by Microsoft’s Copilot technology. ... AI Mode for conversational research and AI Overview for quick summaries in regular search results. Both are powered by Copilot. ... AI Mode, meanwhile, offers a conversational experience for researching topics in depth and comparing ... Best for...","cite_index":null,"published_at":1793462400.0,"site_icon":"https://cdn.deepseek.com/site-icons/searchenginewatch.com","site_name":"Search Engine Watch","query_indexes":[0],"provider":null},{"url":"https://keywordseverywhere.com/news/microsoft-copilot-updates/copilot-search/","title":"Copilot Search: Launch, the Copilot App Search Mode, Copilot Mode's Retirement and the Sign-In Wall, With Sources","snippet":"A Search mode reached the Copilot app on 7th Nov 2025, with prominent citations and a sources pane. ... - A Search mode arrives inside the Copilot appCopilot gained a Search mode: prominent, clickable citations and a sources pane on copilot.com, iOS, Android and Edge.","cite_index":null,"published_at":1761148800.0,"site_icon":"https://cdn.deepseek.com/site-icons/keywordseverywhere.com","site_name":"Keywords Everywhere","query_indexes":[0],"provider":null},{"url":"https://canaltech.com.br/apps/resposta-rapida-smart-e-mais-como-funcionam-os-modelos-de-ia-do-copilot/%22/#1","title":"Resposta rápida, Smart e mais: como funcionam os modelos de IA do Copilot - Publicidade","snippet":"O modo Search conecta o Copilot diretamente à web, trazendo informações atualizadas com citações de fontes. Quando você precisa de dados recentes, notícias, estatísticas ou qualquer conteúdo que vá além do conhecimento já integrado ao sistema, esse modelo é o ideal.","cite_index":null,"published_at":1762012800.0,"site_icon":"https://cdn.deepseek.com/site-icons/canaltech.com.br","site_name":"Canaltech","query_indexes":[0],"provider":null}],"stage_id":2},{"id":10,"type":"THINK","content":"这些搜索结果提供了关于“智能搜索模式”的多种视角。谷歌的“AI Mode”是一个独立选项，由Gemini驱动，支持复杂查询和多轮对话。DeepSeek有“联网搜索”模式，可以在非思考模式下进行网页搜索并附上引用，而在思考模式下则可以进行“深度思考搜索”。Copilot也有“智能”模式，注重快速给出结果。\n\n用户可能是在问AI助手（比如DeepSeek）的“智能搜索模式”。我的回答需要解释这个概念，并重点说明它与“普通模式”和“深度思考模式”的区别。我可以从几个层面来组织回答：先给出一个概括性的定义，然后分平台（DeepSeek、Google、Copilot）具体说明，最后用一个对比表格来总结。","elapsed_secs":1.011093799,"references":[],"stage_id":3},{"id":11,"type":"RESPONSE","content":"“","references":[],"stage_id":3}]}
+
+data: {"p":"response/fragments/-1/content","o":"APPEND","v":"智能"}
+
+data: {"v":"搜索"}
+
+data: {"v":"模式"}
+
+data: {"v":"”"}
+
+data: {"v":"不是一个"}
+
+data: {"v":"统一的"}
+
+data: {"v":"按钮"}
+
+data: {"v":"，"}
+
+data: {"v":"它在"}
+
+data: {"v":"不同"}
+
+data: {"v":"AI"}
+
+data: {"v":"产品"}
+
+data: {"v":"里"}
+
+data: {"v":"指"}
+
+data: {"v":"代"}
+
+data: {"v":"的功能"}
+
+data: {"v":"并不"}
+
+data: {"v":"完全相同"}
+
+data: {"v":"。"}
+
+data: {"v":"但"}
+
+data: {"v":"核心"}
+
+data: {"v":"逻辑"}
+
+data: {"v":"是一致的"}
+
+data: {"v":"："}
+
+data: {"v":"**"}
+
+data: {"v":"让"}
+
+data: {"v":"模型"}
+
+data: {"v":"突破"}
+
+data: {"v":"自身"}
+
+data: {"v":"训练"}
+
+data: {"v":"数据的"}
+
+data: {"v":"限制"}
+
+data: {"v":"，"}
+
+data: {"v":"实时"}
+
+data: {"v":"从"}
+
+data: {"v":"互联网"}
+
+data: {"v":"获取"}
+
+data: {"v":"信息"}
+
+data: {"v":"来"}
+
+data: {"v":"回答"}
+
+data: {"v":"你"}
+
+data: {"v":"**"}
+
+data: {"v":"。\n\n"}
+
+data: {"v":"###"}
+
+event: auto_tts_capability
+data: {"status":"ready"}
+
+data: {"v":" 🔍"}
+
+data: {"v":" "}
+
+data: {"v":"在不同"}
+
+data: {"v":"产品"}
+
+data: {"v":"里"}
+
+data: {"v":"，“"}
+
+data: {"v":"智能"}
+
+data: {"v":"搜索"}
+
+data: {"v":"”"}
+
+data: {"v":"分别"}
+
+data: {"v":"指"}
+
+data: {"v":"什么"}
+
+data: {"v":"？\n\n"}
+
+data: {"v":"**"}
+
+data: {"v":"Deep"}
+
+data: {"v":"Se"}
+
+data: {"v":"ek"}
+
+data: {"v":"："}
+
+data: {"v":"对应"}
+
+data: {"v":"的是"}
+
+data: {"v":"“"}
+
+data: {"v":"联网"}
+
+data: {"v":"搜索"}
+
+data: {"v":"”"}
+
+data: {"v":"功能"}
+
+data: {"v":"**\n"}
+
+data: {"v":"你"}
+
+data: {"v":"可以在"}
+
+data: {"v":"对话"}
+
+data: {"v":"时"}
+
+data: {"v":"手动"}
+
+data: {"v":"开启"}
+
+data: {"v":"“"}
+
+data: {"v":"联网"}
+
+data: {"v":"搜索"}
+
+data: {"v":"”，"}
+
+data: {"v":"也可以"}
+
+data: {"v":"将它"}
+
+data: {"v":"和"}
+
+data: {"v":"“"}
+
+data: {"v":"深度"}
+
+data: {"v":"思考"}
+
+data: {"v":"”"}
+
+data: {"v":"模式"}
+
+data: {"v":"叠加"}
+
+data: {"v":"使用"}
+
+data: {"p":"response/fragments/-1","o":"BATCH","v":[{"p":"content","o":"APPEND","v":"[reference:0]"},{"p":"references","o":"SET","v":[{"id":7,"type":"TOOL_OPEN"}]}]}
+
+data: {"p":"response/fragments/-1/content","o":"APPEND","v":"。\n"}
+
+data: {"v":"*"}
+
+data: {"v":"  "}
+
+data: {"v":" **"}
+
+data: {"v":"普通"}
+
+data: {"v":"对话"}
+
+data: {"v":" +"}
+
+data: {"v":" "}
+
+data: {"v":"联网"}
+
+data: {"v":"搜索"}
+
+data: {"v":"**"}
+
+data: {"v":"："}
+
+data: {"v":"模型"}
+
+data: {"v":"根据"}
+
+data: {"v":"你的"}
+
+data: {"v":"问题"}
+
+data: {"v":"自动"}
+
+data: {"v":"发起"}
+
+data: {"v":"网页"}
+
+data: {"v":"或"}
+
+data: {"v":"图片"}
+
+data: {"v":"搜索"}
+
+data: {"v":"，"}
+
+data: {"v":"并"}
+
+data: {"v":"附"}
+
+data: {"v":"上"}
+
+data: {"v":"引用"}
+
+data: {"v":"来源"}
+
+data: {"v":"作答"}
+
+data: {"v":"。"}
+
+data: {"v":"速度快"}
+
+data: {"v":"，"}
+
+data: {"v":"适合"}
+
+data: {"v":"查"}
+
+data: {"v":"事实"}
+
+data: {"v":"、"}
+
+data: {"v":"查"}
+
+data: {"v":"最新"}
+
+data: {"v":"资讯"}
+
+data: {"p":"response/fragments/-1","o":"BATCH","v":[{"p":"content","o":"APPEND","v":"[reference:1]"},{"p":"references","v":[{"id":6,"type":"TOOL_OPEN"}]}]}
+
+data: {"p":"response/fragments/-1/content","o":"APPEND","v":"。\n"}
+
+data: {"v":"*"}
+
+data: {"v":"  "}
+
+data: {"v":" **"}
+
+data: {"v":"深度"}
+
+data: {"v":"思考"}
+
+data: {"v":" +"}
+
+data: {"v":" "}
+
+data: {"v":"联网"}
+
+data: {"v":"搜索"}
+
+data: {"v":"**"}
+
+data: {"v":"："}
+
+data: {"v":"模型"}
+
+data: {"v":"会在"}
+
+data: {"v":"多"}
+
+data: {"v":"步"}
+
+data: {"v":"推理"}
+
+data: {"v":"的过程中"}
+
+data: {"v":"自主"}
+
+data: {"v":"联网"}
+
+data: {"v":"搜索"}
+
+data: {"v":"、"}
+
+data: {"v":"阅读"}
+
+data: {"v":"链接"}
+
+data: {"v":"、"}
+
+data: {"v":"交叉"}
+
+data: {"v":"验证"}
+
+data: {"v":"信息"}
+
+data: {"v":"。"}
+
+data: {"v":"速度"}
+
+data: {"v":"慢"}
+
+data: {"v":"，"}
+
+data: {"v":"但"}
+
+data: {"v":"适合"}
+
+data: {"v":"需要"}
+
+data: {"v":"核实"}
+
+data: {"v":"、"}
+
+data: {"v":"对比"}
+
+data: {"v":"的"}
+
+data: {"v":"复杂"}
+
+data: {"v":"问题"}
+
+data: {"p":"response/fragments/-1","o":"BATCH","v":[{"p":"content","o":"APPEND","v":"[reference:2]"},{"p":"references","v":[{"id":6,"type":"TOOL_OPEN"}]}]}
+
+data: {"p":"response/fragments/-1/content","o":"APPEND","v":"。\n\n"}
+
+data: {"v":"**"}
+
+data: {"v":"Google"}
+
+data: {"v":" "}
+
+data: {"v":"搜索"}
+
+data: {"v":"：“"}
+
+data: {"v":"AI"}
+
+data: {"v":" Mode"}
+
+data: {"v":"”（"}
+
+data: {"v":"人工智能"}
+
+data: {"v":"搜索"}
+
+data: {"v":"模式"}
+
+data: {"v":"）"}
+
+data: {"v":"**\n"}
+
+data: {"v":"这是"}
+
+data: {"v":"Google"}
+
+data: {"v":"搜索"}
+
+data: {"v":"里的"}
+
+data: {"v":"一个"}
+
+data: {"v":"独立"}
+
+data: {"v":"标签"}
+
+data: {"v":"页"}
+
+data: {"v":"，"}
+
+data: {"v":"由"}
+
+data: {"v":"Gem"}
+
+data: {"v":"ini"}
+
+data: {"v":"模型"}
+
+data: {"v":"驱动"}
+
+data: {"p":"response/fragments/-1","o":"BATCH","v":[{"p":"content","o":"APPEND","v":"[reference:3]"},{"p":"references","v":[{"id":5,"type":"TOOL_OPEN"}]}]}
+
+data: {"p":"response/fragments/-1/content","o":"APPEND","v":"。"}
+
+data: {"v":"你可以"}
+
+data: {"v":"用它"}
+
+data: {"v":"提"}
+
+data: {"v":"更长"}
+
+data: {"v":"、"}
+
+data: {"v":"更"}
+
+data: {"v":"复杂"}
+
+data: {"v":"的问题"}
+
+data: {"v":"，"}
+
+data: {"v":"它会"}
+
+data: {"v":"自动"}
+
+data: {"v":"把"}
+
+data: {"v":"问题"}
+
+data: {"v":"拆"}
+
+data: {"v":"解"}
+
+data: {"v":"成"}
+
+data: {"v":"多个"}
+
+data: {"v":"子"}
+
+data: {"v":"查询"}
+
+data: {"v":"并行"}
+
+data: {"v":"搜索"}
+
+data: {"v":"，"}
+
+data: {"v":"然后"}
+
+data: {"v":"生成"}
+
+data: {"v":"一个"}
+
+data: {"v":"可以"}
+
+data: {"v":"继续"}
+
+data: {"v":"追问"}
+
+data: {"v":"的"}
+
+data: {"v":"整合"}
+
+data: {"v":"性"}
+
+data: {"v":"答案"}
+
+data: {"v":"，"}
+
+data: {"v":"而不是"}
+
+data: {"v":"只"}
+
+data: {"v":"给"}
+
+data: {"v":"一堆"}
+
+data: {"v":"链接"}
+
+data: {"p":"response/fragments/-1/references","v":[{"id":3,"type":"TOOL_SEARCH","urls":[]}]}
+
+data: {"p":"response/fragments/-1/content","v":"。\n\n"}
+
+data: {"v":"**"}
+
+data: {"v":"Microsoft"}
+
+data: {"v":" Cop"}
+
+data: {"v":"ilot"}
+
+data: {"v":"："}
+
+data: {"v":"曾"}
+
+data: {"v":"有一个"}
+
+data: {"v":"“"}
+
+data: {"v":"Smart"}
+
+data: {"v":"”（"}
+
+data: {"v":"智能"}
+
+data: {"v":"）"}
+
+data: {"v":"模式"}
+
+data: {"v":"**\n"}
+
+data: {"v":"在"}
+
+data: {"v":"Cop"}
+
+data: {"v":"ilot"}
+
+data: {"v":"早期的"}
+
+data: {"v":"对话"}
+
+data: {"v":"模式"}
+
+data: {"v":"划分"}
+
+data: {"v":"中"}
+
+data: {"v":"，“"}
+
+data: {"v":"Smart"}
+
+data: {"v":"”"}
+
+data: {"v":"模式"}
+
+data: {"v":"被"}
+
+data: {"v":"描述"}
+
+data: {"v":"为"}
+
+data: {"v":"追求"}
+
+data: {"v":"**"}
+
+data: {"v":"最快"}
+
+data: {"v":"给出"}
+
+data: {"v":"结果"}
+
+data: {"v":"**"}
+
+data: {"v":"的模式"}
+
+data: {"v":"。"}
+
+data: {"v":"相对"}
+
+data: {"v":"地"}
+
+data: {"v":"，"}
+
+data: {"v":"专门的"}
+
+data: {"v":"“"}
+
+data: {"v":"Search"}
+
+data: {"v":"”"}
+
+data: {"v":"模式"}
+
+data: {"v":"则会"}
+
+data: {"v":"提供"}
+
+data: {"v":"来源"}
+
+data: {"v":"链接"}
+
+data: {"v":"，"}
+
+data: {"v":"但"}
+
+data: {"v":"速度"}
+
+data: {"v":"会"}
+
+data: {"v":"慢"}
+
+data: {"v":"2"}
+
+data: {"v":"到"}
+
+data: {"v":"4"}
+
+data: {"v":"倍"}
+
+data: {"p":"response/fragments/-1","o":"BATCH","v":[{"p":"content","o":"APPEND","v":"[reference:5]"},{"p":"references","v":[{"id":9,"type":"TOOL_SEARCH","urls":["https://www.computerwoche.de/article/4219293/6-tipps-um-mit-microsoft-copilot-besser-zu-recherchieren.html#1"]}]}]}
+
+data: {"p":"response/fragments/-1/content","o":"APPEND","v":"。\n\n"}
+
+data: {"v":"###"}
+
+data: {"v":" ⚖"}
+
+data: {"v":"️"}
+
+data: {"v":" "}
+
+data: {"v":"和"}
+
+data: {"v":"“"}
+
+data: {"v":"普通"}
+
+data: {"v":"/"}
+
+data: {"v":"深度"}
+
+data: {"v":"思考"}
+
+data: {"v":"模式"}
+
+data: {"v":"”"}
+
+data: {"v":"怎么"}
+
+data: {"v":"选"}
+
+data: {"v":"？\n\n"}
+
+data: {"v":"结合"}
+
+data: {"v":"你"}
+
+data: {"v":"之前"}
+
+data: {"v":"问"}
+
+data: {"v":"过的"}
+
+data: {"v":"模式"}
+
+data: {"v":"，"}
+
+data: {"v":"可以"}
+
+data: {"v":"这样"}
+
+data: {"v":"理解"}
+
+data: {"v":"它们"}
+
+data: {"v":"的分"}
+
+data: {"v":"工"}
+
+data: {"v":"：\n\n"}
+
+data: {"v":"**"}
+
+data: {"v":"普通"}
+
+data: {"v":"模式"}
+
+data: {"v":"**"}
+
+data: {"p":"response/fragments/-1","o":"BATCH","v":[{"p":"content","o":"APPEND","v":"[reference:6]"},{"p":"references","v":[{"id":3,"type":"TOOL_SEARCH","urls":["https://ngabbs.com/read.php?page=1&tid=43269724&rand=900"]}]}]}
+
+data: {"v":[{"p":"content","o":"APPEND","v":"[reference:7]"},{"p":"references","v":[{"id":8,"type":"TOOL_OPEN"}]}]}
+
+data: {"p":"response/fragments/-1/content","o":"APPEND","v":"\n"}
+
+data: {"v":"*"}
+
+data: {"v":"  "}
+
+data: {"v":" **"}
+
+data: {"v":"核心"}
+
+data: {"v":"任务"}
+
+data: {"v":"**"}
+
+data: {"v":"："}
+
+data: {"v":"基于"}
+
+data: {"v":"模型"}
+
+data: {"v":"**"}
+
+data: {"v":"已有"}
+
+data: {"v":"知识"}
+
+data: {"v":"**"}
+
+data: {"v":"直接"}
+
+data: {"v":"回答"}
+
+data: {"v":"。\n"}
+
+data: {"v":"*"}
+
+data: {"v":"  "}
+
+data: {"v":" **"}
+
+data: {"v":"信息"}
+
+data: {"v":"源"}
+
+data: {"v":"**"}
+
+data: {"v":"："}
+
+data: {"v":"模型"}
+
+data: {"v":"训练"}
+
+data: {"v":"数据"}
+
+data: {"v":"（"}
+
+data: {"v":"可能"}
+
+data: {"v":"过"}
+
+data: {"v":"时"}
+
+data: {"v":"）。\n"}
+
+data: {"v":"*"}
+
+data: {"v":"  "}
+
+data: {"v":" **"}
+
+data: {"v":"速度"}
+
+data: {"v":"**"}
+
+data: {"v":"："}
+
+data: {"v":"最快"}
+
+data: {"v":"。\n"}
+
+data: {"v":"*"}
+
+data: {"v":"  "}
+
+data: {"v":" **"}
+
+data: {"v":"适合"}
+
+data: {"v":"**"}
+
+data: {"v":"："}
+
+data: {"v":"闲聊"}
+
+data: {"v":"、"}
+
+data: {"v":"通用"}
+
+data: {"v":"知识"}
+
+data: {"v":"、"}
+
+data: {"v":"创意"}
+
+data: {"v":"写作"}
+
+data: {"v":"、"}
+
+data: {"v":"你"}
+
+data: {"v":"已"}
+
+data: {"v":"确信"}
+
+data: {"v":"答案"}
+
+data: {"v":"的问题"}
+
+data: {"v":"。\n\n"}
+
+data: {"v":"**"}
+
+data: {"v":"深度"}
+
+data: {"v":"思考"}
+
+data: {"v":"模式"}
+
+data: {"v":"**"}
+
+data: {"p":"response/fragments/-1","o":"BATCH","v":[{"p":"content","o":"APPEND","v":"[reference:8]"},{"p":"references","v":[{"id":8,"type":"TOOL_OPEN"}]}]}
+
+data: {"p":"response/fragments/-1/content","o":"APPEND","v":"\n"}
+
+data: {"v":"*"}
+
+data: {"v":"  "}
+
+data: {"v":" **"}
+
+data: {"v":"核心"}
+
+data: {"v":"任务"}
+
+data: {"v":"**"}
+
+data: {"v":"："}
+
+data: {"v":"对"}
+
+data: {"v":"**"}
+
+data: {"v":"已有"}
+
+data: {"v":"知识"}
+
+data: {"v":"**"}
+
+data: {"v":"进行"}
+
+data: {"v":"多"}
+
+data: {"v":"步骤"}
+
+data: {"v":"的"}
+
+data: {"v":"推理"}
+
+data: {"v":"、"}
+
+data: {"v":"拆"}
+
+data: {"v":"解"}
+
+data: {"v":"和"}
+
+data: {"v":"权衡"}
+
+data: {"v":"。\n"}
+
+data: {"v":"*"}
+
+data: {"v":"  "}
+
+data: {"v":" **"}
+
+data: {"v":"信息"}
+
+data: {"v":"源"}
+
+data: {"v":"**"}
+
+data: {"v":"："}
+
+data: {"v":"模型"}
+
+data: {"v":"训练"}
+
+data: {"v":"数据"}
+
+data: {"v":"。\n"}
+
+data: {"v":"*"}
+
+data: {"v":"  "}
+
+data: {"v":" **"}
+
+data: {"v":"速度"}
+
+data: {"v":"**"}
+
+data: {"v":"："}
+
+data: {"v":"较"}
+
+data: {"v":"慢"}
+
+data: {"v":"。\n"}
+
+data: {"v":"*"}
+
+data: {"v":"  "}
+
+data: {"v":" **"}
+
+data: {"v":"适合"}
+
+data: {"v":"**"}
+
+data: {"v":"："}
+
+data: {"v":"数学"}
+
+data: {"v":"、"}
+
+data: {"v":"逻辑"}
+
+data: {"v":"、"}
+
+data: {"v":"代码"}
+
+data: {"v":"、"}
+
+data: {"v":"方案"}
+
+data: {"v":"比较"}
+
+data: {"v":"、"}
+
+data: {"v":"需要"}
+
+data: {"v":"严密"}
+
+data: {"v":"论证"}
+
+data: {"v":"的"}
+
+data: {"v":"复杂"}
+
+data: {"v":"分析"}
+
+data: {"v":"。\n\n"}
+
+data: {"v":"**"}
+
+data: {"v":"智能"}
+
+data: {"v":"搜索"}
+
+data: {"v":"模式"}
+
+data: {"v":"（"}
+
+data: {"v":"联网"}
+
+data: {"v":"搜索"}
+
+data: {"v":"）"}
+
+data: {"v":"**"}
+
+data: {"p":"response/fragments/-1","o":"BATCH","v":[{"p":"content","o":"APPEND","v":"[reference:9]"},{"p":"references","v":[{"id":8,"type":"TOOL_OPEN"}]}]}
+
+data: {"p":"response/fragments/-1/content","o":"APPEND","v":"\n"}
+
+data: {"v":"*"}
+
+data: {"v":"  "}
+
+data: {"v":" **"}
+
+data: {"v":"核心"}
+
+data: {"v":"任务"}
+
+data: {"v":"**"}
+
+data: {"v":"："}
+
+data: {"v":"获取"}
+
+data: {"v":"并"}
+
+data: {"v":"整合"}
+
+data: {"v":"**"}
+
+data: {"v":"实时"}
+
+data: {"v":"、"}
+
+data: {"v":"外部"}
+
+data: {"v":"**"}
+
+data: {"v":"的信息"}
+
+data: {"v":"。\n"}
+
+data: {"v":"*"}
+
+data: {"v":"  "}
+
+data: {"v":" **"}
+
+data: {"v":"信息"}
+
+data: {"v":"源"}
+
+data: {"v":"**"}
+
+data: {"v":"："}
+
+data: {"v":"实时"}
+
+data: {"v":"互联网"}
+
+data: {"v":"。\n"}
+
+data: {"v":"*"}
+
+data: {"v":"  "}
+
+data: {"v":" **"}
+
+data: {"v":"速度"}
+
+data: {"v":"**"}
+
+data: {"v":"："}
+
+data: {"v":"中等"}
+
+data: {"v":"（"}
+
+data: {"v":"单"}
+
+data: {"v":"次"}
+
+data: {"v":"搜索"}
+
+data: {"v":"）。\n"}
+
+data: {"v":"*"}
+
+data: {"v":"  "}
+
+data: {"v":" **"}
+
+data: {"v":"适合"}
+
+data: {"v":"**"}
+
+data: {"v":"："}
+
+data: {"v":"新闻"}
+
+data: {"v":"、"}
+
+data: {"v":"实时"}
+
+data: {"v":"数据"}
+
+data: {"v":"、"}
+
+data: {"v":"核实"}
+
+data: {"v":"事实"}
+
+data: {"v":"、"}
+
+data: {"v":"模型"}
+
+data: {"v":"知识"}
+
+data: {"v":"范围"}
+
+data: {"v":"外"}
+
+data: {"v":"的问题"}
+
+data: {"v":"。\n\n"}
+
+data: {"v":"**"}
+
+data: {"v":"最佳"}
+
+data: {"v":"组合"}
+
+data: {"v":"："}
+
+data: {"v":"深度"}
+
+data: {"v":"思考"}
+
+data: {"v":" +"}
+
+data: {"v":" "}
+
+data: {"v":"智能"}
+
+data: {"v":"搜索"}
+
+data: {"v":"**\n"}
+
+data: {"v":"当"}
+
+data: {"v":"问题"}
+
+data: {"v":"既"}
+
+data: {"v":"需要"}
+
+data: {"v":"**"}
+
+data: {"v":"实时"}
+
+data: {"v":"信息"}
+
+data: {"v":"**"}
+
+data: {"v":"，"}
+
+data: {"v":"又"}
+
+data: {"v":"需要"}
+
+data: {"v":"**"}
+
+data: {"v":"复杂"}
+
+data: {"v":"推理"}
+
+data: {"v":"**"}
+
+data: {"v":"（"}
+
+data: {"v":"比如"}
+
+data: {"v":"“"}
+
+data: {"v":"综合分析"}
+
+data: {"v":"某"}
+
+data: {"v":"事件"}
+
+data: {"v":"各"}
+
+data: {"v":"方的"}
+
+data: {"v":"观点"}
+
+data: {"v":"并"}
+
+data: {"v":"评估"}
+
+data: {"v":"其"}
+
+data: {"v":"可信"}
+
+data: {"v":"度"}
+
+data: {"v":"”）"}
+
+data: {"v":"时"}
+
+data: {"v":"，"}
+
+data: {"v":"可以"}
+
+data: {"v":"同时"}
+
+data: {"v":"开启"}
+
+data: {"v":"两者"}
+
+data: {"v":"。"}
+
+data: {"v":"这是"}
+
+data: {"v":"最"}
+
+data: {"v":"慢"}
+
+data: {"v":"但"}
+
+data: {"v":"通常"}
+
+data: {"v":"最"}
+
+data: {"v":"严谨"}
+
+data: {"v":"的模式"}
+
+data: {"v":"。"}
+
+data: {"p":"response","o":"BATCH","v":[{"p":"accumulated_token_usage","v":949},{"p":"quasi_status","v":"FINISHED"}]}
+
+data: {"p":"response/status","o":"SET","v":"FINISHED"}
+
+event: update_session
+data: {"updated_at":1794764939.8183799}
+
+event: close
+data: {"click_behavior":"none","auto_resume":false}
+

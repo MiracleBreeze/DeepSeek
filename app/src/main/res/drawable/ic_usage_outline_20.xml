@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 用量明细图标：环形进度（本项目自绘） -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="20dp" android:height="20dp"
+    android:viewportWidth="20" android:viewportHeight="20">
+    <path android:fillColor="#000000" android:pathData="M10,2A8,8 0,1 1,4.7 3.9L6.1,5.6A6,6 0,1 0,10 4V2Z" />
+    <path android:fillColor="#000000" android:pathData="M10,7A3,3 0,1 1,7 10A3,3 0,0 1,10 7Z" />
+</vector>

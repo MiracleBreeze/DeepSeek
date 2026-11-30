@@ -1,0 +1,617 @@
+event: ready
+data: {"request_message_id":3,"response_message_id":4,"model_type":"default"}
+
+event: update_session
+data: {"updated_at":1794764975.770763}
+
+data: {"v":{"response":{"message_id":4,"parent_id":3,"model":"","role":"ASSISTANT","thinking_enabled":false,"ban_edit":false,"ban_regenerate":false,"status":"WIP","incomplete_message":null,"accumulated_token_usage":7083,"feedback":null,"inserted_at":1794764975.75818,"search_enabled":false,"fragments":[{"id":2,"type":"RESPONSE","content":"好的","references":[],"stage_id":1}],"conversation_mode":"DEFAULT","has_pending_fragment":false,"auto_continue":false,"search_triggered":false,"extra_search_providers":[]}}}
+
+data: {"p":"response/fragments/-1/content","o":"APPEND","v":"，"}
+
+data: {"v":"已"}
+
+data: {"v":"切换"}
+
+data: {"v":"至"}
+
+data: {"v":"**"}
+
+data: {"v":"语音"}
+
+data: {"v":"模式"}
+
+data: {"v":"**"}
+
+data: {"v":"。（"}
+
+data: {"v":"为您"}
+
+data: {"v":"模拟"}
+
+data: {"v":"语音"}
+
+data: {"v":"回复"}
+
+data: {"v":"的"}
+
+data: {"v":"文本"}
+
+data: {"v":"内容"}
+
+data: {"v":"）\n\n"}
+
+data: {"v":"***\n\n"}
+
+data: {"v":"“"}
+
+event: auto_tts_capability
+data: {"status":"ready"}
+
+data: {"v":"收到"}
+
+data: {"v":"！"}
+
+data: {"v":"我已经"}
+
+data: {"v":"看到"}
+
+data: {"v":"你"}
+
+data: {"v":"上传"}
+
+data: {"v":"的"}
+
+data: {"v":"聊天"}
+
+data: {"v":"截图"}
+
+data: {"v":"和"}
+
+data: {"v":"这份"}
+
+data: {"v":"《"}
+
+data: {"v":"奶"}
+
+data: {"v":"龙"}
+
+data: {"v":"艺术"}
+
+data: {"v":"神"}
+
+data: {"v":"作"}
+
+data: {"v":"》"}
+
+data: {"v":"的"}
+
+data: {"v":"PPT"}
+
+data: {"v":"文档"}
+
+data: {"v":"了"}
+
+data: {"v":"。"}
+
+data: {"v":"语音"}
+
+data: {"v":"模式"}
+
+data: {"v":"开启"}
+
+data: {"v":"，"}
+
+data: {"v":"咱们"}
+
+data: {"v":"直接"}
+
+data: {"v":"聊"}
+
+data: {"v":"重点"}
+
+data: {"v":"。\n\n"}
+
+data: {"v":"第一"}
+
+data: {"v":"张"}
+
+data: {"v":"截图"}
+
+data: {"v":"是你"}
+
+data: {"v":"手机"}
+
+data: {"v":"聊天"}
+
+data: {"v":"界"}
+
+data: {"v":"面的"}
+
+data: {"v":"截图"}
+
+data: {"v":"，"}
+
+data: {"v":"上面"}
+
+data: {"v":"显示"}
+
+data: {"v":"着"}
+
+data: {"v":"‘"}
+
+data: {"v":"气泡"}
+
+data: {"v":"样式"}
+
+data: {"v":"随心"}
+
+data: {"v":"换"}
+
+data: {"v":"’，"}
+
+data: {"v":"这是一个"}
+
+data: {"v":"非常"}
+
+data: {"v":"典型的"}
+
+data: {"v":"社交"}
+
+data: {"v":"软件"}
+
+data: {"v":"个性化"}
+
+data: {"v":"设置"}
+
+data: {"v":"。\n\n"}
+
+data: {"v":"而"}
+
+data: {"v":"后面"}
+
+data: {"v":"这份"}
+
+data: {"v":"PPT"}
+
+data: {"v":"简直"}
+
+data: {"v":"太"}
+
+data: {"v":"有意思"}
+
+data: {"v":"了"}
+
+data: {"v":"！"}
+
+data: {"v":"它"}
+
+data: {"v":"把"}
+
+data: {"v":"呆"}
+
+data: {"v":"萌"}
+
+data: {"v":"的"}
+
+data: {"v":"‘"}
+
+data: {"v":"奶"}
+
+data: {"v":"龙"}
+
+data: {"v":"’"}
+
+data: {"v":"做"}
+
+data: {"v":"成了"}
+
+data: {"v":"西方"}
+
+data: {"v":"美术"}
+
+data: {"v":"史的"}
+
+data: {"v":"‘"}
+
+data: {"v":"缝合"}
+
+data: {"v":"怪"}
+
+data: {"v":"’。"}
+
+data: {"v":"这里面"}
+
+data: {"v":"最"}
+
+data: {"v":"绝"}
+
+data: {"v":"的地方"}
+
+data: {"v":"，"}
+
+data: {"v":"不仅是"}
+
+data: {"v":"把"}
+
+data: {"v":"奶"}
+
+data: {"v":"龙"}
+
+data: {"v":"的脸"}
+
+data: {"v":"P"}
+
+data: {"v":"进了"}
+
+data: {"v":"《"}
+
+data: {"v":"亚"}
+
+data: {"v":"维"}
+
+data: {"v":"农"}
+
+data: {"v":"少女"}
+
+data: {"v":"》《"}
+
+data: {"v":"呐喊"}
+
+data: {"v":"》《"}
+
+data: {"v":"最后的"}
+
+data: {"v":"晚餐"}
+
+data: {"v":"》"}
+
+data: {"v":"这些"}
+
+data: {"v":"世界"}
+
+data: {"v":"名"}
+
+data: {"v":"画"}
+
+data: {"v":"里"}
+
+data: {"v":"，"}
+
+data: {"v":"更"}
+
+data: {"v":"在于"}
+
+data: {"v":"它的"}
+
+data: {"v":"文案"}
+
+data: {"v":"写得"}
+
+data: {"v":"特别"}
+
+data: {"v":"一本"}
+
+data: {"v":"正经"}
+
+data: {"v":"。"}
+
+data: {"v":"比如"}
+
+data: {"v":"它"}
+
+data: {"v":"说"}
+
+data: {"v":"‘"}
+
+data: {"v":"奶"}
+
+data: {"v":"龙"}
+
+data: {"v":"证明"}
+
+data: {"v":"了自己的"}
+
+data: {"v":"识别"}
+
+data: {"v":"度"}
+
+data: {"v":"不"}
+
+data: {"v":"依赖"}
+
+data: {"v":"轮廓"}
+
+data: {"v":"，"}
+
+data: {"v":"只"}
+
+data: {"v":"依赖"}
+
+data: {"v":"两个"}
+
+data: {"v":"眼"}
+
+data: {"v":"环"}
+
+data: {"v":"和"}
+
+data: {"v":"一条"}
+
+data: {"v":"嘴"}
+
+data: {"v":"线"}
+
+data: {"v":"’"}
+
+data: {"v":"；"}
+
+data: {"v":"再"}
+
+data: {"v":"比如"}
+
+data: {"v":"那张"}
+
+data: {"v":"《"}
+
+data: {"v":"星"}
+
+data: {"v":"月"}
+
+data: {"v":"夜"}
+
+data: {"v":"》，"}
+
+data: {"v":"奶"}
+
+data: {"v":"龙"}
+
+data: {"v":"不再是"}
+
+data: {"v":"角色"}
+
+data: {"v":"，"}
+
+data: {"v":"而是"}
+
+data: {"v":"直接"}
+
+data: {"v":"变成了"}
+
+data: {"v":"旋转"}
+
+data: {"v":"的"}
+
+data: {"v":"星空"}
+
+data: {"v":"的一部分"}
+
+data: {"v":"，"}
+
+data: {"v":"非常"}
+
+data: {"v":"巧妙"}
+
+data: {"v":"。\n\n"}
+
+data: {"v":"这两"}
+
+data: {"v":"样"}
+
+data: {"v":"东西"}
+
+data: {"v":"放在"}
+
+data: {"v":"一起"}
+
+data: {"v":"，"}
+
+data: {"v":"其实"}
+
+data: {"v":"有个"}
+
+data: {"v":"很有意思"}
+
+data: {"v":"的"}
+
+data: {"v":"共鸣"}
+
+data: {"v":"："}
+
+data: {"v":"无论是"}
+
+data: {"v":"聊天"}
+
+data: {"v":"时"}
+
+data: {"v":"换个"}
+
+data: {"v":"有趣"}
+
+data: {"v":"的气"}
+
+data: {"v":"泡"}
+
+data: {"v":"，"}
+
+data: {"v":"还是"}
+
+data: {"v":"把"}
+
+data: {"v":"名"}
+
+data: {"v":"画"}
+
+data: {"v":"换成"}
+
+data: {"v":"奶"}
+
+data: {"v":"龙"}
+
+data: {"v":"的脸"}
+
+data: {"v":"，"}
+
+data: {"v":"其实"}
+
+data: {"v":"都是在"}
+
+data: {"v":"给"}
+
+data: {"v":"咱们"}
+
+data: {"v":"有点"}
+
+data: {"v":"平淡"}
+
+data: {"v":"、"}
+
+data: {"v":"严肃"}
+
+data: {"v":"的"}
+
+data: {"v":"日常生活"}
+
+data: {"v":"‘"}
+
+data: {"v":"加点"}
+
+data: {"v":"料"}
+
+data: {"v":"’，"}
+
+data: {"v":"用"}
+
+data: {"v":"幽默"}
+
+data: {"v":"感"}
+
+data: {"v":"去"}
+
+data: {"v":"解"}
+
+data: {"v":"构"}
+
+data: {"v":"经典"}
+
+data: {"v":"。\n\n"}
+
+data: {"v":"语音"}
+
+data: {"v":"模式下"}
+
+data: {"v":"，"}
+
+data: {"v":"你"}
+
+data: {"v":"接下来"}
+
+data: {"v":"想"}
+
+data: {"v":"让我"}
+
+data: {"v":"帮你"}
+
+data: {"v":"做"}
+
+data: {"v":"点"}
+
+data: {"v":"什么呢"}
+
+data: {"v":"？"}
+
+data: {"v":"是需要"}
+
+data: {"v":"我"}
+
+data: {"v":"帮你"}
+
+data: {"v":"写"}
+
+data: {"v":"一段"}
+
+data: {"v":"关于"}
+
+data: {"v":"‘"}
+
+data: {"v":"奶"}
+
+data: {"v":"龙"}
+
+data: {"v":"艺术"}
+
+data: {"v":"’"}
+
+data: {"v":"的"}
+
+data: {"v":"分享"}
+
+data: {"v":"文案"}
+
+data: {"v":"，"}
+
+data: {"v":"还是"}
+
+data: {"v":"需要"}
+
+data: {"v":"我"}
+
+data: {"v":"帮你"}
+
+data: {"v":"把"}
+
+data: {"v":"这份"}
+
+data: {"v":"PPT"}
+
+data: {"v":"的内容"}
+
+data: {"v":"提取"}
+
+data: {"v":"出来"}
+
+data: {"v":"，"}
+
+data: {"v":"或者"}
+
+data: {"v":"是对"}
+
+data: {"v":"PPT"}
+
+data: {"v":"本身"}
+
+data: {"v":"有什么"}
+
+data: {"v":"修改"}
+
+data: {"v":"建议"}
+
+data: {"v":"？"}
+
+data: {"v":"你"}
+
+data: {"v":"直接"}
+
+data: {"v":"说"}
+
+data: {"v":"，"}
+
+data: {"v":"我"}
+
+data: {"v":"马上"}
+
+data: {"v":"帮你"}
+
+data: {"v":"办"}
+
+data: {"v":"。”"}
+
+data: {"p":"response","o":"BATCH","v":[{"p":"accumulated_token_usage","v":7407},{"p":"quasi_status","v":"FINISHED"}]}
+
+data: {"p":"response/status","o":"SET","v":"FINISHED"}
+
+event: update_session
+data: {"updated_at":1794764977.875077}
+
+event: close
+data: {"click_behavior":"none","auto_resume":false}
+

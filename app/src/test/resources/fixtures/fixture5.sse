@@ -1,0 +1,290 @@
+event: ready
+data: {"request_message_id":1,"response_message_id":2,"model_type":"default"}
+
+event: update_session
+data: {"updated_at":1794764917.2142398}
+
+data: {"v":{"response":{"message_id":2,"parent_id":1,"model":"","role":"ASSISTANT","thinking_enabled":false,"ban_edit":false,"ban_regenerate":false,"status":"WIP","incomplete_message":null,"accumulated_token_usage":0,"feedback":null,"inserted_at":1794764917.2021718,"search_enabled":false,"fragments":[{"id":2,"type":"RESPONSE","content":"你","references":[],"stage_id":1}],"conversation_mode":"DEFAULT","has_pending_fragment":false,"auto_continue":false,"search_triggered":false,"extra_search_providers":[]}}}
+
+data: {"p":"response/fragments/-1/content","o":"APPEND","v":"发"}
+
+data: {"v":"的是"}
+
+data: {"v":"“"}
+
+data: {"v":"普通"}
+
+data: {"v":"模式"}
+
+data: {"v":"”，"}
+
+data: {"v":"信息"}
+
+data: {"v":"有点"}
+
+data: {"v":"少"}
+
+data: {"v":"，"}
+
+data: {"v":"我不"}
+
+data: {"v":"太"}
+
+data: {"v":"确定"}
+
+data: {"v":"你"}
+
+data: {"v":"指的是"}
+
+data: {"v":"哪个"}
+
+data: {"v":"场景"}
+
+data: {"v":"。"}
+
+data: {"v":"常见的"}
+
+data: {"v":"几种"}
+
+data: {"v":"可能"}
+
+data: {"v":"：\n\n"}
+
+data: {"v":"1"}
+
+data: {"v":"."}
+
+data: {"v":" **"}
+
+data: {"v":"空调"}
+
+event: auto_tts_capability
+data: {"status":"ready"}
+
+data: {"v":"/"}
+
+data: {"v":"家电"}
+
+data: {"v":"的"}
+
+data: {"v":"普通"}
+
+data: {"v":"模式"}
+
+data: {"v":"**"}
+
+data: {"v":"："}
+
+data: {"v":"就是"}
+
+data: {"v":"关闭"}
+
+data: {"v":"节能"}
+
+data: {"v":"、"}
+
+data: {"v":"睡眠"}
+
+data: {"v":"、"}
+
+data: {"v":"强力"}
+
+data: {"v":"等"}
+
+data: {"v":"特殊"}
+
+data: {"v":"模式"}
+
+data: {"v":"，"}
+
+data: {"v":"按"}
+
+data: {"v":"默认"}
+
+data: {"v":"设定"}
+
+data: {"v":"运行"}
+
+data: {"v":"。\n"}
+
+data: {"v":"2"}
+
+data: {"v":"."}
+
+data: {"v":" **"}
+
+data: {"v":"手机"}
+
+data: {"v":"/"}
+
+data: {"v":"相"}
+
+data: {"v":"机的"}
+
+data: {"v":"普通"}
+
+data: {"v":"模式"}
+
+data: {"v":"**"}
+
+data: {"v":"："}
+
+data: {"v":"相对于"}
+
+data: {"v":"专业"}
+
+data: {"v":"模式"}
+
+data: {"v":"、"}
+
+data: {"v":"夜景"}
+
+data: {"v":"模式"}
+
+data: {"v":"等"}
+
+data: {"v":"，"}
+
+data: {"v":"用"}
+
+data: {"v":"自动"}
+
+data: {"v":"参数"}
+
+data: {"v":"拍摄"}
+
+data: {"v":"。\n"}
+
+data: {"v":"3"}
+
+data: {"v":"."}
+
+data: {"v":" **"}
+
+data: {"v":"游戏"}
+
+data: {"v":"/"}
+
+data: {"v":"软件的"}
+
+data: {"v":"普通"}
+
+data: {"v":"模式"}
+
+data: {"v":"**"}
+
+data: {"v":"："}
+
+data: {"v":"相对于"}
+
+data: {"v":"困难"}
+
+data: {"v":"模式"}
+
+data: {"v":"、"}
+
+data: {"v":"开发者"}
+
+data: {"v":"模式"}
+
+data: {"v":"、"}
+
+data: {"v":"隐私"}
+
+data: {"v":"模式"}
+
+data: {"v":"等"}
+
+data: {"v":"。\n"}
+
+data: {"v":"4"}
+
+data: {"v":"."}
+
+data: {"v":" **"}
+
+data: {"v":"汽车"}
+
+data: {"v":"驾驶"}
+
+data: {"v":"的"}
+
+data: {"v":"普通"}
+
+data: {"v":"模式"}
+
+data: {"v":"**"}
+
+data: {"v":"："}
+
+data: {"v":"相对于"}
+
+data: {"v":"运动"}
+
+data: {"v":"模式"}
+
+data: {"v":"、"}
+
+data: {"v":"经济"}
+
+data: {"v":"模式"}
+
+data: {"v":"。\n\n"}
+
+data: {"v":"你"}
+
+data: {"v":"具体"}
+
+data: {"v":"是在"}
+
+data: {"v":"问"}
+
+data: {"v":"哪个"}
+
+data: {"v":"设备"}
+
+data: {"v":"或"}
+
+data: {"v":"场景"}
+
+data: {"v":"的"}
+
+data: {"v":"“"}
+
+data: {"v":"普通"}
+
+data: {"v":"模式"}
+
+data: {"v":"”？"}
+
+data: {"v":"告诉我"}
+
+data: {"v":"上下文"}
+
+data: {"v":"，"}
+
+data: {"v":"我可以"}
+
+data: {"v":"给你"}
+
+data: {"v":"更"}
+
+data: {"v":"准确的"}
+
+data: {"v":"解释"}
+
+data: {"v":"。"}
+
+data: {"p":"response","o":"BATCH","v":[{"p":"accumulated_token_usage","v":196},{"p":"quasi_status","v":"FINISHED"}]}
+
+data: {"p":"response/status","o":"SET","v":"FINISHED"}
+
+event: update_session
+data: {"updated_at":1794764918.333658}
+
+event: title
+data: {"content":"普通模式含义解析"}
+
+event: close
+data: {"click_behavior":"none","auto_resume":false}
+

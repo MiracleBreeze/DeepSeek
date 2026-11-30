@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 帮助图标：圆圈 + 问号（本项目自绘） -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="24" android:viewportHeight="24">
+    <path android:fillColor="#000000" android:pathData="M12,2A10,10 0,1 0,22 12A10,10 0,0 0,12 2ZM12,20A8,8 0,1 1,20 12A8,8 0,0 1,12 20Z" />
+    <path android:fillColor="#000000" android:pathData="M12,6.8A3.4,3.4 0,0 0,8.6 10.2H10.5A1.5,1.5 0,1 1,12 11.7C11.2,11.7 10.6,12.3 10.6,13.1V14.3H12.4V13.4A3.4,3.4 0,0 0,12 6.8Z" />
+    <path android:fillColor="#000000" android:pathData="M10.6,15.6H12.4V17.4H10.6Z" />
+</vector>

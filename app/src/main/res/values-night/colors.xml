@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 原版 values-night/colors.xml 的 7 条真实夜间覆盖 -->
+    <color name="call_notification_control_background">#1fffffff</color>
+    <color name="call_notification_control_foreground">#f2f2f2</color>
+    <color name="call_notification_control_ripple">#33ffffff</color>
+    <color name="call_notification_hangup_foreground">#f25a5a</color>
+    <color name="call_notification_label_primary">#f8f8f8</color>
+    <color name="primary">#ff507bf2</color>
+    <color name="splashscreenBackground">#ff0f0f0f</color>
+</resources>

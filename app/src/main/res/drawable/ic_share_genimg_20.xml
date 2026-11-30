@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- M135：分享页「生成图片」图标（按官方 orig_share.png 量测重绘）
+     圆钮 52dp，图标 ≈16.4×14.5dp：圆角相框描边 + 实心太阳 + 单峰山体 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="20dp"
+    android:height="20dp"
+    android:viewportWidth="20"
+    android:viewportHeight="20">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M5.2,2.8 L14.8,2.8 A3.6,3.6 0 0 1 18.4,6.4 L18.4,12.4 A3.6,3.6 0 0 1 14.8,16.0 L5.2,16.0 A3.6,3.6 0 0 1 1.6,12.4 L1.6,6.4 A3.6,3.6 0 0 1 5.2,2.8 Z M5.2,4.4 A1.9,1.9 0 0 0 3.3,6.3 L3.3,12.5 A1.9,1.9 0 0 0 5.2,14.4 L14.8,14.4 A1.9,1.9 0 0 0 16.7,12.5 L16.7,6.3 A1.9,1.9 0 0 0 14.8,4.4 Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M13.2,5.9 A1.9,1.9 0 1 1 13.2,9.7 A1.9,1.9 0 1 1 13.2,5.9 Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M3.7,14.3 L7.6,9.6 L11.2,12.9 L15.9,14.3 Z" />
+</vector>

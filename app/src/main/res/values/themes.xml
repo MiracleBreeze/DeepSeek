@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Dsgoog" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@drawable/splash_bg</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <!-- M286：导航栏透明 + 不强制对比度遮罩。之前系统在底部画了一条白色遮罩（高 48px），
+             正好把免责行文字的下半截盖住（现场看到的「被白色条遮挡」）。 -->
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:enforceNavigationBarContrast">false</item>
+        <!-- M284：官方 Theme.DeepSeek（styles.xml:750）把 colorAccent/colorControlActivated/
+             colorControlHighlight/colorPrimary 都指向 @color/primary=#ff426efe。
+             我们之前没设，EditText 光标退化成 Material 默认 teal #008577（截图里光标发绿），
+             官方是品牌蓝。这里照官方补齐。 -->
+        <item name="android:colorAccent">@color/primary</item>
+        <item name="android:colorControlActivated">@color/primary</item>
+        <item name="android:colorControlHighlight">@color/primary</item>
+        <item name="android:colorPrimary">@color/primary</item>
+    </style>
+</resources>

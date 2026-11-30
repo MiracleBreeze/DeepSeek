@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      M636：Android 12+ 的系统启动画面（SplashScreen API）默认用的是**应用图标**，
+      系统会把这个图标栅格化后再放大到 ~288dp —— 我们之前是 108dp 自适应图标/位图，
+      于是启动瞬间那个大标志**全是锯齿**。
+
+      这里显式指定：
+      - 启动图标用**矢量** ic_launcher_foreground（108dp viewport，内容占 60%），系统按需栅格化 → 任意分辨率都清晰；
+      - 背景纯白，与应用内浅色首屏一致。
+    -->
+    <style name="Theme.Dsgoog" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@drawable/splash_bg</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:enforceNavigationBarContrast">false</item>
+        <item name="android:colorAccent">@color/primary</item>
+        <item name="android:colorControlActivated">@color/primary</item>
+        <item name="android:colorControlHighlight">@color/primary</item>
+        <item name="android:colorPrimary">@color/primary</item>
+
+        <!-- 启动画面：矢量图标 + 白底 -->
+        <item name="android:windowSplashScreenBackground">#FFFFFFFF</item>
+        <!-- M639：官方启动就是**白屏**（无图标/无动画）。这里照做：
+         - 背景纯白；
+         - 启动图标设成透明 -> 系统不画任何东西（否则它会把图标裁成圆形，我们的标志会被切掉边）。 -->
+        <item name="android:windowSplashScreenAnimatedIcon">@android:color/transparent</item>
+    </style>
+</resources>

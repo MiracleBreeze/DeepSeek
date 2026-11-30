@@ -1,0 +1,779 @@
+event: ready
+data: {"request_message_id":3,"response_message_id":4,"model_type":"default"}
+
+event: update_session
+data: {"updated_at":1794764923.341234}
+
+data: {"v":{"response":{"message_id":4,"parent_id":3,"model":"","role":"ASSISTANT","thinking_enabled":true,"ban_edit":false,"ban_regenerate":false,"status":"WIP","incomplete_message":null,"accumulated_token_usage":196,"feedback":null,"inserted_at":1794764923.330919,"search_enabled":false,"fragments":[{"id":2,"type":"THINK","content":"我们需要","elapsed_secs":null,"references":[],"stage_id":1}],"conversation_mode":"DEFAULT","has_pending_fragment":false,"auto_continue":false,"search_triggered":false,"extra_search_providers":[]}}}
+
+data: {"p":"response/fragments/-1/content","o":"APPEND","v":"回答"}
+
+data: {"v":"用户"}
+
+data: {"v":"。"}
+
+data: {"v":"用户"}
+
+data: {"v":"之前"}
+
+data: {"v":"说"}
+
+data: {"v":"“"}
+
+data: {"v":"普通"}
+
+data: {"v":"模式"}
+
+data: {"v":"”，"}
+
+data: {"v":"我"}
+
+data: {"v":"回应"}
+
+data: {"v":"问"}
+
+data: {"v":"上下文"}
+
+data: {"v":"。"}
+
+data: {"v":"现在"}
+
+data: {"v":"用户"}
+
+data: {"v":"说"}
+
+data: {"v":"“"}
+
+data: {"v":"深度"}
+
+data: {"v":"思考"}
+
+data: {"v":"模式"}
+
+data: {"v":"”。"}
+
+data: {"v":"可能"}
+
+data: {"v":"指"}
+
+data: {"v":"AI"}
+
+data: {"v":"聊天"}
+
+data: {"v":"界面"}
+
+data: {"v":"模式"}
+
+data: {"v":"？"}
+
+data: {"v":"他们"}
+
+data: {"v":"可能"}
+
+data: {"v":"在做"}
+
+data: {"v":"测试"}
+
+data: {"v":"："}
+
+data: {"v":"说"}
+
+data: {"v":"普通"}
+
+data: {"v":"模式"}
+
+data: {"v":"，"}
+
+data: {"v":"然后"}
+
+data: {"v":"深度"}
+
+data: {"v":"思考"}
+
+data: {"v":"模式"}
+
+data: {"v":"。"}
+
+data: {"v":"需要"}
+
+data: {"v":"解释"}
+
+data: {"v":"“"}
+
+data: {"v":"深度"}
+
+data: {"v":"思考"}
+
+data: {"v":"模式"}
+
+data: {"v":"”"}
+
+data: {"v":"是什么"}
+
+data: {"v":"？"}
+
+data: {"v":"可能"}
+
+data: {"v":"指"}
+
+data: {"v":"模型"}
+
+data: {"v":"推理"}
+
+data: {"v":"模式"}
+
+data: {"v":"/"}
+
+data: {"v":"深度"}
+
+data: {"v":"思考"}
+
+data: {"v":"。"}
+
+data: {"v":"需要"}
+
+data: {"v":"澄清"}
+
+data: {"v":"。"}
+
+data: {"v":"中文"}
+
+data: {"v":"回答"}
+
+data: {"v":"。"}
+
+data: {"v":"应"}
+
+data: {"v":"识别"}
+
+data: {"v":"语境"}
+
+data: {"v":"："}
+
+data: {"v":"可能是"}
+
+data: {"v":"问"}
+
+data: {"v":"AI"}
+
+data: {"v":"产品的"}
+
+data: {"v":"“"}
+
+data: {"v":"深度"}
+
+data: {"v":"思考"}
+
+data: {"v":"模式"}
+
+data: {"v":"”（"}
+
+data: {"v":"如"}
+
+data: {"v":"Deep"}
+
+data: {"v":"Se"}
+
+data: {"v":"ek"}
+
+data: {"v":"的"}
+
+data: {"v":"深度"}
+
+data: {"v":"思考"}
+
+data: {"v":"/R"}
+
+data: {"v":"1"}
+
+data: {"v":"推理"}
+
+data: {"v":"模式"}
+
+data: {"v":"）。"}
+
+data: {"v":"要"}
+
+data: {"v":"解释"}
+
+data: {"v":"普通"}
+
+data: {"v":"模式"}
+
+data: {"v":" vs"}
+
+data: {"v":" "}
+
+data: {"v":"深度"}
+
+data: {"v":"思考"}
+
+data: {"v":"模式"}
+
+data: {"v":"区别"}
+
+data: {"v":"，"}
+
+data: {"v":"以及"}
+
+data: {"v":"如何"}
+
+data: {"v":"切换"}
+
+data: {"v":"/"}
+
+data: {"v":"适用"}
+
+data: {"v":"场景"}
+
+data: {"v":"。"}
+
+data: {"v":"简洁"}
+
+data: {"v":"。"}
+
+data: {"v":"可以"}
+
+data: {"v":"回答"}
+
+data: {"v":"："}
+
+data: {"v":"深度"}
+
+data: {"v":"思考"}
+
+data: {"v":"模式"}
+
+data: {"v":"是"}
+
+data: {"v":"让"}
+
+data: {"v":"模型"}
+
+data: {"v":"先"}
+
+data: {"v":"进行"}
+
+data: {"v":"更长"}
+
+data: {"v":"内部"}
+
+data: {"v":"推理"}
+
+data: {"v":"再"}
+
+data: {"v":"给"}
+
+data: {"v":"答案"}
+
+data: {"v":"的模式"}
+
+data: {"v":"，"}
+
+data: {"v":"适合"}
+
+data: {"v":"复杂"}
+
+data: {"v":"问题"}
+
+data: {"v":"；"}
+
+data: {"v":"普通"}
+
+data: {"v":"模式"}
+
+data: {"v":"直接"}
+
+data: {"v":"回答"}
+
+data: {"v":"更快"}
+
+data: {"v":"。"}
+
+data: {"v":"不同"}
+
+data: {"v":"平台"}
+
+data: {"v":"叫"}
+
+data: {"v":"法"}
+
+data: {"v":"不同"}
+
+data: {"v":"（"}
+
+data: {"v":"深度"}
+
+data: {"v":"思考"}
+
+data: {"v":"/"}
+
+data: {"v":"推理"}
+
+data: {"v":"模式"}
+
+data: {"v":"/"}
+
+data: {"v":"Thinking"}
+
+data: {"v":"）。"}
+
+data: {"v":"如果你"}
+
+data: {"v":"是在"}
+
+data: {"v":"测试"}
+
+data: {"v":"我"}
+
+data: {"v":"："}
+
+data: {"v":"我"}
+
+data: {"v":"当前"}
+
+data: {"v":"无法"}
+
+data: {"v":"真正"}
+
+data: {"v":"切换"}
+
+data: {"v":"开关"}
+
+data: {"v":"，"}
+
+data: {"v":"但"}
+
+data: {"v":"可以"}
+
+data: {"v":"按"}
+
+data: {"v":"“"}
+
+data: {"v":"深度"}
+
+data: {"v":"思考"}
+
+data: {"v":"”"}
+
+data: {"v":"方式"}
+
+data: {"v":"回答"}
+
+data: {"v":"："}
+
+data: {"v":"先"}
+
+data: {"v":"分析"}
+
+data: {"v":"再"}
+
+data: {"v":"结论"}
+
+data: {"v":"。"}
+
+data: {"v":"询问"}
+
+data: {"v":"具体"}
+
+data: {"v":"平台"}
+
+data: {"v":"。"}
+
+data: {"v":"需要"}
+
+data: {"v":"避免"}
+
+data: {"v":"声称"}
+
+data: {"v":"有"}
+
+data: {"v":"隐藏"}
+
+data: {"v":"模式"}
+
+data: {"v":"。"}
+
+data: {"v":"给出"}
+
+data: {"v":"建议"}
+
+data: {"v":"。"}
+
+data: {"v":"可能"}
+
+data: {"v":"用户"}
+
+data: {"v":"想"}
+
+data: {"v":"让我"}
+
+data: {"v":"进入"}
+
+data: {"v":"深度"}
+
+data: {"v":"思考"}
+
+data: {"v":"模式"}
+
+data: {"v":"。"}
+
+data: {"v":"回答"}
+
+data: {"v":"可以"}
+
+data: {"v":"："}
+
+data: {"v":"收到"}
+
+data: {"v":"，"}
+
+data: {"v":"已"}
+
+data: {"v":"按"}
+
+data: {"v":"深度"}
+
+data: {"v":"思考"}
+
+data: {"v":"模式"}
+
+data: {"v":"处理"}
+
+data: {"v":"："}
+
+data: {"v":"对"}
+
+data: {"v":"复杂"}
+
+data: {"v":"问题"}
+
+data: {"v":"会"}
+
+data: {"v":"先"}
+
+data: {"v":"拆"}
+
+data: {"v":"解"}
+
+data: {"v":"、"}
+
+data: {"v":"列"}
+
+data: {"v":"假设"}
+
+data: {"v":"、"}
+
+data: {"v":"验证"}
+
+data: {"v":"、"}
+
+data: {"v":"再"}
+
+data: {"v":"给"}
+
+data: {"v":"结论"}
+
+data: {"v":"；"}
+
+data: {"v":"简单"}
+
+data: {"v":"问题"}
+
+data: {"v":"仍"}
+
+data: {"v":"简洁"}
+
+data: {"v":"。"}
+
+data: {"v":"说明"}
+
+data: {"v":"不能"}
+
+data: {"v":"改变"}
+
+data: {"v":"底层"}
+
+data: {"v":"模型"}
+
+data: {"v":"或"}
+
+data: {"v":"展示"}
+
+data: {"v":"完整"}
+
+data: {"v":"思维"}
+
+data: {"v":"链"}
+
+data: {"v":"，"}
+
+data: {"v":"但"}
+
+data: {"v":"可"}
+
+data: {"v":"给"}
+
+data: {"v":"推理"}
+
+data: {"v":"摘要"}
+
+data: {"v":"。"}
+
+data: {"v":"需要"}
+
+data: {"v":"问"}
+
+data: {"v":"要"}
+
+data: {"v":"处理"}
+
+data: {"v":"什么问题"}
+
+data: {"v":"。"}
+
+data: {"v":"中文"}
+
+data: {"v":"。"}
+
+data: {"v":"最终"}
+
+data: {"v":"要"}
+
+data: {"v":"直接"}
+
+data: {"v":"。"}
+
+data: {"p":"response/fragments/-1/elapsed_secs","o":"SET","v":2.545350273}
+
+data: {"p":"response/fragments","v":[{"id":2,"type":"THINK","content":"我们需要回答用户。用户之前说“普通模式”，我回应问上下文。现在用户说“深度思考模式”。可能指AI聊天界面模式？他们可能在做测试：说普通模式，然后深度思考模式。需要解释“深度思考模式”是什么？可能指模型推理模式/深度思考。需要澄清。中文回答。应识别语境：可能是问AI产品的“深度思考模式”（如DeepSeek的深度思考/R1推理模式）。要解释普通模式 vs 深度思考模式区别，以及如何切换/适用场景。简洁。可以回答：深度思考模式是让模型先进行更长内部推理再给答案的模式，适合复杂问题；普通模式直接回答更快。不同平台叫法不同（深度思考/推理模式/Thinking）。如果你是在测试我：我当前无法真正切换开关，但可以按“深度思考”方式回答：先分析再结论。询问具体平台。需要避免声称有隐藏模式。给出建议。可能用户想让我进入深度思考模式。回答可以：收到，已按深度思考模式处理：对复杂问题会先拆解、列假设、验证、再给结论；简单问题仍简洁。说明不能改变底层模型或展示完整思维链，但可给推理摘要。需要问要处理什么问题。中文。最终要直接。","elapsed_secs":2.545350273,"references":[],"stage_id":1},{"id":3,"type":"RESPONSE","content":"收到","references":[],"stage_id":1}]}
+
+data: {"p":"response/fragments/-1/content","o":"APPEND","v":"。"}
+
+data: {"v":"你"}
+
+data: {"v":"指的"}
+
+data: {"v":"应该是"}
+
+data: {"v":" AI"}
+
+data: {"v":" "}
+
+data: {"v":"的"}
+
+data: {"v":"“"}
+
+data: {"v":"深度"}
+
+data: {"v":"思考"}
+
+data: {"v":"模式"}
+
+data: {"v":"”（"}
+
+data: {"v":"也叫"}
+
+data: {"v":"推理"}
+
+data: {"v":"模式"}
+
+data: {"v":"/"}
+
+data: {"v":"Thinking"}
+
+data: {"v":" "}
+
+data: {"v":"模式"}
+
+data: {"v":"）："}
+
+data: {"v":"模型"}
+
+data: {"v":"先"}
+
+data: {"v":"做"}
+
+data: {"v":"更长"}
+
+data: {"v":"内部"}
+
+data: {"v":"推理"}
+
+data: {"v":"，"}
+
+data: {"v":"再"}
+
+data: {"v":"给"}
+
+data: {"v":"结论"}
+
+data: {"v":"，"}
+
+data: {"v":"适合"}
+
+data: {"v":"复杂"}
+
+data: {"v":"分析"}
+
+data: {"v":"、"}
+
+data: {"v":"代码"}
+
+data: {"v":"、"}
+
+data: {"v":"数学"}
+
+data: {"v":"、"}
+
+data: {"v":"方案"}
+
+data: {"v":"权衡"}
+
+data: {"v":"；"}
+
+data: {"v":"普通"}
+
+data: {"v":"模式"}
+
+data: {"v":"则"}
+
+data: {"v":"更快"}
+
+data: {"v":"、"}
+
+data: {"v":"更"}
+
+data: {"v":"直接"}
+
+data: {"v":"。\n\n"}
+
+data: {"v":"我"}
+
+event: auto_tts_capability
+data: {"status":"ready"}
+
+data: {"v":"这边"}
+
+data: {"v":"不能"}
+
+data: {"v":"真正"}
+
+data: {"v":"切换"}
+
+data: {"v":"底层"}
+
+data: {"v":"开关"}
+
+data: {"v":"，"}
+
+data: {"v":"也不能"}
+
+data: {"v":"展示"}
+
+data: {"v":"完整"}
+
+data: {"v":"思维"}
+
+data: {"v":"链"}
+
+data: {"v":"，"}
+
+data: {"v":"但"}
+
+data: {"v":"可以"}
+
+data: {"v":"按"}
+
+data: {"v":"“"}
+
+data: {"v":"深度"}
+
+data: {"v":"思考"}
+
+data: {"v":"模式"}
+
+data: {"v":"”"}
+
+data: {"v":"的方式来"}
+
+data: {"v":"回答"}
+
+data: {"v":"："}
+
+data: {"v":"先"}
+
+data: {"v":"拆"}
+
+data: {"v":"问题"}
+
+data: {"v":"、"}
+
+data: {"v":"列"}
+
+data: {"v":"假设"}
+
+data: {"v":"、"}
+
+data: {"v":"比较"}
+
+data: {"v":"方案"}
+
+data: {"v":"、"}
+
+data: {"v":"再"}
+
+data: {"v":"给"}
+
+data: {"v":"结论"}
+
+data: {"v":"和"}
+
+data: {"v":"可"}
+
+data: {"v":"执行"}
+
+data: {"v":"步骤"}
+
+data: {"v":"。\n\n"}
+
+data: {"v":"你现在"}
+
+data: {"v":"想"}
+
+data: {"v":"让我"}
+
+data: {"v":"深度"}
+
+data: {"v":"思考"}
+
+data: {"v":"哪个"}
+
+data: {"v":"具体"}
+
+data: {"v":"问题"}
+
+data: {"v":"？"}
+
+data: {"v":"把"}
+
+data: {"v":"问题"}
+
+data: {"v":"发"}
+
+data: {"v":"来"}
+
+data: {"v":"即可"}
+
+data: {"v":"。"}
+
+data: {"p":"response","o":"BATCH","v":[{"p":"accumulated_token_usage","v":328},{"p":"quasi_status","v":"FINISHED"}]}
+
+data: {"p":"response/status","o":"SET","v":"FINISHED"}
+
+event: update_session
+data: {"updated_at":1794764925.9566128}
+
+event: close
+data: {"click_behavior":"none","auto_resume":false}
+
