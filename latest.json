@@ -2,7 +2,7 @@
   "versionCode": 10000,
   "versionName": "1.0.0",
   "apkUrl": "https://github.com/ikunboy982688/ggchat/releases/download/v1.0.0/app-release.apk",
-  "sha256": "aa85ab92e90188333c119ab1d28786c457b8c673e32a2ec15107f519ec04e653",
+  "sha256": "ef1041e0a7ddc93bc27fc93218e6557e2d83f0cf59be9f84a8ee78cb99eb1c5b",
   "size": 3919411,
   "notes": "首个公开版：\n· 通知栏实时对话进度（字数 + 用时，切后台也能看）\n· 进 App 自动检查更新（24 小时一次，可跳过此版本）\n· 链接白名单：只打开 http/https\n· 界面与动效继续对齐：模式切换 / 深度思考 / 智能搜索 / 自动朗读 / 侧边抽屉 / 按住说话上滑取消",
   "force": false
