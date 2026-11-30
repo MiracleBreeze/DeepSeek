@@ -192,7 +192,7 @@ fun SessionSearchScreen(onBack: () -> Unit, onOpen: (SearchTarget) -> Unit = {})
 
         Box(modifier = Modifier.fillMaxSize()) {
             LazyColumn(modifier = Modifier.fillMaxSize()) {
-                items(results, key = { it.sessionId + it.snippet.orEmpty() }) { hit ->
+                items(results, key = { searchHitKey(it) }) { hit ->
                     SearchRow(hit = hit, query = query, onOpen = onOpen)
                 }
             }
@@ -226,6 +226,15 @@ data class SearchHit(
     val total: Int = 1,
     val matchIndices: List<Int> = emptyList(),
 )
+
+/**
+ * 搜索结果在 LazyColumn 里的稳定 key。
+ *
+ * 以前用 `sessionId + snippet`：同一会话里两条消息的摘要可能完全一样（都只发了一张图 /
+ * 正文截断后前缀相同），key 撞了会让 LazyColumn 抛 "Key ... was already used" 直接闪退。
+ * 加上消息下标才是同一会话内唯一、跨重组稳定的 key。
+ */
+internal fun searchHitKey(hit: SearchHit): String = hit.sessionId + "#" + hit.messageIndex
 
 @Composable
 private fun SearchRow(hit: SearchHit, query: String, onOpen: (SearchTarget) -> Unit) {
