@@ -1,5 +1,11 @@
 # GG Chat
 
+[![Release](https://img.shields.io/github/v/release/ikunboy982688/ggchat?label=release&color=4d6bfe)](https://github.com/ikunboy982688/ggchat/releases/latest)
+[![License](https://img.shields.io/badge/license-AGPL--3.0-blue)](LICENSE)
+[![Platform](https://img.shields.io/badge/Android-7.0%2B-3ddc84)](https://github.com/ikunboy982688/ggchat/releases/latest)
+[![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack%20Compose-7f52ff)](https://github.com/ikunboy982688/ggchat)
+[![Build](https://img.shields.io/badge/build-Gradle%208.9-02303a)](https://github.com/ikunboy982688/ggchat)
+
 **全网还原度最高的开源 DeepSeek 安卓客户端**（非官方）。
 
 Kotlin + Jetpack Compose 实现；对话走 DeepSeek 公开的 API，**需要你自己的 API Key**。
@@ -95,7 +101,7 @@ DEEPSEEK_BASE_URL=https://api.deepseek.com/v1
 
 - 版本号规则、发版步骤见 [docs/VERSIONING.md](docs/VERSIONING.md)；
 - 应用内更新：进 App 时静默查一次（24 小时最多一次，可「跳过此版本」），也可以「设置 → 关于 → 检查更新」手动触发；
-  拉取仓库根目录的 `latest.json`（首选 `raw.githubusercontent.com`，不通时自动回退 CDN 镜像）后比对 `versionCode`；
+  拉取仓库根目录的 `latest.json`（首选 `raw.githubusercontent.com`，不通时自动回退到 `gh-proxy.com` 镜像）后比对 `versionCode`；
 - 完整流程见 [docs/UPDATE-FLOW.md](docs/UPDATE-FLOW.md)。
 
 ## 目录结构
@@ -117,3 +123,14 @@ app/src/main/java/com/ggchat/android/
 - 本项目为非官方客户端，与 DeepSeek 官方无隶属关系，也不代表其立场；
 - 仓库为独立实现，不含官方闭源 App 的代码与商标素材（图标为自绘或开源图标）；所用开源组件见 [NOTICE.md](NOTICE.md)；
 - 使用本项目产生的任何内容与后果由使用者自行承担，请遵守 DeepSeek 的服务条款。
+
+## English
+
+Unofficial, open-source **Android client for the DeepSeek API** — Kotlin + Jetpack Compose.
+
+- **Bring your own API key** (no account, no ads, no in-app purchases); chats, attachments and settings stay on the device.
+- **UI and motion parity** with the official app: quick/expert mode switch, deep-thinking and smart-search toggles, auto read-aloud, side drawer, hold-to-talk with slide-up-to-cancel.
+- **Real-time progress in the notification shade** while a reply streams (characters + elapsed time).
+- **In-app update check** on launch with mirror fallback; ~4 MB R8-minified APK, Android 7.0+.
+
+Download: <https://github.com/ikunboy982688/ggchat/releases/latest> · Not affiliated with DeepSeek.
