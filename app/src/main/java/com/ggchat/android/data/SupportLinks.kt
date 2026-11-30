@@ -28,11 +28,13 @@ object SupportLinks {
      * M682：镜像地址 —— raw.githubusercontent.com 在国内经常连不上，
      * 启动时静默检查如果只打这一个地址，就是"永远静默失败"，用户永远不知道有新版本。
      * 依次回退，全部失败才当没查过（不提示、不打扰）。
-     * jsDelivr 是 CDN 缓存（`@main` 最多滞后十几小时，对每天一次的检查无所谓）。
+     *
+     * 选型（2026-11-30 实测）：githack 跟着仓库即时更新；jsDelivr 缓存很久，
+     * **改完 latest.json 必须 purge**（见 docs/UPDATE-FLOW.md），所以放最后一位。
      */
     val UPDATE_MIRRORS: List<String> = listOf(
+        "https://raw.githack.com/ikunboy982688/ggchat/main/latest.json",
         "https://cdn.jsdelivr.net/gh/ikunboy982688/ggchat@main/latest.json",
-        "https://fastly.jsdelivr.net/gh/ikunboy982688/ggchat@main/latest.json",
     )
 
     /** 按「首选 → 镜像」顺序给出要尝试的地址（空串自动跳过）。 */
