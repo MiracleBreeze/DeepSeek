@@ -1,9 +1,9 @@
 {
-  "versionCode": 10001,
-  "versionName": "1.0.1",
-  "apkUrl": "https://github.com/ikunboy982688/ggchat/releases/download/v1.0.1/app-release.apk",
-  "sha256": "ee7719fef73ae70f4994555af914cd8f4701040e5124741e3714c5cbabb4a6f1",
-  "size": 3919839,
-  "notes": "1.0.1：\n· 修复打开过登录页后点搜索结果闪退（WebView 多进程冲突）\n· 修复设置里「个性化」图标样式",
+  "versionCode": 10002,
+  "versionName": "1.0.2",
+  "apkUrl": "https://github.com/ikunboy982688/ggchat/releases/download/v1.0.2/app-release.apk",
+  "sha256": "b1a684373dc3f22bcd9a7425253a1aa141da36b3701fb09b4e75a8f4b77480ae",
+  "size": 3920995,
+  "notes": "1.0.2：\n· 修复发布包里几个图标还是旧版本（个性化 / 用量统计 / 功能与限制 / 退出登录）\n· 发版前新增资源一致性自查脚本",
   "force": false
 }

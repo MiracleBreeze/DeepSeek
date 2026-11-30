@@ -1,9 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 退出图标：门 + 右向箭头（本项目自绘） -->
+<!-- M236：按官方截图描摹的"退出登录"图标（48px 掩膜 → 66 视口，1 单位 = 1 屏幕像素@2.75） -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="24dp" android:height="24dp"
-    android:autoMirrored="true"
-    android:viewportWidth="24" android:viewportHeight="24">
-    <path android:fillColor="#000000" android:pathData="M10,3H6C4.9,3 4,3.9 4,5V19C4,20.1 4.9,21 6,21H10V19H6V5H10V3Z" />
-    <path android:fillColor="#000000" android:pathData="M15.6,7.4L14.2,8.8L16.4,11H10V13H16.4L14.2,15.2L15.6,16.6L20,12.2L15.6,7.4Z" />
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="66"
+    android:viewportHeight="66">
+    <group android:translateX="9" android:translateY="9">
+        <path
+            android:fillColor="#000000"
+            android:fillType="evenOdd"
+            android:pathData="M22.00,2.00 L22.00,6.00 L10.00,6.00 L6.00,10.00 L6.00,37.00 L10.00,41.00 L23.00,42.00 L22.00,45.00 L10.00,45.00 L6.00,43.00 L2.00,37.00 L2.00,10.00 L4.00,6.00 L10.00,2.00 L22.00,2.00 Z M34.00,12.00 L45.00,22.00 L45.00,25.00 L34.00,35.00 L31.00,33.00 L37.00,27.00 L36.00,26.00 L17.00,26.00 L14.00,24.00 L17.00,21.00 L36.00,21.00 L37.00,20.00 L31.00,14.00 L34.00,12.00 Z" />
+    </group>
 </vector>
