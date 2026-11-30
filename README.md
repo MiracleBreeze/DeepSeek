@@ -2,8 +2,6 @@
 
 **全网还原度最高的开源 DeepSeek 安卓客户端**（非官方）。
 
-一个 **非官方**、开源的 DeepSeek 安卓客户端。
-
 Kotlin + Jetpack Compose 实现；对话走 DeepSeek 公开的 API，**需要你自己的 API Key**。
 所有数据（会话、附件、设置）只保存在本机，不上传任何服务器。
 
