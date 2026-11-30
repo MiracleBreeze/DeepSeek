@@ -837,7 +837,12 @@ internal fun inline(
                 val close = token.indexOf("](")
                 val label = token.substring(1, close)
                 val url = token.substring(close + 2, token.length - 1)
-                withLink(LinkAnnotation.Url(url)) {
+                // M681：只有 http/https 才做成可点的链接；javascript:/file:/intent: 只留文字样式
+                if (com.ggchat.android.util.Urls.isWebUrl(url)) {
+                    withLink(LinkAnnotation.Url(url)) {
+                        withStyle(SpanStyle(color = linkColor)) { append(label) }
+                    }
+                } else {
                     withStyle(SpanStyle(color = linkColor)) { append(label) }
                 }
             }

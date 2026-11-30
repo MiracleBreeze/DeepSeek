@@ -45,19 +45,26 @@ private sealed interface UpdateState {
     data class DownloadFailed(val info: UpdateChecker.Info, val message: String) : UpdateState
 }
 
+/**
+ * @param known M682：启动检查已经拿到的版本信息。传了就直接进「发现新版本」，
+ *   不再为同一个版本多打一次网络请求（真机上 raw.githubusercontent 慢的时候，
+ *   用户点了「查看」却先看到 4 秒"正在检查…"，很不像话）。
+ */
 @Composable
-fun UpdateSheet(onDismiss: () -> Unit) {    val context = LocalContext.current
+fun UpdateSheet(onDismiss: () -> Unit, known: UpdateChecker.Info? = null) {
+    val context = LocalContext.current
     val scope = rememberCoroutineScope()
 
-
-    var state by remember { mutableStateOf<UpdateState>(UpdateState.Checking) }
+    var state by remember { mutableStateOf<UpdateState>(known?.let { UpdateState.Found(it) } ?: UpdateState.Checking) }
 
     LaunchedEffect(Unit) {
-        if (SupportLinks.UPDATE_URL.isBlank()) {
+        if (known != null) return@LaunchedEffect
+        if (SupportLinks.updateUrls().isEmpty()) {
             state = UpdateState.NoChannel
             return@LaunchedEffect
         }
-        state = UpdateChecker.fetch(SupportLinks.UPDATE_URL).fold(
+        // M682：手动检查也走「首选 + 镜像」，国内只打 raw.githubusercontent 经常直接超时
+        state = UpdateChecker.fetchBest().fold(
             onSuccess = { info ->
                 if (UpdateChecker.isNewer(BuildConfig.VERSION_CODE, info)) UpdateState.Found(info) else UpdateState.Latest
             },

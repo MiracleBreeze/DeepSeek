@@ -147,6 +147,15 @@ private fun SettingsScreen() {
     var fontStep by remember { mutableStateOf(store.fontSizeStep) }
     var followSystem by remember { mutableStateOf(store.fontFollowSystem) }
     var autoFold by remember { mutableStateOf(store.autoFoldThinking) }
+    // M680：通知栏实时对话进度
+    var progressNotify by remember { mutableStateOf(store.chatProgressNotify) }
+    val notifyPermission = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestPermission(),
+    ) { granted ->
+        if (!granted) {
+            com.ggchat.android.ui.components.DsToast.show("没有通知权限，可在系统设置里允许")
+        }
+    }
     var dataOptimize by remember { mutableStateOf(store.dataForOptimization) }
     var page by remember { mutableStateOf<String?>(null) }
     // M675：检查更新弹窗
@@ -312,6 +321,29 @@ private fun SettingsScreen() {
             onToggle = {
                 autoFold = it
                 store.autoFoldThinking = it
+            },
+            progressNotify = progressNotify,
+            onToggleProgressNotify = { on ->
+                progressNotify = on
+                store.chatProgressNotify = on
+                // M680：打开时顺手把 Android 13+ 的运行时权限要一下；
+                // 上次已经问过（或用户勾了"不再询问"）就直接带去系统设置，避免点了没反应
+                if (on) {
+                    val notifier = com.ggchat.android.notify.ChatProgressNotifier(context)
+                    if (!notifier.canPost()) {
+                        val canPrompt = android.os.Build.VERSION.SDK_INT >=
+                            android.os.Build.VERSION_CODES.TIRAMISU && !store.notifyPermissionAsked
+                        if (canPrompt) {
+                            store.notifyPermissionAsked = true
+                            notifyPermission.launch(android.Manifest.permission.POST_NOTIFICATIONS)
+                        } else {
+                            notifier.openSystemSettings()
+                        }
+                    }
+                }
+            },
+            onOpenNotifySettings = {
+                com.ggchat.android.notify.ChatProgressNotifier(context).openSystemSettings()
             },
         )
         return

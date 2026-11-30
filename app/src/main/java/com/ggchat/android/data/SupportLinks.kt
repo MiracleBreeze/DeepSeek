@@ -24,6 +24,20 @@ object SupportLinks {
      */
     const val UPDATE_URL: String = "https://raw.githubusercontent.com/ikunboy982688/ggchat/main/latest.json"
 
+    /**
+     * M682：镜像地址 —— raw.githubusercontent.com 在国内经常连不上，
+     * 启动时静默检查如果只打这一个地址，就是"永远静默失败"，用户永远不知道有新版本。
+     * 依次回退，全部失败才当没查过（不提示、不打扰）。
+     * jsDelivr 是 CDN 缓存（`@main` 最多滞后十几小时，对每天一次的检查无所谓）。
+     */
+    val UPDATE_MIRRORS: List<String> = listOf(
+        "https://cdn.jsdelivr.net/gh/ikunboy982688/ggchat@main/latest.json",
+        "https://fastly.jsdelivr.net/gh/ikunboy982688/ggchat@main/latest.json",
+    )
+
+    /** 按「首选 → 镜像」顺序给出要尝试的地址（空串自动跳过）。 */
+    fun updateUrls(): List<String> = (listOf(UPDATE_URL) + UPDATE_MIRRORS).filter { it.isNotBlank() }
+
     /** M663：项目仓库地址（留空 = 不显示 GitHub 一行）。 */
     const val REPO_URL: String = "https://github.com/ikunboy982688/ggchat"
 }

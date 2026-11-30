@@ -39,7 +39,11 @@ object UpdateChecker {
         val force: Boolean,
     )
 
-    private val client = OkHttpClient()
+    private val client = OkHttpClient.Builder()
+        // M682：启动时的静默检查不能把用户卡住 —— 连不上就快速放弃（还有镜像要试）
+        .connectTimeout(4, java.util.concurrent.TimeUnit.SECONDS)
+        .readTimeout(6, java.util.concurrent.TimeUnit.SECONDS)
+        .build()
 
     /**
      * 解析 latest.json。字段缺失或非法返回 null（调用方按"更新信息无效"处理，不要崩）。
@@ -77,6 +81,29 @@ object UpdateChecker {
             }
         }
     }
+
+    /**
+     * M682：按顺序试多个地址，**第一个成功的为准**；全失败才返回最后一个错误。
+     *
+     * 为什么要多地址：`raw.githubusercontent.com` 在国内时通时不通。启动时的静默检查
+     * 只打一个地址 = 大多数人"永远查不到更新"（而且失败还不能弹提示，否则每次开 App 都报错）。
+     */
+    suspend fun fetchFrom(
+        urls: List<String>,
+        // 测试可以注入假实现，避免单测真的开 socket
+        tryFetch: suspend (String) -> Result<Info> = { fetch(it) },
+    ): Result<Info> {
+        var last: Result<Info>? = null
+        for (url in urls.filter { it.isNotBlank() }) {
+            val result = tryFetch(url)
+            if (result.isSuccess) return result
+            last = result
+        }
+        return last ?: Result.failure(IllegalStateException("更新地址未配置"))
+    }
+
+    /** 用 SupportLinks 里的「首选 + 镜像」查一次。 */
+    suspend fun fetchBest(): Result<Info> = fetchFrom(SupportLinks.updateUrls())
 
     /** 计算文件 SHA256（小写十六进制）。 */
     fun sha256(file: java.io.File): String = runCatching {

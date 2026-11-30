@@ -104,6 +104,17 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    override fun onStart() {
+        super.onStart()
+        // M680：聊天页可见 = 用户正看着回答 → 收尾时不再额外弹「回答完成」通知
+        com.ggchat.android.notify.AppForeground.visible = true
+    }
+
+    override fun onStop() {
+        com.ggchat.android.notify.AppForeground.visible = false
+        super.onStop()
+    }
+
     override fun onResume() {
         super.onResume()
         // M670：从设置页改完背景回来时，同步刷新状态栏颜色

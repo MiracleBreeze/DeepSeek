@@ -62,6 +62,31 @@ class SettingsStore(context: Context) {
         get() = prefs.getBoolean("mcp_in_chat", false)
         set(v) = prefs.edit().putBoolean("mcp_in_chat", v).apply()
 
+    /** M680：通知栏实时对话进度（默认开；Android 13+ 还需要系统通知权限）。 */
+    var chatProgressNotify: Boolean
+        get() = prefs.getBoolean("chat_progress_notify", true)
+        set(v) = prefs.edit().putBoolean("chat_progress_notify", v).apply()
+
+    /** M680：通知权限是否已经问过一次（只在首次发送时问，拒绝后不再骚扰；设置页还能手动再开）。 */
+    var notifyPermissionAsked: Boolean
+        get() = prefs.getBoolean("notify_permission_asked", false)
+        set(v) = prefs.edit().putBoolean("notify_permission_asked", v).apply()
+
+    /** M682：启动时静默检查更新（默认开；24 小时最多查一次，失败不提示）。 */
+    var autoCheckUpdate: Boolean
+        get() = prefs.getBoolean("auto_check_update", true)
+        set(v) = prefs.edit().putBoolean("auto_check_update", v).apply()
+
+    /** M682：上次静默检查的时间（毫秒时间戳），用来做 24 小时节流。 */
+    var lastUpdateCheckAt: Long
+        get() = prefs.getLong("last_update_check_at", 0L)
+        set(v) = prefs.edit().putLong("last_update_check_at", v).apply()
+
+    /** M682：用户点过「跳过」的版本（versionCode）——同一个版本不再提示，下个版本照常提示。 */
+    var skippedUpdateCode: Int
+        get() = prefs.getInt("skipped_update_code", 0)
+        set(v) = prefs.edit().putInt("skipped_update_code", v).apply()
+
     /** M532：是否自动压缩长对话。 */
     var autoCompact: Boolean
         get() = prefs.getBoolean("auto_compact", true)

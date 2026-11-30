@@ -45,6 +45,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.interaction.collectIsDraggedAsState
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -175,10 +176,49 @@ fun MessageList(
         }
     } ?: 0
 
+    // M680：滚动"跟手"。
+    // 以前这里只要 `total` 或正文长度变化就无条件 `scrollToItem(total)`：生成中每来一段正文
+    // （主链路每个 chunk 都更新 state.streaming，见 ChatViewModel 的 StreamChunk.Content 分支）
+    // 就把列表拽回底部 —— 用户正往上翻的时候，手指被一遍遍抢走，就是"不跟手"。
+    //
+    // 现在只有"用户自己停在底部"时才跟随：
+    //   · 用户拖动/惯性结束后还**能继续往下滚** → 说明他翻上去了，停止跟随；
+    //   · 滚动停在全底 → 恢复跟随（包括拖回来、点右下角「转至底部」、自己发消息）。
+    // 程序自己的 scrollToItem 不会把跟随关掉（只在"手指刚离开且惯性停了"那一刻判断）。
+    var followBottom by remember(listState) { mutableStateOf(true) }
+    val dragging by listState.interactionSource.collectIsDraggedAsState()
+    LaunchedEffect(listState) {
+        var wasDragging = false
+        androidx.compose.runtime.snapshotFlow { dragging to listState.isScrollInProgress }
+            .collect { (isDrag, scrolling) ->
+                if (isDrag) {
+                    wasDragging = true
+                    // 拖动过程中只要贴到底就立刻恢复跟随
+                    if (!listState.canScrollForward) followBottom = true
+                } else if (!scrolling) {
+                    if (!listState.canScrollForward) {
+                        // 停在全底 → 恢复跟随（自己拖回来 / 点「转至底部」/ 程序跟随都算）
+                        followBottom = true
+                    } else if (wasDragging) {
+                        // 手指抬起 + 惯性也停了，却还能往下滚 = 用户停在中间，不要再抢
+                        followBottom = false
+                    }
+                    wasDragging = false
+                }
+            }
+    }
+    // 自己发消息 = 明确要回到最新（不受上面的"翻上去了"影响）
+    LaunchedEffect(state.messages.count { it.role == Role.USER }) {
+        followBottom = true
+    }
+
     LaunchedEffect(total, streamingLength, searchHighlightIndex) {
         // M217：搜索跳转定位时禁止自动滚到底（否则会覆盖掉命中位置）
         if (searchHighlightIndex != null) return@LaunchedEffect
-        if (total > 0) listState.scrollToItem(total)
+        if (total <= 0) return@LaunchedEffect
+        // M680：用户正用手指拖，或已经翻在中间 → 不抢滚动
+        if (dragging || !followBottom) return@LaunchedEffect
+        listState.scrollToItem(total)
     }
 
     // M462：整段选中后点「别的地方」要能取消（官方行为）。列表里任意一次点击都发一次 tick，
@@ -1565,6 +1605,11 @@ private object SiteIconCache {
 /** M423：官方是**应用内 WebView** 打开（顶栏 ✕/标题/分享，点分享才跳系统浏览器），不是直接跳浏览器。 */
 private fun openInApp(context: android.content.Context, url: String?) {
     if (url.isNullOrBlank()) return
+    // M681：只放行 http/https —— 正文引用、搜索结果、导入归档里的 URL 都不可信
+    if (!com.ggchat.android.util.Urls.isWebUrl(url)) {
+        com.ggchat.android.ui.components.DsToast.show("这个链接不是网页地址，已阻止打开")
+        return
+    }
     runCatching {
         context.startActivity(com.ggchat.android.ui.settings.HelpActivity.linkIntent(context, url))
     }

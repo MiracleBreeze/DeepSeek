@@ -94,7 +94,8 @@ DEEPSEEK_BASE_URL=https://api.deepseek.com/v1
 ## 版本与更新
 
 - 版本号规则、发版步骤见 [docs/VERSIONING.md](docs/VERSIONING.md)；
-- 应用内「设置 → 关于 → 检查更新」**手动触发**，拉取仓库根目录的 `latest.json` 后比对 `versionCode`；
+- 应用内更新：进 App 时静默查一次（24 小时最多一次，可「跳过此版本」），也可以「设置 → 关于 → 检查更新」手动触发；
+  拉取仓库根目录的 `latest.json`（首选 `raw.githubusercontent.com`，不通时自动回退 CDN 镜像）后比对 `versionCode`；
 - 完整流程见 [docs/UPDATE-FLOW.md](docs/UPDATE-FLOW.md)。
 
 ## 目录结构

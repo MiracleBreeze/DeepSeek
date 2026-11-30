@@ -741,8 +741,26 @@ fun PersonalizationPage(
     onBack: () -> Unit,
     autoFold: Boolean,
     onToggle: (Boolean) -> Unit,
+    progressNotify: Boolean,
+    onToggleProgressNotify: (Boolean) -> Unit,
+    onOpenNotifySettings: () -> Unit,
 ) {
     val colors = LocalDsColors.current
+    // M680：开关开着、系统里却没给权限时，给一个能直接过去的入口（不然用户以为坏了）。
+    // 从系统设置改完回来（ON_RESUME）要重新查一次，否则提示会一直挂着。
+    val notifyContext = androidx.compose.ui.platform.LocalContext.current
+    val lifecycleOwner = androidx.lifecycle.compose.LocalLifecycleOwner.current
+    var notifyTick by remember { androidx.compose.runtime.mutableIntStateOf(0) }
+    androidx.compose.runtime.DisposableEffect(lifecycleOwner) {
+        val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
+            if (event == androidx.lifecycle.Lifecycle.Event.ON_RESUME) notifyTick++
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
+    val notificationAllowed = remember(notifyTick, progressNotify) {
+        com.ggchat.android.notify.ChatProgressNotifier(notifyContext).canPost()
+    }
     SettingsSubScaffold(title = "个性化", onBack = onBack) {
         // M152：官方卡片顶 257px(93dp)、标题→卡片间距 64px(23dp)、行内左内边距 16dp
         Spacer(Modifier.height(2.dp))
@@ -771,6 +789,53 @@ fun PersonalizationPage(
                 color = colors.textSecondary,
                 modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 6.dp, bottom = 16.dp),
             )
+        }
+
+        // M680：通知栏实时对话进度
+        Spacer(Modifier.height(16.dp))
+        SubCard {
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text("对话进度通知", fontSize = 16.sp, color = colors.textPrimary)
+                Spacer(Modifier.weight(1f))
+                com.ggchat.android.ui.components.DsSwitch(
+                    checked = progressNotify,
+                    onCheckedChange = onToggleProgressNotify,
+                )
+            }
+            Text(
+                text = "生成回答时在通知栏显示实时字数与用时，切到别的应用也能看到进度；生成完自动收起。",
+                fontSize = 14.sp,
+                lineHeight = 20.sp,
+                color = colors.textSecondary,
+                modifier = Modifier.padding(
+                    start = 16.dp,
+                    end = 16.dp,
+                    top = 6.dp,
+                    bottom = if (progressNotify && !notificationAllowed) 2.dp else 16.dp,
+                ),
+            )
+            if (progressNotify && !notificationAllowed) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(start = 16.dp, end = 8.dp, bottom = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        text = "系统里还没允许本应用发通知",
+                        fontSize = 13.sp,
+                        lineHeight = 18.sp,
+                        color = colors.textSecondary,
+                        modifier = Modifier.weight(1f),
+                    )
+                    androidx.compose.material3.TextButton(onClick = onOpenNotifySettings) {
+                        Text("去开启")
+                    }
+                }
+            }
         }
 
         // M668：聊天背景（全局）

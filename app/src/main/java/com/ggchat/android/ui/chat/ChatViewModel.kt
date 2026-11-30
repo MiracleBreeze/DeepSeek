@@ -143,10 +143,26 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
     private val mcpStore = com.ggchat.android.data.McpServerStore(application)
     /** 识别中的协程句柄（M320：中断时取消） */
     private var transcribeJob: kotlinx.coroutines.Job? = null
+    /** M680：通知栏实时对话进度（见 startProgressNotify）。 */
+    private val progressNotifier by lazy {
+        com.ggchat.android.notify.ChatProgressNotifier(getApplication())
+    }
+    /** M680：进度通知的轮询协程句柄；null = 当前没有在跑。 */
+    private var progressJob: kotlinx.coroutines.Job? = null
+    /** M680：这一轮开始的墙钟时间（算「用时」，也给通知的 setWhen 用）。 */
+    private var progressStartedAt: Long? = null
 
     private companion object {
         /** M632：落盘合并窗口（毫秒）。太小起不到合并作用，太大会延迟持久化。 */
         const val PERSIST_DEBOUNCE_MS = 300L
+
+        /**
+         * M680：进度通知的刷新间隔（毫秒）。
+         *
+         * 不能跟着每个 token 发通知：`NotificationManager.notify` 是跨进程调用，一轮几千个 token
+         * 会把主线程拖出可见的卡顿。800ms 在通知栏里看着就是"在动"，秒表也够细。
+         */
+        const val PROGRESS_TICK_MS = 800L
     }
 
     /**
@@ -536,6 +552,9 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
 
     override fun onCleared() {
         ttsPlayer.stop()
+        // M680：ViewModel 销毁时别把常驻通知留在通知栏里
+        progressJob?.cancel()
+        runCatching { progressNotifier.cancel() }
         // M632：退出前把最新快照补写一次（放普通后台线程，避免在主线程做大文件序列化）
         val snapshot = sessions.toList()
         Thread { runCatching { store.save(snapshot) } }.apply { isDaemon = true }.start()
@@ -631,6 +650,8 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch {
             state = state.copy(sending = true, error = null)
             com.ggchat.android.ui.components.DsToast.show("正在调用 MCP 工具…")
+            // M680：这一轮的正文在 streamingText 里，通知走另一条取值路径
+            startProgressNotify(fromMcp = true)
 
             val acc = StringBuilder()
             // M613：**走 state.streaming**（和主链路同一条渲染路径），所以能逐字出
@@ -691,12 +712,15 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
                 current.updatedAt = System.currentTimeMillis()
                 state = state.copy(sending = false, streaming = null, messages = buildMessages())
                 persist()
+                // M680：通知收尾（前台只撤，后台留一条「回答完成」）
+                finishProgressNotify(answer)
             }.onFailure { e ->
                 state = state.copy(
                     sending = false,
                     streaming = null,
                     error = "MCP 工具调用失败：${e.message}",
                 )
+                cancelProgressNotify()
             }
         }
         return true
@@ -912,6 +936,8 @@ private fun readLinkBlocksJson(links: List<com.ggchat.android.data.StoredReadLin
 
         state = state.copy(sending = true, streaming = null, error = null)
         stopRequested = false
+        // M680：续写也是一轮生成，通知照走
+        startProgressNotify()
         viewModelScope.launch {
             val provider = providers.active()
             // 与发送一致：第三方接口按该 Provider 的 快速/专家 映射；没配则用当前模式
@@ -996,6 +1022,7 @@ private fun readLinkBlocksJson(links: List<com.ggchat.android.data.StoredReadLin
             val text = reducer.message()?.answerText
             if (failure != null || text.isNullOrBlank()) {
                 state = state.copy(sending = false, streaming = null, error = failure ?: "没有收到有效响应")
+                cancelProgressNotify()
                 return@launch
             }
             // 追加后的整段文本写回同一条回答（不新建消息、不加版本）
@@ -1008,6 +1035,8 @@ private fun readLinkBlocksJson(links: List<com.ggchat.android.data.StoredReadLin
             state = state.copy(messages = buildMessages(), streaming = null, sending = false)
             refreshSummaries()
             persist()
+            // M680：用户自己按了停止 → 不当成「回答完成」
+            if (stopped) cancelProgressNotify() else finishProgressNotify(text)
         }
     }
 
@@ -1104,6 +1133,83 @@ private fun readLinkBlocksJson(links: List<com.ggchat.android.data.StoredReadLin
         if (state.sending) stopRequested = true
     }
 
+    // ---------- M680：通知栏实时对话进度 ----------
+
+    /**
+     * 开一轮进度通知（由 stream / continueReply / tryMcpTurn 在把 `sending` 置 true 之后调用）。
+     *
+     * 只在这个协程里读正文快照：**不碰**流式渲染的热路径，也不跟着每个 chunk 发通知
+     * （原因见 [PROGRESS_TICK_MS]）。
+     * 收尾由 [finishProgressNotify] / [cancelProgressNotify] 负责，这里循环到 `sending` 变 false 就退出。
+     *
+     * @param fromMcp MCP 那一轮**不能**从 `state.streaming` 取正文 —— 它只在首尾各画一次占位，
+     *   增量都在 `streamingText` 里（见 tryMcpTurn 的 painter）。用参数而不是字段，
+     *   免得上一条链路的取值方式漏到下一轮。
+     */
+    private fun startProgressNotify(fromMcp: Boolean = false) {
+        if (!settings.chatProgressNotify) return
+        val notifier = progressNotifier
+        // 这里**不**因为「暂时没有通知权限」就放弃：Android 13 的权限弹窗正好在这时候弹出来，
+        // 用户点了允许之后，下一次 tick 的 update 就能把通知补上（notifier 内部每次都会自检权限）。
+        progressJob?.cancel()
+        val startedAt = System.currentTimeMillis()
+        progressStartedAt = startedAt
+        progressJob = viewModelScope.launch {
+            notifier.start(progressTitle(), startedAt)
+            while (state.sending) {
+                val answer = if (fromMcp) streamingText else state.streaming?.answerText.orEmpty()
+                val chars = com.ggchat.android.notify.ChatProgressText.charCount(answer)
+                val body = com.ggchat.android.notify.ChatProgressText.preview(answer)
+                val line = com.ggchat.android.notify.ChatProgressText.progressLine(
+                    chars,
+                    System.currentTimeMillis() - startedAt,
+                )
+                notifier.update(
+                    title = progressTitle(),
+                    // 一个字都还没有（首包没到 / 正在思考）→ 正文直接放带计时的等待文案
+                    body = body.ifBlank { line },
+                    line = if (chars > 0) line else "",
+                    startedAt = startedAt,
+                )
+                kotlinx.coroutines.delay(PROGRESS_TICK_MS)
+            }
+        }
+    }
+
+    /** 一轮正常收尾：撤常驻通知；App 在后台时留一条「回答完成」（前台不打扰）。 */
+    private fun finishProgressNotify(answer: String) {
+        val elapsed = progressStartedAt?.let { System.currentTimeMillis() - it } ?: 0L
+        progressJob?.cancel()
+        progressJob = null
+        progressStartedAt = null
+        if (!settings.chatProgressNotify) {
+            runCatching { progressNotifier.cancel() }
+            return
+        }
+        val chars = com.ggchat.android.notify.ChatProgressText.charCount(answer)
+        // 一个字都没生成（失败 / 空响应）就别报「完成」
+        if (chars <= 0) {
+            runCatching { progressNotifier.cancel() }
+            return
+        }
+        progressNotifier.finish(
+            title = progressTitle(),
+            body = com.ggchat.android.notify.ChatProgressText.preview(answer),
+            line = com.ggchat.android.notify.ChatProgressText.doneLine(chars, elapsed),
+        )
+    }
+
+    /** 失败 / 被用户停止：常驻通知直接撤掉，不留「完成」。 */
+    private fun cancelProgressNotify() {
+        progressJob?.cancel()
+        progressJob = null
+        progressStartedAt = null
+        runCatching { progressNotifier.cancel() }
+    }
+
+    /** 通知标题 = 会话标题（新会话在首条回答期间还没有服务端标题时用「新对话」）。 */
+    private fun progressTitle(): String = current.title.ifBlank { "新对话" }.take(40)
+
     private fun stream(userText: String, attachments: List<com.ggchat.android.core.model.Attachment> = emptyList()) {
         val mode = ChatMode.fromName(current.mode)
         val thinking = current.thinking
@@ -1131,6 +1237,8 @@ private fun readLinkBlocksJson(links: List<com.ggchat.android.data.StoredReadLin
                 fragments = emptyList(),
             ),
         )
+        // M680：通知栏开始跟着这一轮走（内部自己判断开关/权限）
+        startProgressNotify()
         viewModelScope.launch {
             // M432：先把附件传到 Files API（IO 线程），拿到 file_id 再发请求
             var fileIds: List<String> = emptyList()
@@ -1309,6 +1417,7 @@ private fun readLinkBlocksJson(links: List<com.ggchat.android.data.StoredReadLin
                 ?.let { if (citations.isEmpty()) it else it.copy(citations = citations) }
             if (failure != null || finalMessage == null) {
                 state = state.copy(sending = false, streaming = null, error = failure ?: "没有收到有效响应")
+                cancelProgressNotify()
                 return@launch
             }
 
@@ -1479,6 +1588,13 @@ private fun readLinkBlocksJson(links: List<com.ggchat.android.data.StoredReadLin
             // M540：一轮收尾后上下文用量变了，刷新面板用的快照
             refreshContextStats()
             persist()
+            // M680：通知收尾。用户按了停止 / 被输出上限截断 → 不算「回答完成」，只撤通知
+            val notifyAnswer = finalMessage.answerText
+            if (stoppedByUser || stopReason == "max_tokens") {
+                cancelProgressNotify()
+            } else {
+                finishProgressNotify(notifyAnswer)
+            }
             // M531：这一轮结束后检查上下文预算，必要时把早期对话压成摘要（失败就静默放弃）
             maybeCompactHistory()
         }

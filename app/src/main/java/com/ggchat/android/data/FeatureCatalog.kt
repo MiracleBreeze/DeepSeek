@@ -36,6 +36,7 @@ object FeatureCatalog {
         FeatureEntry("上下文管理", FeatureStatus.FULL, "高级功能：窗口 32k/64k/128k、自动压缩、手动「立即压缩」"),
         FeatureEntry("MCP 工具（实验性）", FeatureStatus.LIMITED, "高级功能：可连 Streamable HTTP 的 MCP 服务器、列工具、在对话里调用；暂未完善——工具阶段无界面反馈、长任务可能中断"),
         FeatureEntry("上下文用量显示", FeatureStatus.FULL, "用量面板里显示窗口与已用百分比（任何模式都有）"),
+        FeatureEntry("通知栏对话进度", FeatureStatus.FULL, "生成回答时在通知栏显示实时字数与用时，切到后台也能看；前台完成不打扰（设置 → 个性化可关）"),
         FeatureEntry("语音输入", FeatureStatus.LIMITED, "按住说话，识别后会先转文字；识别中切后台会中断，不保留录音"),
         FeatureEntry("朗读（TTS）", FeatureStatus.LIMITED, "4 个官方音色中只有「海星 / 暗潮」可用，另两个标注「官方暂未开放」"),
         FeatureEntry("语音通话", FeatureStatus.LIMITED, "回合制（ASR → 模型 → 分句 TTS），不是官方的实时双向；无声纹/评分"),
@@ -44,7 +45,7 @@ object FeatureCatalog {
         FeatureEntry("分享 / 生成长图", FeatureStatus.LIMITED, "分享长图可用；二维码暂未支持"),
         FeatureEntry("字体大小 / 深色 / 语言", FeatureStatus.LIMITED, "字体 7 档、深色跟随系统；语言目前只有中文与英文"),
         FeatureEntry("账号（官方 App / 开放平台）", FeatureStatus.LIMITED, "登录只用于同步头像、导入聊天记录、查看余额/充值；不影响对话"),
-        FeatureEntry("检查更新", FeatureStatus.PLANNED, "入口保留、显示当前版本；更新通道（latest.json 下载安装）尚未接入"),
+        FeatureEntry("检查更新", FeatureStatus.FULL, "设置 → 关于 → 检查更新：读 latest.json，下载新版本 APK 并校验 SHA256，再交给系统安装器（手动触发，不做启动检查）"),
         FeatureEntry("登录 / 注册全套页面", FeatureStatus.PLANNED, "本应用不提供账号体系，只用你自己的 API Key"),
     )
 

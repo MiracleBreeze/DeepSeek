@@ -200,6 +200,26 @@ fun ChatScreen(vm: ChatViewModel = viewModel()) {
         if (granted) Unit
     }
 
+    // M680：通知栏「实时对话进度」的权限（Android 13+ 是运行时权限）。
+    // 只问一次：首次发送时弹；拒绝后不再骚扰，设置 → 个性化 里可以再打开（或去系统设置）。
+    var notifyAsked by remember { mutableStateOf(settings.notifyPermissionAsked) }
+    val notifyPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        settings.notifyPermissionAsked = true
+        notifyAsked = true
+        if (!granted) {
+            com.ggchat.android.ui.components.DsToast.show("没有通知权限，进度通知不会显示")
+        }
+    }
+    LaunchedEffect(state.sending) {
+        if (!state.sending) return@LaunchedEffect
+        if (notifyAsked || !settings.chatProgressNotify) return@LaunchedEffect
+        if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.TIRAMISU) return@LaunchedEffect
+        // 先记账再申请：即使用户把弹窗划掉，也不会在下一轮又弹一次
+        notifyAsked = true
+        settings.notifyPermissionAsked = true
+        notifyPermission.launch(android.Manifest.permission.POST_NOTIFICATIONS)
+    }
+
     // M431 调试：`adb shell am start -n com.ggchat.android/.MainActivity --es send_image <path>` 直接发一张图
     // M527：当天首次打开 → 时段问候；之后（含点「+」新建）→「欢迎回来」。与官方 2.10 实测一致。
     val firstLaunchToday = remember {
@@ -567,6 +587,43 @@ fun ChatScreen(vm: ChatViewModel = viewModel()) {
                         )
                     },
                     onNewChat = vm::newChat,
+                )
+            }
+
+            // M682：进 App 后**静默**查一次更新（24 小时节流、失败不提示、只有真的更新才露横幅）。
+            // 以前只有「设置 → 关于 → 检查更新」手动触发（M675），用户根本不知道有新版本。
+            var pendingUpdate by remember { mutableStateOf<com.ggchat.android.data.UpdateChecker.Info?>(null) }
+            var updateSheetOpen by remember { mutableStateOf(false) }
+            LaunchedEffect(Unit) {
+                if (!settings.autoCheckUpdate) return@LaunchedEffect
+                val now = System.currentTimeMillis()
+                if (now - settings.lastUpdateCheckAt < 24L * 60 * 60 * 1000) return@LaunchedEffect
+                // 先记时间再请求：失败了也算查过，不会每次切回前台都重试
+                settings.lastUpdateCheckAt = now
+                com.ggchat.android.data.UpdateChecker.fetchBest().onSuccess { info ->
+                    val newer = com.ggchat.android.data.UpdateChecker.isNewer(
+                        com.ggchat.android.BuildConfig.VERSION_CODE,
+                        info,
+                    )
+                    if (newer && info.versionCode != settings.skippedUpdateCode) pendingUpdate = info
+                }
+            }
+            pendingUpdate?.let { info ->
+                UpdateBanner(
+                    text = "发现新版本 ${info.versionName}",
+                    onOpen = { updateSheetOpen = true },
+                    onSkip = {
+                        // 「跳过此版本」：同一个 versionCode 不再提，下个版本照常提示
+                        settings.skippedUpdateCode = info.versionCode
+                        pendingUpdate = null
+                    },
+                )
+            }
+            if (updateSheetOpen) {
+                // 把横幅里已经拿到的版本信息带过去，别再打一次网络
+                com.ggchat.android.ui.settings.UpdateSheet(
+                    onDismiss = { updateSheetOpen = false },
+                    known = pendingUpdate,
                 )
             }
 
@@ -1583,5 +1640,49 @@ private fun ChatBackgroundLayer() {
                     (if (dark) Color.Black else Color.White).copy(alpha = dim / 100f),
                 ),
         )
+    }
+}
+
+/**
+ * 启动静默检查发现新版本时，会话页顶部的一条横幅（不打扰、可跳过）。
+ *
+ * 为什么不用对话框：一进 App 就糊一个「发现新版本」弹窗很烦，尤其用户只是想问一句话。
+ * 横幅点一下才进完整的下载/安装流程（复用 [com.ggchat.android.ui.settings.UpdateSheet]）。
+ */
+@Composable
+private fun UpdateBanner(text: String, onOpen: () -> Unit, onSkip: () -> Unit) {
+    val colors = LocalDsColors.current
+    Surface(
+        color = colors.chipSelectedBg,
+        shape = RoundedCornerShape(12.dp),
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(start = 16.dp, end = 16.dp, top = 6.dp, bottom = 2.dp),
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clickable(onClick = onOpen)
+                .padding(start = 14.dp, end = 4.dp, top = 4.dp, bottom = 4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(text = text, fontSize = 14.sp, color = colors.textPrimary, modifier = Modifier.weight(1f))
+            Text(
+                text = "查看",
+                fontSize = 14.sp,
+                color = colors.brand,
+                modifier = Modifier
+                    .clickable(onClick = onOpen)
+                    .padding(horizontal = 10.dp, vertical = 6.dp),
+            )
+            Text(
+                text = "跳过",
+                fontSize = 13.sp,
+                color = colors.textTertiary,
+                modifier = Modifier
+                    .clickable(onClick = onSkip)
+                    .padding(horizontal = 8.dp, vertical = 6.dp),
+            )
+        }
     }
 }

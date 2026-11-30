@@ -58,7 +58,11 @@ class HelpActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         // 通用 WebView 页：默认帮助中心，也可由调用方指定标题与 URL（服务协议 5 个链接复用本页）
         val title = intent.getStringExtra(EXTRA_TITLE) ?: "帮助与反馈"
-        val customUrl = intent.getStringExtra(EXTRA_URL)
+        // M681：只加载 http/https。聊天正文 / 引用 / 导入归档里的 URL 都可能带
+        // javascript:/file:/intent: 这类 scheme，直接丢进 WebView 是不安全的。
+        val requestedUrl = intent.getStringExtra(EXTRA_URL)
+        val customUrl = requestedUrl?.takeIf { com.ggchat.android.util.Urls.isWebUrl(it) }
+        val blockedUrl = requestedUrl != null && customUrl == null
         // M423：聊天里的网页链接走「应用内打开」——顶部是 ✕ / 标题 / 分享，分享才跳系统浏览器
         val linkMode = intent.getBooleanExtra(EXTRA_LINK_MODE, false)
         setContent {
@@ -78,7 +82,14 @@ class HelpActivity : ComponentActivity() {
                             HelpTopBar(title) { finish() }
                         }
                         Box(modifier = Modifier.fillMaxSize()) {
-                            AndroidView(
+                            if (blockedUrl) {
+                                Text(
+                                    "这个链接不是网页地址，已阻止打开",
+                                    fontSize = 15.sp,
+                                    color = LocalDsColors.current.textSecondary,
+                                    modifier = Modifier.align(Alignment.Center),
+                                )
+                            } else AndroidView(
                                 modifier = Modifier.fillMaxSize(),
                                 factory = { ctx ->
                                     WebView(ctx).apply {
@@ -144,6 +155,8 @@ class HelpActivity : ComponentActivity() {
 
     private fun shareExternally(url: String) {
         if (url.isBlank()) return
+        // M681：同一套白名单 —— 分享出去也是交给别的 App 打开
+        if (!com.ggchat.android.util.Urls.isWebUrl(url)) return
         runCatching {
             startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(url)))
         }

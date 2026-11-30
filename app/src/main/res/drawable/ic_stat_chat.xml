@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- M680：通知栏小图标（系统会按状态栏主题把整块图形染成单色，所以只用纯白剪影 + 透明底）。
+     自绘的对话气泡，不引用任何品牌图形。 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M5,10A7,7 0 1,1 19,10A7,7 0 1,1 5,10ZM8.5,15.5L7,21L13,17Z" />
+</vector>
