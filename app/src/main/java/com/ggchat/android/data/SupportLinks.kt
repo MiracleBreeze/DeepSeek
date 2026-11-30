@@ -15,7 +15,7 @@ object SupportLinks {
     const val SPONSOR_URL: String = "https://afdian.com/a/QQ3212648236"
 
     /** M663：公开反馈邮箱（只放这一个，别混私人邮箱）。空串 = 隐藏该行。 */
-    const val CONTACT_EMAIL: String = "3212648236@qq.com"
+    const val CONTACT_EMAIL: String = ""
 
     /**
      * M675：更新元数据地址（latest.json）。

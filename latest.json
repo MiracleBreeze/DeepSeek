@@ -1,9 +1,9 @@
 {
     "size":  3869611,
     "force":  false,
-    "notes":  "1.0.2：移除所有第三方品牌素材与冗余栅格图标（体积 3.84 → 3.69 MB），清理注释与文档表述。",
-    "versionName":  "1.0.2",
-    "sha256":  "08d0ef5d8df287af222c063ce3b4bdb5896a82ddcaf23049b95b03e78a86a8f6",
-    "versionCode":  10002,
-    "apkUrl":  "https://github.com/ikunboy982688/ggchat/releases/download/v1.0.2/app-release.apk"
+    "notes":  "1.0.3：移除未使用的 PoW 相关代码；联系方式调整。",
+    "versionName":  "1.0.3",
+    "sha256":  "8643635beae3bc36673ef2337c5a05a90ad53c470fa58f40d1cce4cae4b92684",
+    "versionCode":  10003,
+    "apkUrl":  "https://github.com/ikunboy982688/ggchat/releases/download/v1.0.3/app-release.apk"
 }
