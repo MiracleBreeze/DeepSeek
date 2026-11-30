@@ -47,23 +47,24 @@ shasum -a 256 app/build/outputs/apk/release/app-release.apk               # macO
 https://raw.githubusercontent.com/<owner>/<repo>/main/latest.json
 ```
 
-## 二之一、更新源与 CDN 缓存（重要）
+## 二之一、更新源与镜像（重要）
 
-`raw.githubusercontent.com` 在国内经常连不上，所以 App 里配了镜像：首选 raw，失败后依次回退
-`cdn.jsdelivr.net` / `fastly.jsdelivr.net` 的同一路径。
+`raw.githubusercontent.com` 在国内经常连不上，所以 App 里配了镜像：首选 raw，失败后回退 `gh-proxy.com`
+（`https://gh-proxy.com/https://raw.githubusercontent.com/<owner>/<repo>/main/latest.json`）。
 
-jsDelivr 会**缓存 `@main` 分支的内容**（最长十几小时）。每次改完 `latest.json` 必须手动清一次缓存，
-否则客户端会先拿到**旧的 latest.json**（指向已经删掉的旧 tag，下载直接 404）：
+选镜像只有一条硬标准：**改完 `latest.json` 几分钟内必须能取到新内容**。实测踩过的坑：
 
-```bash
-curl "https://purge.jsdelivr.net/gh/<owner>/<repo>@main/latest.json"
-```
+| 镜像 | 结论 |
+|---|---|
+| `gh-proxy.com` | ✅ 跟着仓库走，真机可用 |
+| `cdn.jsdelivr.net` / `fastly` / `gcore` | ❌ `@main` 的分支解析结果会被缓存很久，`purge` 之后仍返回旧文件 → 旧 JSON 指向已删除的 tag，下载 404 |
+| `raw.githack.com` | ❌ 部分真机 TLS 连不上 |
 
-返回 200 后几秒内生效，可用下面两条核对两边是否都是新版本：
+发布后用这两条核对两边内容一致（`versionCode` 和 `sha256` 都要对）：
 
 ```bash
 curl -s https://raw.githubusercontent.com/<owner>/<repo>/main/latest.json
-curl -s https://cdn.jsdelivr.net/gh/<owner>/<repo>@main/latest.json
+curl -s "https://gh-proxy.com/https://raw.githubusercontent.com/<owner>/<repo>/main/latest.json"
 ```
 
 ## 三、App 内行为
@@ -91,4 +92,5 @@ curl -s https://cdn.jsdelivr.net/gh/<owner>/<repo>@main/latest.json
 2. 下载 → 安装 → 版本号变化、数据仍在；
 3. 断网点检查更新 → 静默不打扰（启动）/ 提示"检查失败"（手动），不崩溃；
 4. 点「跳过」后重启 → 同一版本不再提示；
-5. 发完后 `purge.jsdelivr.net` 清缓存，再 `curl` 两个地址确认都是新版本号。
+5. 发完后 `curl` raw 与 gh-proxy 两个地址，确认 `versionCode` 和 `sha256` 都是新版本；
+6. 把 `latest.json` 里的 `sha256` 和 Release 资产的 `sha256` 对一遍（GitHub Release 页面会显示 digest）。
