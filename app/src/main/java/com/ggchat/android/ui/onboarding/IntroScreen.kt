@@ -86,7 +86,8 @@ fun IntroScreen(onAccept: () -> Unit) {
             Section("这是什么") {
                 "• 一个照着 DeepSeek 官方 App 做的第三方客户端：页面布局与动效尽量保持一致，" +
                     "代码为独立实现\n" +
-                    "• 默认直连官方 API（api.deepseek.com），填上你自己的 API Key 就能用\n" +
+                    "• 默认直连官方 API（api.deepseek.com）：模型能力、联网搜索、文件解析、语音合成都来自官方服务，" +
+                    "填上你自己的 API Key 就能用，体验与原版基本一致\n" +
                     "• 模式划分与官方一致：快速模式 = deepseek-flash（日常够用，支持联网搜索）；" +
                     "专家模式 = deepseek-v4-pro（推理更强，暂不支持联网搜索）\n" +
                     "• 完全免费、无内购、无广告、开源（AGPL-3.0）\n" +

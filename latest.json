@@ -1,9 +1,9 @@
 {
     "size":  3869611,
     "force":  false,
-    "notes":  "1.0.3：移除未使用的 PoW 相关代码；联系方式调整。",
-    "versionName":  "1.0.3",
-    "sha256":  "8643635beae3bc36673ef2337c5a05a90ad53c470fa58f40d1cce4cae4b92684",
-    "versionCode":  10003,
-    "apkUrl":  "https://github.com/ikunboy982688/ggchat/releases/download/v1.0.3/app-release.apk"
+    "notes":  "1.0.4：通话/音色截图与说明更新；App 内说明页补充官方 API 与模式对应关系。",
+    "versionName":  "1.0.4",
+    "sha256":  "1ddb1b4d08c2edd424c8684b11ac57098c90d1e4912dd6f2922ff6d37ed0dc3d",
+    "versionCode":  10004,
+    "apkUrl":  "https://github.com/ikunboy982688/ggchat/releases/download/v1.0.4/app-release.apk"
 }

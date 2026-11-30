@@ -28,7 +28,8 @@ Kotlin + Jetpack Compose 实现；对话走 DeepSeek 公开的 API，**需要你
 
 - **深度思考**：思考过程单独折叠展示，支持随时展开、停止、继续生成。
 - **智能搜索**：输入框下方一键开关，搜索与读链接由服务端工具完成，回答带来源引用。
-- **更多**：图片/文档附件、语音输入与朗读、语音通话页、MCP 工具、公式与 Mermaid 渲染、聊天背景。
+- **通话与语音**：语音通话页有同样的流体光球（静音/聆听状态切换）、可直接打断；朗读音色选择用同款流体色块预览，四种音色与官方一致。
+- **更多**：图片/文档附件、语音输入与朗读、MCP 工具、公式与 Mermaid 渲染、聊天背景。
 
 ## 功能
 
@@ -50,6 +51,10 @@ Kotlin + Jetpack Compose 实现；对话走 DeepSeek 公开的 API，**需要你
 | 设置 | 个性化（聊天背景） |
 |---|---|
 | <img src="docs/screenshots/settings.png" width="300"> | <img src="docs/screenshots/personalize.png" width="300"> |
+
+| 语音通话（静音态） | 语音通话（聆听中） | 朗读音色 |
+|---|---|---|
+| <img src="docs/screenshots/call.png" width="240"> | <img src="docs/screenshots/call-listening.png" width="240"> | <img src="docs/screenshots/voice.png" width="240"> |
 ## 构建
 
 要求：
