@@ -29,12 +29,15 @@ object SupportLinks {
      * 启动时静默检查如果只打这一个地址，就是"永远静默失败"，用户永远不知道有新版本。
      * 依次回退，全部失败才当没查过（不提示、不打扰）。
      *
-     * 为什么只有 githack：2026-11-30 实测 jsDelivr 的 `@main` 会把分支解析结果缓存很久
-     * （purge 之后仍旧拿旧文件），镜像反而会把用户带到已删除的旧版本上；githack 跟着仓库走。
-     * 要加新镜像，先确认它「改完 latest.json 几分钟内就能看到新内容」，否则别加。
+     * 选型（2026-11-30 真机实测，OPPO + 国内网络）：
+     * - `gh-proxy.com`：**跟着仓库走**，改完 latest.json 立刻能取到，真机能访问 → 放第一镜像；
+     * - jsDelivr 的 `@main` 会把分支解析结果缓存很久（purge 之后仍拿旧文件），
+     *   镜像反而会把用户带到已删除的旧版本上 → **不用**；
+     * - `raw.githack.com` 在这台真机上 TLS 连不上 → 也不用。
+     * 以后加镜像前，先在真机上确认「改完 latest.json 几分钟内能看到新内容」，否则别加。
      */
     val UPDATE_MIRRORS: List<String> = listOf(
-        "https://raw.githack.com/ikunboy982688/ggchat/main/latest.json",
+        "https://gh-proxy.com/https://raw.githubusercontent.com/ikunboy982688/ggchat/main/latest.json",
     )
 
     /** 按「首选 → 镜像」顺序给出要尝试的地址（空串自动跳过）。 */
