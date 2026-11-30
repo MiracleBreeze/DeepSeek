@@ -11,7 +11,7 @@ import kotlinx.serialization.json.jsonPrimitive
 /**
  * DeepSeek 流式补丁协议：`{"p": 路径, "o": SET|APPEND|BATCH, "v": 值}`。
  *
- * 语义要点（来自抓包实证）：
+ * 语义要点：
  * - 无  且  是对象 → 整体快照替换根节点
  * - 无  且  是字符串 → 追加到最后一个片段的 content
  * -  用 `/` 分段，`-1` / `-2` 表示倒数第 1 / 第 2 个元素

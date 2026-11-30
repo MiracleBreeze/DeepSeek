@@ -9,7 +9,7 @@ import java.util.Locale
  * M490：公开协议里「身份 + 上下文提醒」的结构。
  * M492：改成由「预设」（[TonePreset]）驱动，用户可以自己调。
  *
- * 来自官方源码：
+ * 约定：
  * - `SYSTEM_PROMPT = "该助手为DeepSeek，由深度求索公司创造。"`
  * - `latest_reminder = "<date>,<weekday>,<location>,<platform>,<language>"`，
  *   日期/星期用本地时区，platform 为 `App`/`Web`，语言是本地语言名。

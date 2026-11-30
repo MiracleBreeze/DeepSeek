@@ -86,7 +86,7 @@ fun ShareSelectionBar(
             ) {
                 ShareCircle("生成图片", R.drawable.ic_share_genimg_20, Color(0xFF52A0FF), onGenerateImage)
                 ShareCircle("复制链接", R.drawable.ic_link_outline_20, Color(0xFF4E77FF), onCopyLink)
-                ShareCircle("分享到微信", R.drawable.ic_wechat_logo, Color(0xFF07C160), onWeChat)
+                ShareCircle("分享到微信", R.drawable.ic_share_outline_20, Color(0xFF07C160), onWeChat)
                 ShareCircle("更多分享", R.drawable.ic_ellipsis_outline, Color(0xFFE0EDFF), onMore, darkIcon = false)
             }
         }

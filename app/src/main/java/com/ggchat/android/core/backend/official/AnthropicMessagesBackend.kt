@@ -33,7 +33,7 @@ import java.util.concurrent.TimeUnit
 /**
  * M490：**API 官方近似模式** —— 用官方 Web 客户端（公开说明）的协议调 `api.deepseek.com`。
  *
- * 不碰 `chat.deepseek.com`（不转发、不冒充客户端），完全走官方公开 API：
+ * 只使用公开 API，不转发、不代登录：
  * ```
  * POST {origin}/anthropic/v1/messages
  * headers: x-api-key
@@ -41,7 +41,7 @@ import java.util.concurrent.TimeUnit
  *       tools[read_url(, web_search)], safety_check{level:high}, stream:true
  * ```
  *
- * 官方源码里 `system` 只有一句身份，真正影响"体感"的是 `latest_reminder`
+ * `system` 只有一句身份，真正影响"体感"的是 `latest_reminder`
  * （日期/星期/地点/平台/语言）与 `thinking`/`tools`。
  *
  * M495：声明 `deepseek_web_search` 后服务端会进「扩展模式」，回流

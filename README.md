@@ -92,5 +92,5 @@ app/src/main/java/com/ggchat/android/
 ## 声明
 
 - 本项目为非官方客户端，与 DeepSeek 官方无隶属关系，也不代表其立场；
-- 仓库不含任何第三方 App 的代码与资源；所用开源组件与许可见 [NOTICE.md](NOTICE.md)；
+- 仓库为独立实现，不含官方闭源 App 的代码与商标素材（图标为自绘或开源图标）；所用开源组件见 [NOTICE.md](NOTICE.md)；
 - 使用本项目产生的任何内容与后果由使用者自行承担，请遵守 DeepSeek 的服务条款。

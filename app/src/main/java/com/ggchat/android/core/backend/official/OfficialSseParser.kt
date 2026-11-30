@@ -15,7 +15,7 @@ import kotlinx.serialization.json.jsonPrimitive
 /**
  * M484：官方 `chat.deepseek.com` 协议的 SSE 解析（JSON Patch， /  / ）。
  *
- * 抓包实证（capture 9426）：
+ * 流式事件语义：
  * ```
  * event: ready
  * data: {"request_message_id":5,"response_message_id":6,"model_type":"default"}

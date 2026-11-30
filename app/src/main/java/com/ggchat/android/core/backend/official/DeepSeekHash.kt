@@ -3,7 +3,7 @@ package com.ggchat.android.core.backend.official
 import java.util.Base64
 
 /**
- * M485：`DeepSeekHashV1` 的纯 Kotlin 实现（官方 原生库 的等价物）。
+ * M485：`DeepSeekHashV1` 的纯 Kotlin 实现。
  *
  * 来自实测（用户的 PoW 报告，三个样本已用真库 + 自实现交叉验证）：
  * - 标准 SHA3-256 的 sponge（rate=136、pad=0x06/0x80、输出 32 字节、小端 lane），

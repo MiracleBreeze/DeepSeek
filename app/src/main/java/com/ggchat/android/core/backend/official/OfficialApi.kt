@@ -9,7 +9,7 @@ import okhttp3.Request
  * M648：**只保留公开文档里的余额接口**。
  *
  * 之前这里还有 `GET https://chat.deepseek.com/api/v0/users/current`（用 WebView 登录拿到的
- * Bearer token 读账号资料），并且为了通过校验还带上了**伪装成官方客户端的请求头**：
+ * Bearer token 读账号资料），并带上了与服务端校验相关的一组请求头：
  *
  * ```
  * x-client-platform: android
@@ -19,7 +19,7 @@ import okhttp3.Request
  * ```
  *
  * 这类"非官方客户端冒用官方身份访问站内接口"的行为违反服务条款，且极易被风控判定为
- * 客户端伪造 / 数据抓取（实测该账号已被封禁一年）。**已整体删除**，
+ * 客户端伪造 / 数据抓取，已整体移除该功能。
  * 同时删掉的还有 `OfficialHistoryImport`（批量拉取会话与全量导出）。
  *
  * 现在只剩：`GET {apiBase}/user/balance` —— 这是公开文档里的接口，用使用者自己的 API Key，
