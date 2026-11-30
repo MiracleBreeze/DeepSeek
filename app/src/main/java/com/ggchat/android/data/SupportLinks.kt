@@ -22,8 +22,8 @@ object SupportLinks {
      * 形如 `https://raw.githubusercontent.com/<owner>/<repo>/main/latest.json`；
      * 留空 = 「检查更新」只显示当前版本（仓库还没建时就是这样）。
      */
-    const val UPDATE_URL: String = ""
+    const val UPDATE_URL: String = "https://raw.githubusercontent.com/ikunboy982688/ggchat/main/latest.json"
 
     /** M663：项目仓库地址（留空 = 不显示 GitHub 一行）。 */
-    const val REPO_URL: String = ""
+    const val REPO_URL: String = "https://github.com/ikunboy982688/ggchat"
 }

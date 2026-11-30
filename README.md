@@ -24,6 +24,11 @@ Kotlin + Jetpack Compose 实现；对话走 DeepSeek 公开的 API，**需要你
 - **个性化**：深浅色、字号、聊天背景（导入图片、模糊 / 遮罩）
 - **隐私**：无账号体系、无统计上报、无广告
 
+## 截图
+
+| 首页 | 对话（文档提问 + 深度思考） |
+|---|---|
+| <img src="docs/screenshots/home.png" width="300"> | <img src="docs/screenshots/chat.png" width="300"> |
 ## 构建
 
 要求：
@@ -63,7 +68,7 @@ DEEPSEEK_BASE_URL=https://api.deepseek.com/v1
 ## 版本与更新
 
 - 版本号规则、发版步骤见 [docs/VERSIONING.md](docs/VERSIONING.md)；
-- 应用内「设置 → 关于 → 检查更新」**手动触发**，拉取 `latest.json` 后比对 `versionCode`；
+- 应用内「设置 → 关于 → 检查更新」**手动触发**，拉取仓库根目录的 `latest.json` 后比对 `versionCode`；
 - 完整流程见 [docs/UPDATE-FLOW.md](docs/UPDATE-FLOW.md)。
 
 ## 目录结构

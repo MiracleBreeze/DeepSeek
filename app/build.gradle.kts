@@ -22,8 +22,8 @@ android {
         minSdk = 24
         targetSdk = 36
         // 版本号规则：major*10000 + minor*100 + patch（见 docs/VERSIONING.md）
-        versionCode = 10000
-        versionName = "1.0.0"
+        versionCode = 10001
+        versionName = "1.0.1"
 
         val localProps = Properties().apply {
             val file = rootProject.file("local.properties")

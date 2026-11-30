@@ -1,0 +1,9 @@
+{
+    "size":  4027176,
+    "force":  false,
+    "notes":  "1.0.1：关于页新增 GitHub 仓库入口；检查更新已接入（手动触发）；细节修复。",
+    "versionName":  "1.0.1",
+    "sha256":  "616bb19f29c655e5e24bf5721da2d148e2e85a1fe3c38383a553fb51b91bc697",
+    "versionCode":  10001,
+    "apkUrl":  "https://github.com/ikunboy982688/ggchat/releases/download/v1.0.1/app-release.apk"
+}
