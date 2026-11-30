@@ -1,5 +1,7 @@
 # GG Chat
 
+**全网还原度最高的开源 DeepSeek 安卓客户端**（非官方）。
+
 一个 **非官方**、开源的 DeepSeek 安卓客户端。
 
 Kotlin + Jetpack Compose 实现；对话走 DeepSeek 公开的 API，**需要你自己的 API Key**。
@@ -8,6 +10,10 @@ Kotlin + Jetpack Compose 实现；对话走 DeepSeek 公开的 API，**需要你
 > **本项目与 DeepSeek 官方没有任何隶属关系**，不是官方产品。
 > 如果你想要最稳定、功能最全的体验，请使用官方 App。
 
+## 下载
+
+- 最新安装包：<https://github.com/ikunboy982688/ggchat/releases/latest>
+- 需要 Android 7.0+（minSdk 24），约 4 MB
 ## 功能
 
 - **对话**：流式输出、深度思考（推理过程折叠）、停止 / 继续、重新生成、编辑提问
