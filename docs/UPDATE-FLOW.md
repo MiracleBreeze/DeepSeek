@@ -47,19 +47,38 @@ shasum -a 256 app/build/outputs/apk/release/app-release.apk               # macO
 https://raw.githubusercontent.com/<owner>/<repo>/main/latest.json
 ```
 
+## 二之一、更新源与 CDN 缓存（重要）
+
+`raw.githubusercontent.com` 在国内经常连不上，所以 App 里配了镜像：首选 raw，失败后依次回退
+`cdn.jsdelivr.net` / `fastly.jsdelivr.net` 的同一路径。
+
+jsDelivr 会**缓存 `@main` 分支的内容**（最长十几小时）。每次改完 `latest.json` 必须手动清一次缓存，
+否则客户端会先拿到**旧的 latest.json**（指向已经删掉的旧 tag，下载直接 404）：
+
+```bash
+curl "https://purge.jsdelivr.net/gh/<owner>/<repo>@main/latest.json"
+```
+
+返回 200 后几秒内生效，可用下面两条核对两边是否都是新版本：
+
+```bash
+curl -s https://raw.githubusercontent.com/<owner>/<repo>/main/latest.json
+curl -s https://cdn.jsdelivr.net/gh/<owner>/<repo>@main/latest.json
+```
+
 ## 三、App 内行为
 
-「设置 → 关于 → 检查更新」（**手动触发**，不做启动静默检查）：
+进 App 时会**静默检查**一次（24 小时最多一次，失败不提示），也可以在「设置 → 关于 → 检查更新」手动触发：
 
 ```
-请求 latest.json
-  ├─ 未配置 UPDATE_URL  → "更新通道还没配置"
-  ├─ 请求失败           → "检查失败：HTTP xxx"
-  ├─ versionCode ≤ 当前 → "已是最新版本 x.y.z"
-  └─ 有新版本           → 弹窗（版本号 + 更新说明 + 包大小）
-        ├─ 下载并安装 → 下载到 cache/update/ → 校验 SHA256（有才校验）
-        │                → FileProvider 拉起系统安装器 → 用户点"安装"
-        └─ 稍后
+（启动时 / 手动）请求 latest.json（首选 raw，失败回退镜像）
+  ├─ 全部失败           → 静默（启动时）/ "检查失败：…"（手动）
+  ├─ versionCode ≤ 当前 → 手动："已是最新版本 x.y.z"；启动：什么也不显示
+  └─ 有新版本           → 启动：会话页顶部横幅「发现新版本 x.y.z · 查看 / 跳过」
+         ├─ 查看 → 更新弹窗（版本号 + 更新说明 + 包大小）→ 下载并安装
+         │        → 下载到 cache/update/ → 校验 SHA256（有才校验）
+         │        → FileProvider 拉起系统安装器 → 用户点"安装"
+         └─ 跳过 → 记住该 versionCode，同一版本不再提示（下个版本照常）
 ```
 
 - Android 不允许静默安装，**必须用户点"安装"**；
@@ -68,6 +87,8 @@ https://raw.githubusercontent.com/<owner>/<repo>/main/latest.json
 
 ## 四、每次发版的冒烟清单
 
-1. 旧版 → 点检查更新 → 能发现新版；
+1. 旧版 → 启动进 App → 横幅能发现新版（或手动检查）；
 2. 下载 → 安装 → 版本号变化、数据仍在；
-3. 断网点检查更新 → 提示"检查失败"，不崩溃。
+3. 断网点检查更新 → 静默不打扰（启动）/ 提示"检查失败"（手动），不崩溃；
+4. 点「跳过」后重启 → 同一版本不再提示；
+5. 发完后 `purge.jsdelivr.net` 清缓存，再 `curl` 两个地址确认都是新版本号。

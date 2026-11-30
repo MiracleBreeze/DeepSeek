@@ -23,6 +23,9 @@ versionName = "<major>.<minor>.<patch>"
 
 之前的 0.1.0（versionCode 1）只用于本机自测，不对外发布。
 
+> 1.0.1–1.0.4（versionCode 10001–10004）只在小范围内部装过，已作废并从 Releases 删除。
+> 装过那批测试版的设备因为 versionCode 回落，覆盖安装会被系统拒绝，需要卸载重装一次。
+
 ## 签名
 
 - release 使用**仓库外**的签名密钥（`keystore.properties` 指向的 jks，alias `ggchat`，RSA4096/30 年）；
