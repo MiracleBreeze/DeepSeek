@@ -29,12 +29,12 @@ object SupportLinks {
      * 启动时静默检查如果只打这一个地址，就是"永远静默失败"，用户永远不知道有新版本。
      * 依次回退，全部失败才当没查过（不提示、不打扰）。
      *
-     * 选型（2026-11-30 实测）：githack 跟着仓库即时更新；jsDelivr 缓存很久，
-     * **改完 latest.json 必须 purge**（见 docs/UPDATE-FLOW.md），所以放最后一位。
+     * 为什么只有 githack：2026-11-30 实测 jsDelivr 的 `@main` 会把分支解析结果缓存很久
+     * （purge 之后仍旧拿旧文件），镜像反而会把用户带到已删除的旧版本上；githack 跟着仓库走。
+     * 要加新镜像，先确认它「改完 latest.json 几分钟内就能看到新内容」，否则别加。
      */
     val UPDATE_MIRRORS: List<String> = listOf(
         "https://raw.githack.com/ikunboy982688/ggchat/main/latest.json",
-        "https://cdn.jsdelivr.net/gh/ikunboy982688/ggchat@main/latest.json",
     )
 
     /** 按「首选 → 镜像」顺序给出要尝试的地址（空串自动跳过）。 */
