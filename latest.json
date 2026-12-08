@@ -1,7 +1,7 @@
 {
   "versionCode": 10003,
   "versionName": "1.0.3",
-  "apkUrl": "https://github.com/ikunboy982688/ggchat/releases/download/v1.0.3/app-release.apk",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.0.3/app-release.apk",
   "sha256": "5751673a5db81a27130a530ab0608e8d54a053e75fad1fac11c72cf198180602",
   "size": 3920995,
   "notes": "1.0.3：\n· 修复搜索聊天记录闪退（同一会话两条消息摘要相同时列表 key 冲突）",

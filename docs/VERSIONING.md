@@ -28,7 +28,7 @@ versionName = "<major>.<minor>.<patch>"
 
 ## 签名
 
-- release 使用**仓库外**的签名密钥（`keystore.properties` 指向的 jks，alias `ggchat`，RSA4096/30 年）；
+- release 使用**仓库外**的签名密钥（`keystore.properties` 指向的 jks，alias `deepseek`，RSA4096/30 年）；
 - **必须一直用同一个 keystore**：换签名会导致所有用户无法覆盖安装，只能卸载重装；
 - 请自行妥善备份：换签名会导致所有用户无法覆盖安装。
-  以及 `ggchat-keystore-M627.zip`。
+  以及 `deepseek-keystore-M627.zip`。

@@ -1,10 +1,10 @@
-# GG Chat
+# DeepSeek
 
-[![Release](https://img.shields.io/github/v/release/ikunboy982688/ggchat?label=release&color=4d6bfe)](https://github.com/ikunboy982688/ggchat/releases/latest)
+[![Release](https://img.shields.io/github/v/release/MiracleBreeze/DeepSeek?label=release&color=4d6bfe)](https://github.com/MiracleBreeze/DeepSeek/releases/latest)
 [![License](https://img.shields.io/badge/license-AGPL--3.0-blue)](LICENSE)
-[![Platform](https://img.shields.io/badge/Android-7.0%2B-3ddc84)](https://github.com/ikunboy982688/ggchat/releases/latest)
-[![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack%20Compose-7f52ff)](https://github.com/ikunboy982688/ggchat)
-[![Build](https://img.shields.io/badge/build-Gradle%208.9-02303a)](https://github.com/ikunboy982688/ggchat)
+[![Platform](https://img.shields.io/badge/Android-7.0%2B-3ddc84)](https://github.com/MiracleBreeze/DeepSeek/releases/latest)
+[![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack%20Compose-7f52ff)](https://github.com/MiracleBreeze/DeepSeek)
+[![Build](https://img.shields.io/badge/build-Gradle%208.9-02303a)](https://github.com/MiracleBreeze/DeepSeek)
 
 **全网还原度最高的开源 DeepSeek 安卓客户端**（非官方）。
 
@@ -16,8 +16,9 @@ Kotlin + Jetpack Compose 实现；对话走 DeepSeek 公开的 API，**需要你
 
 ## 下载
 
-- 最新安装包：<https://github.com/ikunboy982688/ggchat/releases/latest>
-- 需要 Android 7.0+（minSdk 24），约 4 MB
+- 最新安装包：<https://github.com/MiracleBreeze/DeepSeek/releases/latest>
+- 需要 Android 7.0+（minSdk 24），约 15 MB（发布包未开启 R8 混淆）
+
 ## 亮点
 
 - **界面高度还原**：布局、间距、圆角、动效曲线与官方 App 几乎一致，切换页面/展开思考/胶囊选中时的过渡都做了同样的处理，日常使用几乎分辨不出差别。
@@ -45,22 +46,10 @@ Kotlin + Jetpack Compose 实现；对话走 DeepSeek 公开的 API，**需要你
 - **附件**：图片（视觉理解）、PDF / Word / PPT / txt / md / csv 等文档
 - **语音**：录音转文字、朗读（TTS，可调语速与音色）
 - **通话**：语音对话页面（VAD 端点检测）
-- **本地能力**：会话搜索、导出 / 导入（`.ggbak`）、MCP 工具、公式与 Mermaid 渲染
+- **本地能力**：会话搜索、导出 / 导入（`.dsbak`，兼容旧 `.ggbak`）、导入 DeepSeek 官方导出包、MCP 工具、公式与 Mermaid 渲染
 - **个性化**：深浅色、字号、聊天背景（导入图片、模糊 / 遮罩）
 - **隐私**：无账号体系、无统计上报、无广告
-## 截图
 
-| 首页 | 对话（文档提问 + 深度思考） |
-|---|---|
-| <img src="docs/screenshots/home.png" width="300"> | <img src="docs/screenshots/chat.png" width="300"> |
-
-| 设置 | 个性化（聊天背景） |
-|---|---|
-| <img src="docs/screenshots/settings.png" width="300"> | <img src="docs/screenshots/personalize.png" width="300"> |
-
-| 语音通话（静音态） | 语音通话（聆听中） | 朗读音色 |
-|---|---|---|
-| <img src="docs/screenshots/call.png" width="240"> | <img src="docs/screenshots/call-listening.png" width="240"> | <img src="docs/screenshots/voice.png" width="240"> |
 ## 构建
 
 要求：
@@ -95,7 +84,8 @@ DEEPSEEK_BASE_URL=https://api.deepseek.com/v1
 3. App 内「设置 → 账号管理」填入 Key，点「测试」确认可用；
 4. 回到对话页开始使用。
 
-会话、附件与设置都只存在本机；导出的 `.ggbak` 备份包含会话与偏好设置。
+会话、附件与设置都只存在本机；导出的 `.dsbak` 备份包含会话与偏好设置。
+导入历史支持两种来源：DeepSeek 官方导出的 zip（新版 `manifest.json` + `chat_sessions/`，以及旧版扁平结构 `user.json` + `chat_session_index.json` + `<id>.json`），和本项目自己导出的 `.dsbak` / 旧版 `.ggbak`。
 
 ## 版本与更新
 
@@ -107,7 +97,7 @@ DEEPSEEK_BASE_URL=https://api.deepseek.com/v1
 ## 目录结构
 
 ```
-app/src/main/java/com/ggchat/android/
+app/src/main/java/com/deepseek/android/
 ├── core/            协议层（Anthropic 兼容后端、SSE 解析、模型与工具定义）
 ├── data/            本地存储（会话、设置、备份、聊天背景、更新检查）
 ├── audio/           录音、频谱、音频后处理
@@ -131,6 +121,6 @@ Unofficial, open-source **Android client for the DeepSeek API** — Kotlin + Jet
 - **Bring your own API key** (no account, no ads, no in-app purchases); chats, attachments and settings stay on the device.
 - **UI and motion parity** with the official app: quick/expert mode switch, deep-thinking and smart-search toggles, auto read-aloud, side drawer, hold-to-talk with slide-up-to-cancel.
 - **Real-time progress in the notification shade** while a reply streams (characters + elapsed time).
-- **In-app update check** on launch with mirror fallback; ~4 MB R8-minified APK, Android 7.0+.
+- **In-app update check** on launch with mirror fallback; ~15 MB APK (R8 minification off), Android 7.0+.
 
-Download: <https://github.com/ikunboy982688/ggchat/releases/latest> · Not affiliated with DeepSeek.
+Download: <https://github.com/MiracleBreeze/DeepSeek/releases/latest> · Not affiliated with DeepSeek.

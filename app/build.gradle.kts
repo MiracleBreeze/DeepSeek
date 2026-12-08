@@ -14,19 +14,19 @@ plugins {
 }
 
 android {
-    namespace = "com.ggchat.android"
+    namespace = "com.deepseek.android"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.ggchat.android"
+        applicationId = "com.deepseek.android"
         minSdk = 24
         targetSdk = 36
         // 版本号规则：major*10000 + minor*100 + patch（见 docs/VERSIONING.md）
         // 允许命令行覆盖版本号，用来产出「旧版本」包手测更新流程（包名/签名不变）：
         //   gradle assembleRelease -PversionCode=1 -PversionName=0.0.1
         // 不传时就是下面的正式版本号，正常构建不受影响。
-        versionCode = (project.findProperty("versionCode") as String?)?.toIntOrNull() ?: 10003
-        versionName = (project.findProperty("versionName") as String?) ?: "1.0.3"
+        versionCode = (project.findProperty("versionCode") as String?)?.toIntOrNull() ?: 10100
+        versionName = (project.findProperty("versionName") as String?) ?: "1.1.0"
 
         val localProps = Properties().apply {
             val file = rootProject.file("local.properties")

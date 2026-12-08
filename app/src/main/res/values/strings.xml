@@ -50,7 +50,7 @@
     <string name="app_color_scheme_system">System</string>
     <string name="app_language">Language</string>
     <string name="app_language_system">System</string>
-    <string name="app_name">GG Chat</string>
+    <string name="app_name">DeepSeek</string>
     <string name="app_section_title">App</string>
     <string name="asr_connection_failed_toast">Network error. Please try again later.</string>
     <string name="asr_failed_toast">Voice recognition failed. Please try again.</string>
