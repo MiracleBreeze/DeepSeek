@@ -1,9 +1,9 @@
 {
-  "versionCode": 10101,
-  "versionName": "1.1.1",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.1/deepseek-1.1.1.apk",
-  "sha256": "25a7b884dfe4057b80233ff4118db3ffcbd1a035fc5d5b729e46adcf72064d72",
-  "size": 14989915,
-  "notes": "1.1.1：\n· 空态改为官方竖排：鲸鱼放大在上、问候文案在下\n· 修复收起键盘时输入框过冲回弹\n· 键盘存在时点「+」，先收键盘再展开附件面板\n· 点击菜单或滑出侧栏时，键盘与附件面板同步收起",
+  "versionCode": 10102,
+  "versionName": "1.1.2",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.2/deepseek-1.1.2.apk",
+  "sha256": "c5ee9daf23f9d741729001ac10f4a77a27ae7c33cf03ad08c30bcc72c71e049f",
+  "size": 14973531,
+  "notes": "1.1.2：\n· 移除首页快速/专家模式切换\n· 平板适配：内容限宽 760dp 居中（聊天/输入框/顶栏/设置）\n· 宽屏空态适配",
   "force": false
 }
