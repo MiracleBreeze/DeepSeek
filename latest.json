@@ -1,9 +1,9 @@
 {
-  "versionCode": 10104,
-  "versionName": "1.1.4",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.4/deepseek-1.1.4.apk",
-  "sha256": "d0bd7bb0d3cd0334ee87ff3aa4bf7477c8f5632015dbf8375753b9bd30e5eab0",
+  "versionCode": 10105,
+  "versionName": "1.1.5",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.5/deepseek-1.1.5.apk",
+  "sha256": "977cc396fcce9e0727a53774cc3a1f1b114d560322194bb8a719d12d623d36e0",
   "size": 14973531,
-  "notes": "1.1.4：\n· 自适应布局改用官方五个宽度窗口类（600/840/1200/1600dp）\n· 抽屉宽度按档位取比例，上限 400dp\n· 同 1.1.3：死配置清理、键盘单一位移源、大屏遮罩",
+  "notes": "1.1.5：\n· 修复手机端被自适应规则压窄，Compact 档恢复贴边原样\n· 空态文案行高在手机档恢复 28sp\n· 平板/宽屏自适应规则不变",
   "force": false
 }
