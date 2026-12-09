@@ -26,6 +26,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.layout.ime
@@ -66,6 +67,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.PointerEventPass
@@ -394,6 +396,44 @@ fun ChatScreen(vm: ChatViewModel = viewModel()) {
     var attachOpen by remember { mutableStateOf(false) }
     // M449：图片行在根坐标里的矩形，用来把手势从抽屉手里"划出去"
     var attachRowRect by remember { mutableStateOf<androidx.compose.ui.geometry.Rect?>(null) }
+    // 键盘与附件面板互斥：点「+」时先收键盘，等 IME 完全收起再展开面板，避免两块叠在一起。
+    var attachPending by remember { mutableStateOf(false) }
+    val focusManager = androidx.compose.ui.platform.LocalFocusManager.current
+    val keyboardController = androidx.compose.ui.platform.LocalSoftwareKeyboardController.current
+    val resetBottomState: () -> Unit = {
+        attachOpen = false
+        attachPending = false
+        focusManager.clearFocus()
+        keyboardController?.hide()
+    }
+    LaunchedEffect(attachPending, imeVisible) {
+        if (attachPending && !imeVisible) {
+            attachOpen = true
+            attachPending = false
+        }
+    }
+    // 兜底：个别机型 hide() 后 inset 不归零，别让「+」点了没反应。
+    LaunchedEffect(attachPending) {
+        if (!attachPending) return@LaunchedEffect
+        kotlinx.coroutines.delay(500)
+        if (attachPending) {
+            attachOpen = true
+            attachPending = false
+        }
+    }
+    // 侧栏（点击菜单或手势滑出）一旦开始出现，键盘与附件面板同步收起。
+    var drawerResetDone by remember { mutableStateOf(false) }
+    LaunchedEffect(drawerState) {
+        snapshotFlow { drawerState.offset }.collect { off ->
+            val p = if (off.isNaN()) 0f else off
+            if (p > 1f && !drawerResetDone) {
+                drawerResetDone = true
+                resetBottomState()
+            } else if (p <= 1f) {
+                drawerResetDone = false
+            }
+        }
+    }
     // M435：一开始流式（消息已发出）就收起附件面板，和官方发完即收一致
     LaunchedEffect(state.sending) {
         if (state.sending) attachOpen = false
@@ -500,8 +540,14 @@ fun ChatScreen(vm: ChatViewModel = viewModel()) {
                 )
                 // M286：官方底部这块不是按「导航栏 inset」留白，而是固定 12dp（附件面板底距窗口 12dp 的
                 // 旧实测也是这个值）；原来套 navigationBarsPadding(48px) 会把免责行挤成 36px 高、文字被裁。
-                .imePadding()
-                .padding(bottom = if (imeVisible) 0.dp else 12.dp)
+                // 单一位移源：底部 padding = max(IME 高度, 12dp)。原先 imePadding() 与
+                // `if (imeVisible) 0 else 12dp` 是两个不同步的动画，键盘收起时会先多走 12dp 再回弹。
+                .padding(
+                    bottom = maxOf(
+                        WindowInsets.ime.asPaddingValues().calculateBottomPadding(),
+                        12.dp,
+                    ),
+                )
                 .pointerInput(drawerState.currentValue) {
                     // 官方：抽屉打开后点右侧内容区任意位置关闭；用 Initial 抢在 FAB/列表之前
                     if (drawerState.currentValue != DsDrawerValue.Open) return@pointerInput
@@ -566,7 +612,7 @@ fun ChatScreen(vm: ChatViewModel = viewModel()) {
                     autoTts = autoTts,
                     speaking = state.speaking,
                     speechPlaying = state.speechPlaying,
-                    onMenu = { vm.setDrawerOpen(true) },
+                    onMenu = { resetBottomState(); vm.setDrawerOpen(true) },
                     // 官方：点顶栏「打电话」进入语音通话页（re/orig_call.png）
                     onCall = {
                         context.startActivity(
@@ -885,7 +931,15 @@ fun ChatScreen(vm: ChatViewModel = viewModel()) {
                 onRemoveAttachment = vm::removeAttachment,
                 onAreaBounds = { attachRowRect = it },
                 attachOpen = attachOpen,
-                onToggleAttach = { attachOpen = !attachOpen },
+                onToggleAttach = {
+                    if (attachOpen) {
+                        attachOpen = false
+                    } else {
+                        focusManager.clearFocus()
+                        keyboardController?.hide()
+                        attachPending = true
+                    }
+                },
                 // M431：图片现在真的能发给模型（deepseek-flash 视觉），只有图片也能发
                 onSend = vm::send,
                 onSendPrompt = vm::sendPrompt,
@@ -928,37 +982,41 @@ fun ChatScreen(vm: ChatViewModel = viewModel()) {
             // M165：附件面板展开时官方不留这块占位（面板卡片底 2214px）
             // M286：官方免责行高 ~18dp（文字 12sp 不裁切）、行下再留 12dp 到底；原来 13dp 会把 12sp/22sp
             // 的文字下半截裁掉（现场看到「被白色条遮住」）。
-            if (state.recording || state.transcribing) {
-                // M318：录音态与「免责行」占位**同高（18dp）**，输入区不发生位移；
-                // 否则录音刚开始输入卡会向下跳 30px（11dp），「按住说话」的手势坐标也跟着错位。
-                // 免责文字不画（官方录音态也没有），wash 会盖住这块。
-                Spacer(Modifier.height(18.dp))
-            } else if (imeVisible) {
-                // M306：键盘态没有免责行；M285 的卡底-键盘 31px 依赖这里的 7dp。
-                Spacer(Modifier.height(7.dp))
-            } else {
-                Box(
-                    modifier = Modifier.fillMaxWidth().height(if (attachOpen) 30.dp else 18.dp),
-                    contentAlignment = Alignment.Center,
+            // 底部占位高度统一走一个动画：键盘收起末帧 7dp→18dp 的瞬时跳变也会造成"弹一下"。
+            val disclaimerTarget = when {
+                state.recording || state.transcribing -> 18.dp
+                imeVisible -> 7.dp
+                attachOpen -> 30.dp
+                else -> 18.dp
+            }
+            val disclaimerHeight by androidx.compose.animation.core.animateDpAsState(
+                targetValue = disclaimerTarget,
+                animationSpec = androidx.compose.animation.core.tween(durationMillis = 180),
+                label = "disclaimerHeight",
+            )
+            Box(
+                modifier = Modifier.fillMaxWidth().height(disclaimerHeight),
+                contentAlignment = Alignment.Center,
+            ) {
+                if (!state.recording && !state.transcribing && !imeVisible &&
+                    (state.messages.isNotEmpty() || state.streaming != null)
                 ) {
-                    if (state.messages.isNotEmpty() || state.streaming != null) {
-                        Text(
-                            text = "回答由 AI 生成，仅供参考",
-                            style = LocalDsType.current.disclaimer,
-                            color = colors.disclaimer,
-                            textAlign = TextAlign.Center,
-                            maxLines = 1,
-                            // M286：12sp 的 CJK 字形比 text box 略高，固定行高里会被裁掉下半截；
-                            // 用 unbounded 量一次再居中，字形不会被切。
-                            modifier = Modifier
-                                // 实测官方文字基线比这个 18dp 行的中心高约 4px，这里校一下（不影响卡片位置）
-                                .offset(y = (-1.5).dp)
-                                .wrapContentHeight(
-                                    Alignment.CenterVertically,
-                                    unbounded = true,
-                                ),
-                        )
-                    }
+                    Text(
+                        text = "回答由 AI 生成，仅供参考",
+                        style = LocalDsType.current.disclaimer,
+                        color = colors.disclaimer,
+                        textAlign = TextAlign.Center,
+                        maxLines = 1,
+                        // M286：12sp 的 CJK 字形比 text box 略高，固定行高里会被裁掉下半截；
+                        // 用 unbounded 量一次再居中，字形不会被切。
+                        modifier = Modifier
+                            // 实测官方文字基线比这个 18dp 行的中心高约 4px，这里校一下（不影响卡片位置）
+                            .offset(y = (-1.5).dp)
+                            .wrapContentHeight(
+                                Alignment.CenterVertically,
+                                unbounded = true,
+                            ),
+                    )
                 }
             }
         }
@@ -1103,13 +1161,11 @@ private fun HomeEmptyState(
         // M633：官方空态问候行中心在 1020/2400 = 42.5% 高度；我们原来是 1202（50.1%）。
         // 由两次实测拟合：content_top≈305px、可分配高度≈1438px → 上下各 1.0 时中心≈1020，正好对齐官方。
         Spacer(Modifier.weight(1f))
-        Row(
+        Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 24.dp)
-                .height(DsSize.welcomeRowHeight),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.Center,
+                .padding(horizontal = 24.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Image(
                 painter = painterResource(R.drawable.chat_welcome_logo),
@@ -1118,7 +1174,7 @@ private fun HomeEmptyState(
                 // color-usage.tsv: primary @ （鲸鱼用 palette primary，不是 accent.b）
                 colorFilter = ColorFilter.tint(colors.brandPrimary),
             )
-            Spacer(Modifier.width(DsSize.welcomeLogoGap))
+            Spacer(Modifier.height(DsSize.welcomeLogoGap))
             Text(
                 // M434：官方老用户进新对话是「欢迎回来，想从哪里开始？」；没有任何历史时才用「使用X模式开始对话」
                 // M527：官方 2.10 的空态问候是「<时段>好，我能帮什么忙吗？」（实测 17:22 →「下午好，我能帮什么忙吗？」）。

@@ -466,8 +466,8 @@ object DsSize {
     // 首页
     val welcomeRowHeight = 48.dp                       // 132px 行容器 [0,955][1080,1087]
     val welcomeGap = (60f / DS_PX_PER_DP).dp           // 21.82dp：欢迎行底 1087 → 滑块顶 1147
-    val welcomeLogo = 28.dp                            // 28dp 方框；43:32 Fit → 75×57px
-    val welcomeLogoGap = 8.dp                          // 22px：鲸鱼 254 → 文字排版 276
+    val welcomeLogo = 40.dp                            // 官方空态鲸鱼约屏宽 10%（≈40dp）
+    val welcomeLogoGap = 20.dp                         // 鲸鱼底 → 文案顶 ≈20dp（竖排）
     val modeRowWidth = (842f / DS_PX_PER_DP).dp        // 306.18dp：轨道 [119,1155][961,1271]
     val modeRowHeight = 48.dp                          // 132px：滑块/段高
     val modeTrackHeight = (116f / DS_PX_PER_DP).dp     // 42.18dp：轨道高
