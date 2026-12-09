@@ -44,9 +44,11 @@ fun rememberDsAdaptive(): DsAdaptive {
         w >= 600 -> DsWidthClass.Medium
         else -> DsWidthClass.Compact
     }
-    // 官方 M3 的边距随档位递增，内容宽度 = 屏宽 - 两侧边距，再按档位设一个可读上限。
+    // 手机（Compact）必须逐像素保持原样：内容列 = 屏宽，不额外加边距。
+    // 官方手机端就是贴边的（顶栏汉堡/图标贴屏幕两侧、输入卡只留自己的 12dp），
+    // 早先在这一档也减了 32dp 边距，把整屏内容压窄、输入卡右侧被挤掉一截。
     val margin = when (widthClass) {
-        DsWidthClass.Compact -> 16.dp
+        DsWidthClass.Compact -> 0.dp
         DsWidthClass.Medium -> 24.dp
         DsWidthClass.Expanded -> 24.dp
         DsWidthClass.Large -> 32.dp
@@ -66,6 +68,8 @@ fun rememberDsAdaptive(): DsAdaptive {
         DsWidthClass.Medium -> (w * 0.46f).dp
         else -> minOf((w * 0.34f).dp, 400.dp)
     }
+    // Compact 一律照抄 Tokens 里的原始值（鲸鱼 40dp、正文 19sp/28sp），
+    // 手机端连行高都不能浮点化，否则空态文案会比官方高半像素、整块往下漂。
     val heroLogo = when (widthClass) {
         DsWidthClass.Compact -> 40.dp
         DsWidthClass.Medium -> 56.dp
@@ -86,6 +90,6 @@ fun rememberDsAdaptive(): DsAdaptive {
         drawerWidth = drawerWidth,
         heroLogo = heroLogo,
         heroFontSize = heroFont.sp,
-        heroLineHeight = (heroFont * 1.45f).sp,
+        heroLineHeight = if (widthClass == DsWidthClass.Compact) 28.sp else (heroFont * 1.45f).sp,
     )
 }
