@@ -9,9 +9,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 /**
- * 宽窄档位。断点用 Material 3 的通用值（600dp / 840dp），不针对某一台设备写死。
+ * 宽窄档位。断点取 Android 官方「窗口大小类别」的五个宽度类，
+ * 不针对某一台设备写死：<600 / 600–839 / 840–1199 / 1200–1599 / ≥1600。
  */
-enum class DsWidthClass { Compact, Medium, Expanded }
+enum class DsWidthClass { Compact, Medium, Expanded, Large, ExtraLarge }
 
 /**
  * 由屏幕宽度实时算出来的布局参数。
@@ -37,31 +38,47 @@ data class DsAdaptive(
 fun rememberDsAdaptive(): DsAdaptive {
     val w = LocalConfiguration.current.screenWidthDp
     val widthClass = when {
+        w >= 1600 -> DsWidthClass.ExtraLarge
+        w >= 1200 -> DsWidthClass.Large
         w >= 840 -> DsWidthClass.Expanded
         w >= 600 -> DsWidthClass.Medium
         else -> DsWidthClass.Compact
     }
-    val contentMaxWidth = when (widthClass) {
-        DsWidthClass.Compact -> w.dp
-        // 中屏：留 3% 边距，视觉上接近官方平板的「卡片几乎贴边」
-        DsWidthClass.Medium -> (w * 0.94f).dp
-        // 大屏：单行文字不超过约 70 个汉字，超出部分居中留白
-        DsWidthClass.Expanded -> (w * 0.72f).dp.coerceIn(640.dp, 1040.dp)
+    // 官方 M3 的边距随档位递增，内容宽度 = 屏宽 - 两侧边距，再按档位设一个可读上限。
+    val margin = when (widthClass) {
+        DsWidthClass.Compact -> 16.dp
+        DsWidthClass.Medium -> 24.dp
+        DsWidthClass.Expanded -> 24.dp
+        DsWidthClass.Large -> 32.dp
+        DsWidthClass.ExtraLarge -> 32.dp
     }
+    val readableCap = when (widthClass) {
+        DsWidthClass.Compact -> Dp.Infinity
+        DsWidthClass.Medium -> Dp.Infinity
+        DsWidthClass.Expanded -> 920.dp
+        DsWidthClass.Large -> 1040.dp
+        DsWidthClass.ExtraLarge -> 1040.dp
+    }
+    val contentMaxWidth = minOf(w.dp - margin * 2, readableCap)
+    // 抽屉：手机上保持原观感；平板上按屏宽取比例，但不超过 M3 模态抽屉的 400dp 上限
     val drawerWidth = when (widthClass) {
         DsWidthClass.Compact -> minOf(326.dp, (w * 0.8f).dp)
         DsWidthClass.Medium -> (w * 0.46f).dp
-        DsWidthClass.Expanded -> (w * 0.32f).dp.coerceIn(320.dp, 460.dp)
+        else -> minOf((w * 0.34f).dp, 400.dp)
     }
     val heroLogo = when (widthClass) {
         DsWidthClass.Compact -> 40.dp
         DsWidthClass.Medium -> 56.dp
         DsWidthClass.Expanded -> 64.dp
+        DsWidthClass.Large -> 72.dp
+        DsWidthClass.ExtraLarge -> 72.dp
     }
     val heroFont = when (widthClass) {
         DsWidthClass.Compact -> 19f
         DsWidthClass.Medium -> 21f
         DsWidthClass.Expanded -> 23f
+        DsWidthClass.Large -> 24f
+        DsWidthClass.ExtraLarge -> 24f
     }
     return DsAdaptive(
         widthClass = widthClass,
