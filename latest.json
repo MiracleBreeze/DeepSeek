@@ -1,9 +1,9 @@
 {
-  "versionCode": 10100,
-  "versionName": "1.1.0",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.0/deepseek-1.1.0.apk",
-  "sha256": "8db0c422c0c7288910f38d044b2d360329f6a0c95797562ccea1d937abf6ffc5",
-  "size": 14973531,
-  "notes": "1.1.0：\n· 全局改名为 DeepSeek，包名 com.deepseek.android，换成官方鲸鱼图标与首页标\n· 备份扩展名改为 .dsbak（旧 .ggbak 仍可导入）\n· 导入历史支持 DeepSeek 官方导出包（manifest.json + chat_sessions/，及旧版扁平结构）\n· 思考内容兼容 THINKING 片段",
+  "versionCode": 10101,
+  "versionName": "1.1.1",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.1/deepseek-1.1.1.apk",
+  "sha256": "25a7b884dfe4057b80233ff4118db3ffcbd1a035fc5d5b729e46adcf72064d72",
+  "size": 14989915,
+  "notes": "1.1.1：\n· 空态改为官方竖排：鲸鱼放大在上、问候文案在下\n· 修复收起键盘时输入框过冲回弹\n· 键盘存在时点「+」，先收键盘再展开附件面板\n· 点击菜单或滑出侧栏时，键盘与附件面板同步收起",
   "force": false
 }
