@@ -411,7 +411,7 @@ fun AccountManagementPage(
                     androidx.compose.material3.TextButton(onClick = { keyEditing = false; showKeyGuide = true }) { Text("第一次用？看 4 步") }
                     }
                     Text(
-                        "官方接口固定用：快速 = deepseek-flash，专家 = deepseek-v4-pro。",
+                        "官方接口固定用：deepseek-flash（支持联网搜索）。",
                         fontSize = 11.sp,
                         color = LocalDsColors.current.textSecondary,
                     )

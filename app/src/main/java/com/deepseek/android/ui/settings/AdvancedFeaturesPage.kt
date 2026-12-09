@@ -61,7 +61,7 @@ fun AdvancedFeaturesPage(
         SubSectionLabel("打开后会出现")
         SubCard {
             Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp)) {
-                FeatureLine("第三方接口", "接入任意 OpenAI / Anthropic 兼容接口，快速/专家各绑一个模型")
+                FeatureLine("第三方接口", "接入任意 OpenAI / Anthropic 兼容接口，每个接口绑一个模型")
                 FeatureLine("预设（身份 / 角色 / 思考模式）", "改身份提示词、日期提醒、开场白、采样参数；可按会话绑定")
                 FeatureLine("上下文管理", "上下文窗口 32k/64k/128k、自动压缩开关")
                 FeatureLine("对话里的压缩入口", "「本轮消耗额度」面板中的「查看摘要 / 立即压缩」")

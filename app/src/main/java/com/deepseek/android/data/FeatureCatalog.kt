@@ -24,7 +24,7 @@ object FeatureCatalog {
 
     val entries: List<FeatureEntry> = listOf(
         FeatureEntry("对话（DeepSeek 官方 API）", FeatureStatus.FULL, "填自己的 API Key，默认走 api.deepseek.com 的 Anthropic 兼容接口"),
-        FeatureEntry("第三方接口", FeatureStatus.FULL, "高级功能：任意 OpenAI / Anthropic 兼容接口，快速/专家各绑一个模型"),
+        FeatureEntry("第三方接口", FeatureStatus.FULL, "高级功能：任意 OpenAI / Anthropic 兼容接口，每个接口自选模型"),
         FeatureEntry("思考过程", FeatureStatus.FULL, "深度思考开关；思考内容可展开/折叠"),
         FeatureEntry("智能搜索与来源", FeatureStatus.FULL, "搜索步骤、来源胶囊、正文角标；深度搜索/普通搜索会区分显示"),
         FeatureEntry("打开网页（read_link）", FeatureStatus.FULL, "正文里的链接可在应用内打开，链接签名会随历史回传"),

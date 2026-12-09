@@ -463,14 +463,10 @@ object DsSize {
     // 通用
     val pagePadding = 16.dp
 
-    // 平板/折叠屏：聊天内容列的最大宽度。手机上 360~430dp 永远小于它，等于不生效；
-    // 平板横屏时不至于把一行字拉成 1000dp 长。
-    val contentMaxWidth = 760.dp
     // 首页
     val welcomeRowHeight = 48.dp                       // 132px 行容器 [0,955][1080,1087]
     val welcomeGap = (60f / DS_PX_PER_DP).dp           // 21.82dp：欢迎行底 1087 → 滑块顶 1147
-    val welcomeLogo = 40.dp
-    val welcomeLogoWide = 64.dp                       // 平板/宽屏空态鲸鱼                            // 官方空态鲸鱼约屏宽 10%（≈40dp）
+    val welcomeLogo = 40.dp                            // 官方空态鲸鱼约屏宽 10%（≈40dp）；宽屏尺寸见 AdaptiveLayout
     val welcomeLogoGap = 20.dp                         // 鲸鱼底 → 文案顶 ≈20dp（竖排）
     val modeRowWidth = (842f / DS_PX_PER_DP).dp        // 306.18dp：轨道 [119,1155][961,1271]
     val modeRowHeight = 48.dp                          // 132px：滑块/段高

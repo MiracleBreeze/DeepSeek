@@ -76,6 +76,7 @@ import com.deepseek.android.data.SessionStore
 import com.deepseek.android.data.SettingsStore
 import com.deepseek.android.ui.theme.DsSize
 import com.deepseek.android.ui.theme.DsgoogTheme
+import com.deepseek.android.ui.theme.rememberDsAdaptive
 import com.deepseek.android.ui.components.DsAlertDialog
 import com.deepseek.android.ui.theme.LocalDsColors
 import com.deepseek.android.ui.theme.LocalDsType
@@ -121,7 +122,8 @@ class SettingsActivity : ComponentActivity() {
                 }
                 Surface(color = LocalDsColors.current.settingsPageBg, modifier = Modifier.fillMaxSize()) {
                     androidx.compose.foundation.layout.Box(Modifier.fillMaxSize()) {
-                        // 平板/折叠屏：设置内容限宽居中，避免列表行拉满整屏
+                        // 平板/折叠屏：设置内容按屏宽自适应限宽并居中
+                        val dsAdaptive = rememberDsAdaptive()
                         androidx.compose.foundation.layout.Box(
                             modifier = Modifier.fillMaxSize(),
                             contentAlignment = Alignment.TopCenter,
@@ -129,7 +131,7 @@ class SettingsActivity : ComponentActivity() {
                             androidx.compose.foundation.layout.Box(
                                 modifier = Modifier
                                     .fillMaxHeight()
-                                    .widthIn(max = com.deepseek.android.ui.theme.DsSize.contentMaxWidth)
+                                    .widthIn(max = dsAdaptive.contentMaxWidth)
                                     .fillMaxWidth(),
                             ) { SettingsScreen() }
                         }

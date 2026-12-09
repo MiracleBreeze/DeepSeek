@@ -42,7 +42,7 @@ import java.util.UUID
 /**
  * M473/M475：第三方 OpenAI 兼容接口。
  *
- * 交互：保留聊天页「快速 / 专家」两个模式，每个接口各绑一个模型；
+ * 交互：每个接口绑定一个模型（聊天页已不再区分快速/专家）；
  * 模型列表从 `GET {baseUrl}/models` 拉取，也可以手动输入。
  * M475：加预设、模型搜索、保存即启用、思考参数风格。
  */
@@ -65,8 +65,7 @@ fun ApiProvidersPage(onBack: () -> Unit, onToast: (String) -> Unit) {
     SettingsSubScaffold(title = "第三方接口", onBack = onBack) {
         Spacer(Modifier.height(8.dp))
         Text(
-            text = "支持 OpenAI 兼容格式（自动读取 /models）。每个接口分别指定「快速模式」和「专家模式」用哪个模型，" +
-                "保存后自动启用。",
+            text = "支持 OpenAI 兼容格式（自动读取 /models）。指定这个接口用哪个模型，保存后自动启用。",
             fontSize = 12.sp,
             lineHeight = 18.sp,
             color = colors.textSecondary,
@@ -227,9 +226,8 @@ private fun ProviderEditor(
                                     is com.deepseek.android.core.backend.openai.ModelListApi.Result.Ok -> {
                                         models = r.models
                                         if (fast.isNullOrBlank() || fast !in r.models) fast = r.models.firstOrNull()
-                                        if (expert.isNullOrBlank() || expert !in r.models) {
-                                            expert = r.models.getOrNull(1) ?: fast
-                                        }
+                                        // 模式已合并，历史数据里的 expertModel 跟着 fast 走，避免留下死值
+                                        expert = fast
                                         status = "已获取 ${r.models.size} 个模型"
                                         statusIsError = false
                                     }
@@ -249,8 +247,7 @@ private fun ProviderEditor(
                     )
                 }
                 Spacer(Modifier.height(4.dp))
-                PickRow("快速模式模型", fast) { picker = "fast" }
-                PickRow("专家模式模型", expert) { picker = "expert" }
+                PickRow("模型", fast) { picker = "model" }
                 Text(
                     "提示：第三方接口没有「智能搜索」——那是 DeepSeek 官方接口的功能。" +
                         "聊天页不会做任何提示，所以点开搜索也不会有联网结果。",
@@ -318,11 +315,12 @@ private fun ProviderEditor(
     val p = picker
     if (p != null) {
         ModelPickerDialog(
-            title = if (p == "fast") "快速模式模型" else "专家模式模型",
+            title = "选择模型",
             models = models,
             onDismiss = { picker = null },
             onPick = { m ->
-                if (p == "fast") fast = m else expert = m
+                fast = m
+                expert = m
                 picker = null
             },
         )

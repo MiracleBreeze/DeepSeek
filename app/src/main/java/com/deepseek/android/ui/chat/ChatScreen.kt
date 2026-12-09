@@ -95,6 +95,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
@@ -109,6 +110,7 @@ import com.deepseek.android.data.SettingsStore
 import com.deepseek.android.ui.chat.voice.VoiceInputSpec
 import com.deepseek.android.ui.chat.voice.VoiceMaskView
 import com.deepseek.android.ui.theme.DsSize
+import com.deepseek.android.ui.theme.rememberDsAdaptive
 import com.deepseek.android.ui.theme.LocalDsColors
 import com.deepseek.android.ui.theme.LocalDsType
 import kotlinx.coroutines.launch
@@ -133,17 +135,12 @@ fun ChatScreen(vm: ChatViewModel = viewModel()) {
     var autoTts by remember { mutableStateOf(settings.readAloudAuto) }
     // M287：官方抽屉 = AnchoredDraggable + 自定义 decay（P2B ）。M3 `DrawerState` 不暴露
     // decay spec / 起手带，所以直接用 foundation 的 state；宽度按官方公式 min(326dp, 屏宽×0.8)。
-    val configuration = androidx.compose.ui.platform.LocalConfiguration.current
     val density = LocalDensity.current
     // M296：官方宽度按像素算 —— 288dp × 3.0 = 864px。我们全局密度是 2.75（11/12），
     // 直接写 288dp 只会渲染成 792px（窄了 72px），所以这里显式换算到 px 再转 dp。
-    val screenWidthPx = remember(configuration.screenWidthDp) {
-        configuration.screenWidthDp * (context.resources.displayMetrics.density)
-    }
-    val drawerWidth = remember(screenWidthPx, density) {
-        val px = minOf(with(density) { 326.dp.toPx() }, screenWidthPx * 0.8f)
-        with(density) { px.toDp() }
-    }
+    // 侧栏宽度随屏宽按比例变化（手机上仍是原来的 min(326dp, 80%)，平板更宽）
+    val dsAdaptive = rememberDsAdaptive()
+    val drawerWidth = dsAdaptive.drawerWidth
     val drawerWidthPx = with(density) { drawerWidth.toPx() }
     // M287: state 用 foundation 的 AnchoredDraggable（实验 API）
     @OptIn(ExperimentalFoundationApi::class)
@@ -530,7 +527,19 @@ fun ChatScreen(vm: ChatViewModel = viewModel()) {
     ) {
         // M317：录音浮层与窗口同尺寸（官方 shader resolution = 1080×2400，wash 顶 0.605×H ≈ y1452），
         // 所以外面再套一层满窗口 Box；浮层画在整个 Column 之上，不用 Popup。
-        Box(modifier = Modifier.fillMaxSize()) {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                // 平板/大屏：抽屉是覆盖式，官方在内容区压一层随进度变化的暗色 scrim；
+                // 手机上（Compact）不加，保持原来的推入式观感。
+                .drawWithContent {
+                    drawContent()
+                    if (dsAdaptive.widthClass != com.deepseek.android.ui.theme.DsWidthClass.Compact) {
+                        val p = drawerProgress()
+                        if (p > 0f) drawRect(androidx.compose.ui.graphics.Color.Black, alpha = 0.35f * p)
+                    }
+                },
+        ) {
             // M669：整页背景（含顶栏与输入栏区域）—— 输入框卡片浮在上面
             Box(Modifier.fillMaxSize().background(colors.pageBg))
             ChatBackgroundLayer()
@@ -542,14 +551,10 @@ fun ChatScreen(vm: ChatViewModel = viewModel()) {
                 )
                 // M286：官方底部这块不是按「导航栏 inset」留白，而是固定 12dp（附件面板底距窗口 12dp 的
                 // 旧实测也是这个值）；原来套 navigationBarsPadding(48px) 会把免责行挤成 36px 高、文字被裁。
-                // 单一位移源：底部 padding = max(IME 高度, 12dp)。原先 imePadding() 与
-                // `if (imeVisible) 0 else 12dp` 是两个不同步的动画，键盘收起时会先多走 12dp 再回弹。
-                .padding(
-                    bottom = maxOf(
-                        WindowInsets.ime.asPaddingValues().calculateBottomPadding(),
-                        12.dp,
-                    ),
-                )
+                // 唯一位移源：imePadding() 自己带系统动画，外面再叠固定 12dp。
+                // 不再和 imeVisible 布尔量做二段切换，否则键盘收完的最后一帧会二次位移（弹一下）。
+                .imePadding()
+                .padding(bottom = 12.dp)
                 .pointerInput(drawerState.currentValue) {
                     // 官方：抽屉打开后点右侧内容区任意位置关闭；用 Initial 抢在 FAB/列表之前
                     if (drawerState.currentValue != DsDrawerValue.Open) return@pointerInput
@@ -609,7 +614,7 @@ fun ChatScreen(vm: ChatViewModel = viewModel()) {
                     )
                 }
             } else {
-                CenteredColumn(fillHeight = false) {
+                CenteredColumn(fillHeight = false, maxWidth = dsAdaptive.contentMaxWidth) {
                 ChatTopBar(
                     title = state.currentTitle,
                     autoTts = autoTts,
@@ -680,6 +685,7 @@ fun ChatScreen(vm: ChatViewModel = viewModel()) {
             // 官方「修改输入」态：会话整体变淡（消息不删）
             CenteredColumn(
                 fillHeight = true,
+                maxWidth = dsAdaptive.contentMaxWidth,
                 modifier = Modifier.weight(1f).alpha(if (state.editingIndex != null) 0.35f else 1f),
             ) {
                 val messageListState = androidx.compose.foundation.lazy.rememberLazyListState()
@@ -915,6 +921,7 @@ fun ChatScreen(vm: ChatViewModel = viewModel()) {
             // M320：识别中（transcribing）浮层仍在，输入栏同样隐形
             CenteredColumn(
                 fillHeight = false,
+                maxWidth = dsAdaptive.contentMaxWidth,
                 modifier = Modifier.alpha(if (state.recording || state.transcribing) 0f else 1f),
             ) {
             ChatInputBar(
@@ -990,23 +997,13 @@ fun ChatScreen(vm: ChatViewModel = viewModel()) {
             // M165：附件面板展开时官方不留这块占位（面板卡片底 2214px）
             // M286：官方免责行高 ~18dp（文字 12sp 不裁切）、行下再留 12dp 到底；原来 13dp 会把 12sp/22sp
             // 的文字下半截裁掉（现场看到「被白色条遮住」）。
-            // 底部占位高度统一走一个动画：键盘收起末帧 7dp→18dp 的瞬时跳变也会造成"弹一下"。
-            val disclaimerTarget = when {
-                state.recording || state.transcribing -> 18.dp
-                imeVisible -> 7.dp
-                attachOpen -> 30.dp
-                else -> 18.dp
-            }
-            val disclaimerHeight by androidx.compose.animation.core.animateDpAsState(
-                targetValue = disclaimerTarget,
-                animationSpec = androidx.compose.animation.core.tween(durationMillis = 180),
-                label = "disclaimerHeight",
-            )
+            // 免责行高度恒定。之前这里跟着 imeVisible 在 7dp/18dp 之间做 180ms 动画，
+            // 键盘收起时它是「弹一下」的第二段位移源，直接固定掉。
             Box(
-                modifier = Modifier.fillMaxWidth().height(disclaimerHeight),
+                modifier = Modifier.fillMaxWidth().height(18.dp),
                 contentAlignment = Alignment.Center,
             ) {
-                if (!state.recording && !state.transcribing && !imeVisible &&
+                if (!state.recording && !state.transcribing &&
                     (state.messages.isNotEmpty() || state.streaming != null)
                 ) {
                     Text(
@@ -1160,6 +1157,7 @@ fun ChatScreen(vm: ChatViewModel = viewModel()) {
 @Composable
 private fun CenteredColumn(
     fillHeight: Boolean,
+    maxWidth: Dp,
     modifier: Modifier = Modifier,
     content: @Composable BoxScope.() -> Unit,
 ) {
@@ -1170,7 +1168,7 @@ private fun CenteredColumn(
         Box(
             modifier = Modifier
                 .then(if (fillHeight) Modifier.fillMaxHeight() else Modifier)
-                .widthIn(max = DsSize.contentMaxWidth)
+                .widthIn(max = maxWidth)
                 .fillMaxWidth(),
         ) {
             content()
@@ -1184,7 +1182,7 @@ private fun HomeEmptyState(
 ) {
     val colors = LocalDsColors.current
     val type = LocalDsType.current
-    val isWide = androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp >= 600
+    val dsAdaptive = rememberDsAdaptive()
     // M242：官方修改版（expert 解锁）首页回到「鲸鱼 + 模式问候同一行 + 模式胶囊」布局；
     // 之前 M156 按未解锁的官方包做过「大 logo + 大问候、隐藏胶囊」，现按用户要求恢复常驻胶囊。
     Column(modifier = Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
@@ -1202,7 +1200,7 @@ private fun HomeEmptyState(
             Image(
                 painter = painterResource(R.drawable.chat_welcome_logo),
                 contentDescription = null,
-                modifier = Modifier.size(if (isWide) DsSize.welcomeLogoWide else DsSize.welcomeLogo),
+                modifier = Modifier.size(dsAdaptive.heroLogo),
                 // color-usage.tsv: primary @ （鲸鱼用 palette primary，不是 accent.b）
                 colorFilter = ColorFilter.tint(colors.brandPrimary),
             )
@@ -1212,7 +1210,7 @@ private fun HomeEmptyState(
                 // M527：官方 2.10 的空态问候是「<时段>好，我能帮什么忙吗？」（实测 17:22 →「下午好，我能帮什么忙吗？」）。
                 // 时段划分暂按常识给（只有 17:22 一条样本，其余时段待截图核对）。
                 text = if (firstLaunchToday) com.deepseek.android.ui.chat.WelcomeGreeting.text() else "欢迎回来，想从哪里开始？",
-                style = if (isWide) type.welcome.copy(fontSize = 22.sp, lineHeight = 32.sp) else type.welcome,
+                style = type.welcome.copy(fontSize = dsAdaptive.heroFontSize, lineHeight = dsAdaptive.heroLineHeight),
                 // color-usage.tsv: material3:onSurface @
                 color = MaterialTheme.colorScheme.onSurface,
                 maxLines = 1,
