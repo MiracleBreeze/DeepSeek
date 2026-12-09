@@ -25,8 +25,8 @@ android {
         // 允许命令行覆盖版本号，用来产出「旧版本」包手测更新流程（包名/签名不变）：
         //   gradle assembleRelease -PversionCode=1 -PversionName=0.0.1
         // 不传时就是下面的正式版本号，正常构建不受影响。
-        versionCode = (project.findProperty("versionCode") as String?)?.toIntOrNull() ?: 10105
-        versionName = (project.findProperty("versionName") as String?) ?: "1.1.5"
+        versionCode = (project.findProperty("versionCode") as String?)?.toIntOrNull() ?: 10108
+        versionName = (project.findProperty("versionName") as String?) ?: "1.1.8"
 
         val localProps = Properties().apply {
             val file = rootProject.file("local.properties")

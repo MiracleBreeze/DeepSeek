@@ -44,9 +44,9 @@ fun rememberDsAdaptive(): DsAdaptive {
         w >= 600 -> DsWidthClass.Medium
         else -> DsWidthClass.Compact
     }
-    // 手机（Compact）必须逐像素保持原样：内容列 = 屏宽，不额外加边距。
-    // 官方手机端就是贴边的（顶栏汉堡/图标贴屏幕两侧、输入卡只留自己的 12dp），
-    // 早先在这一档也减了 32dp 边距，把整屏内容压窄、输入卡右侧被挤掉一截。
+    // 手机（Compact）不走自适应：内容列宽度 = 无穷大，CenteredColumn 的 widthIn 因此永不生效，
+    // 布局退化成原始的全宽（顶栏贴边、输入卡只用自己 12dp 边距）。这是硬约束，
+    // 不允许再给 Compact 档引入任何数值，否则手机比例会被改坏。
     val margin = when (widthClass) {
         DsWidthClass.Compact -> 0.dp
         DsWidthClass.Medium -> 24.dp
@@ -61,8 +61,12 @@ fun rememberDsAdaptive(): DsAdaptive {
         DsWidthClass.Large -> 1040.dp
         DsWidthClass.ExtraLarge -> 1040.dp
     }
-    val contentMaxWidth = minOf(w.dp - margin * 2, readableCap)
-    // 抽屉：手机上保持原观感；平板上按屏宽取比例，但不超过 M3 模态抽屉的 400dp 上限
+    val contentMaxWidth = if (widthClass == DsWidthClass.Compact) {
+        Dp.Infinity
+    } else {
+        minOf(w.dp - margin * 2, readableCap)
+    }
+    // 抽屉：手机上沿用最初版本的 min(326dp, 屏宽×0.8)；平板上按屏宽取比例，上限 400dp
     val drawerWidth = when (widthClass) {
         DsWidthClass.Compact -> minOf(326.dp, (w * 0.8f).dp)
         DsWidthClass.Medium -> (w * 0.46f).dp

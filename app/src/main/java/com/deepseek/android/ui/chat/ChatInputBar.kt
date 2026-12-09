@@ -41,6 +41,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.positionChange
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Box
@@ -145,6 +146,15 @@ fun ChatInputBar(
     onRemoveAttachment: (String) -> Unit = {},
     /** M449：图片行的位置（根坐标），供抽屉手势排除 */
     onAreaBounds: (androidx.compose.ui.geometry.Rect?) -> Unit = {},
+    /** 输入框即将获得焦点/弹出键盘：父级据此立刻开始收起附件面板（与键盘同一节奏，避免两块重叠）。 */
+    onImeWillShow: () -> Unit = {},
+    /**
+     * 附件面板**当前实时高度（px）**，动画过程中逐帧上报。
+     *
+     * 父级用它算底部留白 `max(0, 键盘高度 - 面板高度)`，于是底部总高度恒为
+     * `max(键盘, 面板)`：键盘与面板交替时高度连续，既不塌陷也不叠加。
+     */
+    onPanelHeightPx: (Int) -> Unit = {},
     /** M435：快捷提示点一下直接发送 */
     onSendPrompt: (String) -> Unit = {},
 ) {
@@ -176,7 +186,6 @@ fun ChatInputBar(
     }
     // M312：键盘弹起时官方卡片会压扁。实测（1080×2400，键盘态）：
     // 官方卡片顶 1262px、我们 1210px → 我们高了 52px ≈ 19dp，从这里的最小高度扣掉。
-    val imeVisible = WindowInsets.ime.getBottom(density) > 0
     val imeFieldHeight = DsSize.inputFieldHeight
     val hint = when {
         recording -> "正在录音…点击麦克风结束"
@@ -486,6 +495,9 @@ fun ChatInputBar(
                         // M280：以前这里忘了回填 fieldRef，导致「进入修改输入」时拿不到 EditText，
                         // 焦点/键盘永远不弹（M268 记的"Compose 抢焦点"其实是这个）。
                         fieldRef.value = this
+                        // 点输入框 → 键盘即将弹出：先通知父级收起附件面板，
+                        // 让「面板渐隐」和「键盘升起」同时开始，而不是等 inset 变化后才动。
+                        setOnFocusChangeListener { _, has -> if (has) onImeWillShow() }
                         isFocusable = true
                         isFocusableInTouchMode = true
                         addTextChangedListener(object : TextWatcher {
@@ -544,7 +556,15 @@ fun ChatInputBar(
                     modifier = Modifier
                         .size(DsSize.inputActionBox)
                         .clip(CircleShape)
-                        .pointerInput(Unit) { detectTapGestures { onToggleAttach() } }
+                        .pointerInput(Unit) {
+                            detectTapGestures {
+                                // 先让 EditText 真的失焦，否则 hide() 之后系统还会因为
+                                // 「输入框仍有焦点」把键盘再弹回来，和面板叠在一起。
+                                fieldRef.value?.clearFocus()
+                                imeController?.hide()
+                                onToggleAttach()
+                            }
+                        }
                         .semantics { contentDescription = if (attachOpen) "关闭" else "上传文件" },
                     contentAlignment = Alignment.Center,
                 ) {
@@ -618,13 +638,24 @@ fun ChatInputBar(
 
     // 官方附件面板（re/r57_attach3.png）：输入卡下方三张圆角卡片 拍照 / 相册 / 文件
     // M123：展开/收起 ≈230ms（官方同屏 10x 实测 11–12 帧 ≈2.3s）
+    //
+    // 与键盘保持同一节奏：面板展开/收起走 230ms 的渐显渐隐 + 高度渐变，
+    // 和系统 IME 的弹出/收起同时开始、同时结束，中间不做任何「等键盘收完再动」的停顿。
     AnimatedVisibility(
         visible = attachOpen,
+        // 挂在 AnimatedVisibility 自己身上：展开/收缩过程中拿到的是**动画中的真实高度**；
+        // 量里面的内容不行，内容被 clip，永远只报满高。
+        modifier = Modifier.onSizeChanged { onPanelHeightPx(it.height) },
         enter = expandVertically(animationSpec = tween(230), expandFrom = Alignment.Top) +
             fadeIn(animationSpec = tween(230)),
         exit = shrinkVertically(animationSpec = tween(230), shrinkTowards = Alignment.Top) +
             fadeOut(animationSpec = tween(230)),
     ) {
+        // 收起动画结束后内容整体离开组合，onSizeChanged 不会再来一次 0，这里补上归零；
+        // 否则残留的旧高度会让底部 spacer 算小，键盘升起时输入栏被压到键盘下面。
+        androidx.compose.runtime.DisposableEffect(Unit) {
+            onDispose { onPanelHeightPx(0) }
+        }
         Column(modifier = Modifier.fillMaxWidth()) {
             // M445：照官方实测（UploadPanelImageScroller）——横向 LazyRow：
             // 每张 80dp 正方形、16dp 圆角、右上角 20dp 勾选框（溢出 4dp）；末尾一个 80dp 的「+」。

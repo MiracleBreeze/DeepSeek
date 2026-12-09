@@ -28,7 +28,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.asPaddingValues
-import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.WindowInsets
@@ -384,8 +383,18 @@ fun ChatScreen(vm: ChatViewModel = viewModel()) {
 
     // M285：键盘可见性。官方键盘弹起时**不显示**底部免责行（实测：官方键盘态卡片底距键盘顶 31px、
     // 卡片下方没有「回答由 AI 生成」；我们原来把免责行放在 imePadding 里，会跟着输入栏一起被抬起来）。
-    val imeVisible = WindowInsets.ime
-        .getBottom(androidx.compose.ui.platform.LocalDensity.current) > 0
+    val imeBottomDp = with(density) { WindowInsets.ime.getBottom(this).toDp() }
+    val imeVisible = imeBottomDp > 0.dp
+
+    // 底部唯一占位高度 = max(键盘高度, 附件面板高度)。
+    //
+    // 以前是「imePadding() 管键盘 + AnimatedVisibility 面板自己撑高」两套独立高度，
+    // 切换时必然出现"先塌陷再顶起"或"两块叠在一起"。这里改成单一来源：
+    // 面板本身在布局流里占它自己的实时高度，底部再补 max(0, 键盘 − 面板)，
+    // 总和恒为 max(键盘, 面板)，两个 max 都连续，所以切换全程无跳变。
+    var panelHeightPx by remember { mutableStateOf(0) }
+    val panelHeightDp = with(density) { panelHeightPx.toDp() }
+    val imeSpacerDp = (imeBottomDp - panelHeightDp).coerceAtLeast(0.dp)
 
     // 多选分享模式（官方：点助手「分享」进入整屏多选，证据 re/share-sheet-evidence.md）
     var shareMode by remember { mutableStateOf(false) }
@@ -395,30 +404,18 @@ fun ChatScreen(vm: ChatViewModel = viewModel()) {
     var attachOpen by remember { mutableStateOf(false) }
     // M449：图片行在根坐标里的矩形，用来把手势从抽屉手里"划出去"
     var attachRowRect by remember { mutableStateOf<androidx.compose.ui.geometry.Rect?>(null) }
-    // 键盘与附件面板互斥：点「+」时先收键盘，等 IME 完全收起再展开面板，避免两块叠在一起。
-    var attachPending by remember { mutableStateOf(false) }
+    // 键盘与附件面板互斥，但**同时**进行：点「+」立即展开面板并收起键盘；
+    // 反过来键盘一露头就立即收起面板。不再「等 IME 收完再展开」——
+    // 那段等待既让点击有延迟，也和 IME 自己的动画错帧，看起来就是界面抖一下。
     val focusManager = androidx.compose.ui.platform.LocalFocusManager.current
     val keyboardController = androidx.compose.ui.platform.LocalSoftwareKeyboardController.current
     val resetBottomState: () -> Unit = {
         attachOpen = false
-        attachPending = false
         focusManager.clearFocus()
         keyboardController?.hide()
     }
-    LaunchedEffect(attachPending, imeVisible) {
-        if (attachPending && !imeVisible) {
-            attachOpen = true
-            attachPending = false
-        }
-    }
-    // 兜底：个别机型 hide() 后 inset 不归零，别让「+」点了没反应。
-    LaunchedEffect(attachPending) {
-        if (!attachPending) return@LaunchedEffect
-        kotlinx.coroutines.delay(500)
-        if (attachPending) {
-            attachOpen = true
-            attachPending = false
-        }
+    LaunchedEffect(imeVisible) {
+        if (imeVisible) attachOpen = false
     }
     // 侧栏（点击菜单或手势滑出）一旦开始出现，键盘与附件面板同步收起。
     var drawerResetDone by remember { mutableStateOf(false) }
@@ -551,9 +548,8 @@ fun ChatScreen(vm: ChatViewModel = viewModel()) {
                 )
                 // M286：官方底部这块不是按「导航栏 inset」留白，而是固定 12dp（附件面板底距窗口 12dp 的
                 // 旧实测也是这个值）；原来套 navigationBarsPadding(48px) 会把免责行挤成 36px 高、文字被裁。
-                // 唯一位移源：imePadding() 自己带系统动画，外面再叠固定 12dp。
-                // 不再和 imeVisible 布尔量做二段切换，否则键盘收完的最后一帧会二次位移（弹一下）。
-                .imePadding()
+                // 底部由 Column 末尾的单一 spacer 承担（见下方 imeSpacer），这里不留 imePadding，
+                // 否则键盘高度会被应用两次（面板占一次、imePadding 再补一次），部分 ROM 直接翻倍。
                 .padding(bottom = 12.dp)
                 .pointerInput(drawerState.currentValue) {
                     // 官方：抽屉打开后点右侧内容区任意位置关闭；用 Initial 抢在 FAB/列表之前
@@ -947,14 +943,12 @@ fun ChatScreen(vm: ChatViewModel = viewModel()) {
                 onAreaBounds = { attachRowRect = it },
                 attachOpen = attachOpen,
                 onToggleAttach = {
-                    if (attachOpen) {
-                        attachOpen = false
-                    } else {
-                        focusManager.clearFocus()
-                        keyboardController?.hide()
-                        attachPending = true
-                    }
+                    if (attachOpen) attachOpen = false else attachOpen = true
                 },
+                // 点输入框、键盘将要升起：面板同一刻开始渐隐，两个动画并行，不叠、也不等谁先结束
+                onImeWillShow = { attachOpen = false },
+                // 面板实时高度（px）：底部 spacer 用它算 max(0, 键盘 − 面板)
+                onPanelHeightPx = { panelHeightPx = it },
                 // M431：图片现在真的能发给模型（deepseek-flash 视觉），只有图片也能发
                 onSend = vm::send,
                 onSendPrompt = vm::sendPrompt,
@@ -990,6 +984,13 @@ fun ChatScreen(vm: ChatViewModel = viewModel()) {
                 cancelLineY = cancelLineY,
             )
             }
+
+            // 键盘/面板的差额占位：底部总高恒等于 max(键盘, 面板)。
+            // 面板自己已在布局流里占了它的实时高度，这里只补「键盘比面板高出来的那部分」，
+            // 所以两者交替时总高度连续，既不会先塌陷再顶起，也不会两块叠在一起。
+            // imeBottomDp 由 WindowInsets.ime 逐帧驱动、面板高度由 onSizeChanged 逐帧上报，
+            // 两边都是连续量，max/差值运算后仍然连续。
+            Spacer(Modifier.height(imeSpacerDp))
 
             // 免责行：原版在空态也保留同高占位（卡片底 2308px），因此两种状态固定 22dp 行高 + 8dp 下边距
             // M137：附件面板展开时官方隐藏免责行（m137_official_light_panel：面板底距窗口 12dp、无免责行）
