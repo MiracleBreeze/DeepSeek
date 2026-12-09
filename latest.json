@@ -1,9 +1,9 @@
 {
-  "versionCode": 10103,
-  "versionName": "1.1.3",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.3/deepseek-1.1.3.apk",
-  "sha256": "79d094fb0dccb825cbbb3b0d221028cc1f79fb58db44bb23bc015f07624742af",
+  "versionCode": 10104,
+  "versionName": "1.1.4",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.4/deepseek-1.1.4.apk",
+  "sha256": "d0bd7bb0d3cd0334ee87ff3aa4bf7477c8f5632015dbf8375753b9bd30e5eab0",
   "size": 14973531,
-  "notes": "1.1.3：\n· 平板布局按屏宽自适应（不再写死 760dp）\n· 大屏抽屉遮罩\n· 删除快速/专家残留配置\n· 修复键盘收起回弹",
+  "notes": "1.1.4：\n· 自适应布局改用官方五个宽度窗口类（600/840/1200/1600dp）\n· 抽屉宽度按档位取比例，上限 400dp\n· 同 1.1.3：死配置清理、键盘单一位移源、大屏遮罩",
   "force": false
 }
