@@ -27,6 +27,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.ui.layout.layout
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.layout.ime
@@ -383,8 +384,18 @@ fun ChatScreen(vm: ChatViewModel = viewModel()) {
 
     // M285：键盘可见性。官方键盘弹起时**不显示**底部免责行（实测：官方键盘态卡片底距键盘顶 31px、
     // 卡片下方没有「回答由 AI 生成」；我们原来把免责行放在 imePadding 里，会跟着输入栏一起被抬起来）。
-    val imeBottomDp = with(density) { WindowInsets.ime.getBottom(this).toDp() }
-    val imeVisible = imeBottomDp > 0.dp
+    // 键盘可见性：用系统 WindowInsetsCompat 的可见位判断（只在真正翻转时才变），
+    // 不参与高度计算。高度统一由下面 spacer 在 layout 阶段读，避免两处各读一次。
+    val rootView = androidx.compose.ui.platform.LocalView.current
+    var imeVisible by remember { mutableStateOf(false) }
+    androidx.compose.runtime.DisposableEffect(rootView) {
+        val listener = androidx.core.view.ViewCompat.setOnApplyWindowInsetsListener(rootView) { v, insets ->
+            imeVisible = insets.isVisible(androidx.core.view.WindowInsetsCompat.Type.ime())
+            androidx.core.view.ViewCompat.onApplyWindowInsets(v, insets)
+        }
+        androidx.core.view.ViewCompat.requestApplyInsets(rootView)
+        onDispose { androidx.core.view.ViewCompat.setOnApplyWindowInsetsListener(rootView, null) }
+    }
 
     // 底部唯一占位高度 = max(键盘高度, 附件面板高度)。
     //
@@ -392,9 +403,12 @@ fun ChatScreen(vm: ChatViewModel = viewModel()) {
     // 切换时必然出现"先塌陷再顶起"或"两块叠在一起"。这里改成单一来源：
     // 面板本身在布局流里占它自己的实时高度，底部再补 max(0, 键盘 − 面板)，
     // 总和恒为 max(键盘, 面板)，两个 max 都连续，所以切换全程无跳变。
-    var panelHeightPx by remember { mutableStateOf(0) }
-    val panelHeightDp = with(density) { panelHeightPx.toDp() }
-    val imeSpacerDp = (imeBottomDp - panelHeightDp).coerceAtLeast(0.dp)
+    // 用 mutableIntStateOf 且**不在 composition 里读**：只在下面 spacer 的 layout 阶段读取，
+    // 于是面板高度变化只触发重新布局，不触发整页重组。
+    var panelHeightPx by remember { androidx.compose.runtime.mutableIntStateOf(0) }
+    // WindowInsets.ime 是 @Composable 属性，必须在 composable 作用域取；取到的是对象本身，
+    // 真正的 getBottom() 留在下面 layout 阶段调用，这样才跟得上键盘的逐帧动画。
+    val imeInsets = WindowInsets.ime
 
     // 多选分享模式（官方：点助手「分享」进入整屏多选，证据 re/share-sheet-evidence.md）
     var shareMode by remember { mutableStateOf(false) }
@@ -988,9 +1002,19 @@ fun ChatScreen(vm: ChatViewModel = viewModel()) {
             // 键盘/面板的差额占位：底部总高恒等于 max(键盘, 面板)。
             // 面板自己已在布局流里占了它的实时高度，这里只补「键盘比面板高出来的那部分」，
             // 所以两者交替时总高度连续，既不会先塌陷再顶起，也不会两块叠在一起。
-            // imeBottomDp 由 WindowInsets.ime 逐帧驱动、面板高度由 onSizeChanged 逐帧上报，
-            // 两边都是连续量，max/差值运算后仍然连续。
-            Spacer(Modifier.height(imeSpacerDp))
+            //
+            // 关键：IME 高度在 **layout 阶段**读取（官方文档推荐的时机——inset 的使用要延后到
+            // layout，才跟得上键盘的逐帧动画；在 composition 里读会偏早且每帧重组）。
+            Spacer(
+                Modifier.layout { measurable, constraints ->
+                    val target = (imeInsets.getBottom(this) - panelHeightPx).coerceAtLeast(0)
+                    val h = target.coerceAtMost(constraints.maxHeight)
+                    val placeable = measurable.measure(
+                        constraints.copy(minHeight = h, maxHeight = h),
+                    )
+                    layout(placeable.width, placeable.height) { placeable.placeRelative(0, 0) }
+                },
+            )
 
             // 免责行：原版在空态也保留同高占位（卡片底 2308px），因此两种状态固定 22dp 行高 + 8dp 下边距
             // M137：附件面板展开时官方隐藏免责行（m137_official_light_panel：面板底距窗口 12dp、无免责行）
