@@ -1,9 +1,9 @@
 {
-  "versionCode": 10108,
-  "versionName": "1.1.8",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.8/deepseek-1.1.8.apk",
-  "sha256": "196f8035f7475d503cb0cbc4dc05048c941029876eb417f9c4ca4a4240377fdc",
+  "versionCode": 10109,
+  "versionName": "1.1.9",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.9/deepseek-1.1.9.apk",
+  "sha256": "fb5c5446cf2d3cdb330e25390693a2e53c5285e5bde66efe5c765093a0a23516",
   "size": 14973531,
-  "notes": "1.1.8：\n· 底部高度改为单一来源 max(键盘, 附件面板)，键盘与面板不再挤压抖动\n· 去掉 imePadding() 双重计算\n· 加号面板与键盘切换连续渐变，不再先塌陷再顶起\n· 手机端比例保持最初版本",
+  "notes": "1.1.9：\n· IME 高度改为 layout 阶段读取，逐帧跟随键盘动画\n· 键盘可见性用 WindowInsetsCompat 可见位，减少重组\n· 底部单一高度来源 max(键盘, 面板)",
   "force": false
 }
