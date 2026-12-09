@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -29,6 +30,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -119,7 +121,18 @@ class SettingsActivity : ComponentActivity() {
                 }
                 Surface(color = LocalDsColors.current.settingsPageBg, modifier = Modifier.fillMaxSize()) {
                     androidx.compose.foundation.layout.Box(Modifier.fillMaxSize()) {
-                        SettingsScreen()
+                        // 平板/折叠屏：设置内容限宽居中，避免列表行拉满整屏
+                        androidx.compose.foundation.layout.Box(
+                            modifier = Modifier.fillMaxSize(),
+                            contentAlignment = Alignment.TopCenter,
+                        ) {
+                            androidx.compose.foundation.layout.Box(
+                                modifier = Modifier
+                                    .fillMaxHeight()
+                                    .widthIn(max = com.deepseek.android.ui.theme.DsSize.contentMaxWidth)
+                                    .fillMaxWidth(),
+                            ) { SettingsScreen() }
+                        }
                         com.deepseek.android.ui.components.DsToastHost()
                     }
                 }

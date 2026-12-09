@@ -19,6 +19,7 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.draw.blur
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -37,6 +38,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.heightIn
@@ -607,6 +609,7 @@ fun ChatScreen(vm: ChatViewModel = viewModel()) {
                     )
                 }
             } else {
+                CenteredColumn(fillHeight = false) {
                 ChatTopBar(
                     title = state.currentTitle,
                     autoTts = autoTts,
@@ -634,6 +637,7 @@ fun ChatScreen(vm: ChatViewModel = viewModel()) {
                     },
                     onNewChat = vm::newChat,
                 )
+                }
             }
 
             // M682：进 App 后**静默**查一次更新（24 小时节流、失败不提示、只有真的更新才露横幅）。
@@ -674,7 +678,10 @@ fun ChatScreen(vm: ChatViewModel = viewModel()) {
             }
 
             // 官方「修改输入」态：会话整体变淡（消息不删）
-            Box(modifier = Modifier.weight(1f).alpha(if (state.editingIndex != null) 0.35f else 1f)) {
+            CenteredColumn(
+                fillHeight = true,
+                modifier = Modifier.weight(1f).alpha(if (state.editingIndex != null) 0.35f else 1f),
+            ) {
                 val messageListState = androidx.compose.foundation.lazy.rememberLazyListState()
     // 不依赖 ON_RESUME：实测那条路径会被 ViewModel 内存里的旧列表顶掉（见 SessionStoreBus 注释）。
     val storeVersion = com.deepseek.android.data.SessionStoreBus.version
@@ -721,8 +728,6 @@ fun ChatScreen(vm: ChatViewModel = viewModel()) {
                 if (state.messages.isEmpty() && state.streaming == null) {
                     // M527：官方空态有两种文案 —— 当天首次打开是「<时段>好，我能帮什么忙吗？」，之后（含点+）是「欢迎回来，想从哪里开始？」
             HomeEmptyState(
-                mode = state.mode,
-                onSelect = vm::selectMode,
                 firstLaunchToday = firstLaunchToday,
                 // M663：新手提示 —— 只在"没用过 + 当前会话为空"时出现，点一次或发过消息就永不再显示
             )
@@ -908,7 +913,10 @@ fun ChatScreen(vm: ChatViewModel = viewModel()) {
             } else {
             // M303：录音时整条输入栏隐形（官方是整块被 wash 替换；alpha=0 仍保留手势宿主）
             // M320：识别中（transcribing）浮层仍在，输入栏同样隐形
-            Box(modifier = Modifier.alpha(if (state.recording || state.transcribing) 0f else 1f)) {
+            CenteredColumn(
+                fillHeight = false,
+                modifier = Modifier.alpha(if (state.recording || state.transcribing) 0f else 1f),
+            ) {
             ChatInputBar(
                 input = state.input,
                 recording = state.recording,
@@ -1145,14 +1153,38 @@ fun ChatScreen(vm: ChatViewModel = viewModel()) {
  *  - 模式轨道 842×116px=306.18×42.18dp；滑块 443×132px=161.09×48dp；
  *    单段 413×132px=150.18×48dp，段内图标 14dp+5dp+文字 14sp/18sp。
  */
+/**
+ * 宽屏（平板 / 折叠屏展开 / 横屏）下把内容限制在 contentMaxWidth 并居中。
+ * 手机上 contentMaxWidth > 屏宽，等于原样全宽，不改变现有像素。
+ */
+@Composable
+private fun CenteredColumn(
+    fillHeight: Boolean,
+    modifier: Modifier = Modifier,
+    content: @Composable BoxScope.() -> Unit,
+) {
+    Box(
+        modifier = modifier.fillMaxWidth(),
+        contentAlignment = Alignment.TopCenter,
+    ) {
+        Box(
+            modifier = Modifier
+                .then(if (fillHeight) Modifier.fillMaxHeight() else Modifier)
+                .widthIn(max = DsSize.contentMaxWidth)
+                .fillMaxWidth(),
+        ) {
+            content()
+        }
+    }
+}
+
 @Composable
 private fun HomeEmptyState(
-    mode: ChatMode,
-    onSelect: (ChatMode) -> Unit,
     firstLaunchToday: Boolean = false,
 ) {
     val colors = LocalDsColors.current
     val type = LocalDsType.current
+    val isWide = androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp >= 600
     // M242：官方修改版（expert 解锁）首页回到「鲸鱼 + 模式问候同一行 + 模式胶囊」布局；
     // 之前 M156 按未解锁的官方包做过「大 logo + 大问候、隐藏胶囊」，现按用户要求恢复常驻胶囊。
     Column(modifier = Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
@@ -1170,7 +1202,7 @@ private fun HomeEmptyState(
             Image(
                 painter = painterResource(R.drawable.chat_welcome_logo),
                 contentDescription = null,
-                modifier = Modifier.size(DsSize.welcomeLogo),
+                modifier = Modifier.size(if (isWide) DsSize.welcomeLogoWide else DsSize.welcomeLogo),
                 // color-usage.tsv: primary @ （鲸鱼用 palette primary，不是 accent.b）
                 colorFilter = ColorFilter.tint(colors.brandPrimary),
             )
@@ -1180,7 +1212,7 @@ private fun HomeEmptyState(
                 // M527：官方 2.10 的空态问候是「<时段>好，我能帮什么忙吗？」（实测 17:22 →「下午好，我能帮什么忙吗？」）。
                 // 时段划分暂按常识给（只有 17:22 一条样本，其余时段待截图核对）。
                 text = if (firstLaunchToday) com.deepseek.android.ui.chat.WelcomeGreeting.text() else "欢迎回来，想从哪里开始？",
-                style = type.welcome,
+                style = if (isWide) type.welcome.copy(fontSize = 22.sp, lineHeight = 32.sp) else type.welcome,
                 // color-usage.tsv: material3:onSurface @
                 color = MaterialTheme.colorScheme.onSurface,
                 maxLines = 1,
@@ -1190,250 +1222,7 @@ private fun HomeEmptyState(
                 modifier = Modifier.height(28.dp),
             )
         }
-        Spacer(Modifier.height(DsSize.welcomeGap))
-        ModeCapsule(mode, onSelect)
         Spacer(Modifier.weight(1f))
-    }
-}
-
-/**
- * 模式胶囊（ModelCapsuleTab）。
- *
- * 原版不是「一个大胶囊套两段」：
- *  - 轨道 842×116px，居中，1dp 描边；
- *  - 滑块 443×132px，比轨道高 16px、左右各比段宽 15px，选中段居中；
- *  - 两段各 413×132px，段内图标 14dp + 5dp + 文字 14sp/18sp。
- */
-@Composable
-private fun ModeCapsule(mode: ChatMode, onSelect: (ChatMode) -> Unit) {
-    val colors = LocalDsColors.current
-    val scope = rememberCoroutineScope()
-    val density = LocalDensity.current
-    val segmentPx = with(density) { DsSize.modeSegmentWidth.toPx() }
-    // M243：官方用 Animatable<Float> 承载连续浮点索引，spring(0.9, 700)；
-    // 胶囊宽度恒定、纯位移；文字/图标颜色随动画进度交叉淡变。
-    val animIndex = remember { Animatable(mode.ordinal.toFloat()) }
-    var dragging by remember { mutableStateOf(false) }
-    var dragIndex by remember { mutableStateOf(0f) }
-
-    fun cosineEase(f: Float): Float {
-        val fl = floor(f)
-        return fl + (1f - cos(PI.toFloat() * (f - fl))) / 2f
-    }
-
-    // P0-2 实验 2：拖拽中图标/文字是纯 alpha 交叉淡变，
-    // α(靠近选中) = clamp(1.397·f − 0.21, 0, 1)，两端各留平台。
-    fun selectedAlpha(f: Float): Float = (1.397f * f - 0.21f).coerceIn(0f, 1f)
-
-    fun selectMode(target: ChatMode) {
-        if (target == mode) return
-        scope.launch {
-            animIndex.animateTo(
-                targetValue = target.ordinal.toFloat(),
-                animationSpec = spring(dampingRatio = 0.9f, stiffness = 700f),
-            )
-        }
-        onSelect(target)
-    }
-
-    fun settleDrag(acc: Float, velocityX: Float) {
-        // P0-2：松手 = 点击 = 同一个 spring；慢松 round(f)，快甩 ±600px/s 至少翻一格
-        val target = when {
-            velocityX > 600f -> floor(acc).toInt() + 1
-            velocityX < -600f -> floor(acc).toInt()
-            else -> round(acc).toInt()
-        }.coerceIn(0, 1)
-        onSelect(if (target == 0) ChatMode.FAST else ChatMode.EXPERT)
-        scope.launch {
-            animIndex.snapTo(acc)
-            dragging = false
-            animIndex.animateTo(
-                targetValue = target.toFloat(),
-                animationSpec = spring(dampingRatio = 0.9f, stiffness = 700f),
-            )
-        }
-    }
-
-    val positionProgress = if (dragging) cosineEase(dragIndex) else animIndex.value.coerceIn(0f, 1f)
-    // 淡变用线性拖拽进度 f，不用位置余弦映射；这是 P0-2 的实测口径
-    val colorProgress = if (dragging) dragIndex else animIndex.value.coerceIn(0f, 1f)
-    val selected = selectedAlpha(colorProgress)
-    val thumbX = DsSize.modeTrackInset - DsSize.modeThumbOverhangX +
-        DsSize.modeSegmentWidth * positionProgress
-    Box(
-        modifier = Modifier
-            .width(DsSize.modeRowWidth)
-            .height(DsSize.modeRowHeight)
-            .pointerInput(mode) {
-                awaitEachGesture {
-                    val down = awaitFirstDown(requireUnconsumed = false)
-                    val tracker = VelocityTracker()
-                    tracker.addPosition(down.uptimeMillis, down.position)
-                    var started = false
-                    var total = 0f
-                    var lastX = down.position.x
-                    var acc = animIndex.value
-                    while (true) {
-                        val event = awaitPointerEvent()
-                        val change = event.changes.firstOrNull { it.id == down.id } ?: break
-                        if (!change.pressed) {
-                            if (started) {
-                                val vx = tracker.calculateVelocity().x
-                                change.consume()
-                                settleDrag(acc, vx)
-                            }
-                            break
-                        }
-                        tracker.addPosition(change.uptimeMillis, change.position)
-                        val dx = change.position.x - lastX
-                        lastX = change.position.x
-                        total += dx
-                        // P0-2：起手约 13px 微死区
-                        if (!started && abs(total) > 13f) {
-                            started = true
-                            acc = animIndex.value
-                            dragIndex = acc
-                            dragging = true
-                            scope.launch { animIndex.stop() }
-                        }
-                        if (started) {
-                            change.consume()
-                            // P0-2：拖拽中是纯位置映射，不是 spring
-                            acc = (acc + dx / segmentPx).coerceIn(0f, 1f)
-                            dragIndex = acc
-                        }
-                    }
-                }
-            },
-    ) {
-        Box(
-            modifier = Modifier
-                .align(Alignment.Center)
-                .fillMaxWidth()
-                .height(DsSize.modeTrackHeight)
-                .clip(CircleShape)
-                .background(colors.modeTrack)
-                // colors.tsv: #ededed/#292929 @
-                .border(1.dp, colors.modeTrackBorder, CircleShape),
-        )
-        Box(
-            modifier = Modifier
-                .offset(
-                    x = thumbX,
-                )
-                .width(DsSize.modeThumbWidth)
-                .height(DsSize.modeRowHeight)
-                .clip(CircleShape)
-                // 颜色：图表强调色 / accent.c
-                .background(colors.chipSelectedBg)
-                // color-usage.tsv: colorSchemeV2.accent.d @
-                .border(1.dp, colors.chipSelectedBorder, CircleShape),
-        )
-        Row(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(horizontal = DsSize.modeTrackInset),
-        ) {
-            ModeTab(
-                lottieRes = R.raw.flash,
-                fallbackDrawable = R.drawable.ic_flash_filled_16,
-                label = ChatMode.FAST.label,
-                active = mode == ChatMode.FAST,
-                brandFraction = 1f - selected,
-                modifier = Modifier.weight(1f),
-            ) { selectMode(ChatMode.FAST) }
-            ModeTab(
-                lottieRes = R.raw.expert,
-                fallbackDrawable = R.drawable.ic_expert_outline_16,
-                label = ChatMode.EXPERT.label,
-                active = mode == ChatMode.EXPERT,
-                brandFraction = selected,
-                modifier = Modifier.weight(1f),
-            ) { selectMode(ChatMode.EXPERT) }
-        }
-    }
-}
-
-@Composable
-private fun ModeTab(
-    lottieRes: Int,
-    fallbackDrawable: Int,
-    label: String,
-    active: Boolean,
-    brandFraction: Float,
-    modifier: Modifier = Modifier,
-    onClick: () -> Unit,
-) {
-    val colors = LocalDsColors.current
-    val type = LocalDsType.current
-    // 官方选中态是品牌蓝、未选中是正文黑；切换过程中按进度插值
-    val color = lerp(colors.textPrimary, colors.brand, brandFraction.coerceIn(0f, 1f))
-    val composition by rememberLottieComposition(LottieCompositionSpec.RawRes(lottieRes))
-    // P0-1：Lottie 500ms/60fps，每次切换播一次，独立时钟，不等 spring 收敛
-    val progress = remember { Animatable(1f) }
-    var wasActive by remember { mutableStateOf(active) }
-    LaunchedEffect(active) {
-        if (active && !wasActive) {
-            progress.snapTo(0f)
-            progress.animateTo(1f, tween(durationMillis = 500, easing = LinearEasing))
-        } else if (!active) {
-            progress.snapTo(1f)
-        }
-        wasActive = active
-    }
-    Box(
-        modifier = modifier
-            .fillMaxHeight()
-            // 官方胶囊没有可见 ripple；默认 indication 会在 tab 矩形内糊一层深色方块
-            .clickable(
-                interactionSource = remember { MutableInteractionSource() },
-                indication = null,
-                onClick = onClick,
-            ),
-        contentAlignment = Alignment.Center,
-    ) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.Center,
-        ) {
-            val comp = composition
-            if (comp != null) {
-                // Lottie 6.4 的 LottieAnimation 没有 colorFilter 参数；用 saveLayer 染色，
-                // 保留 Lottie 的缩放/旋转，同时跟随选中色蓝/黑交叉。
-                Box(
-                    modifier = Modifier
-                        .size(16.dp)
-                        .drawWithContent {
-                            drawIntoCanvas { canvas ->
-                                val paint = androidx.compose.ui.graphics.Paint().apply {
-                                    colorFilter = ColorFilter.tint(
-                                        color,
-                                        androidx.compose.ui.graphics.BlendMode.SrcIn,
-                                    )
-                                }
-                                canvas.saveLayer(Rect(0f, 0f, size.width, size.height), paint)
-                                drawContent()
-                                canvas.restore()
-                            }
-                        },
-                ) {
-                    LottieAnimation(
-                        composition = comp,
-                        progress = { progress.value },
-                        modifier = Modifier.fillMaxSize(),
-                    )
-                }
-            } else {
-                Image(
-                    painter = painterResource(fallbackDrawable),
-                    contentDescription = null,
-                    modifier = Modifier.size(DsSize.modeIcon),
-                    colorFilter = ColorFilter.tint(color),
-                )
-            }
-            Spacer(Modifier.width(DsSize.modeIconGap))
-            Text(label, style = type.capsule, color = color, maxLines = 1, softWrap = false)
-        }
     }
 }
 
