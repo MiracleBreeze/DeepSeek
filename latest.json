@@ -1,9 +1,9 @@
 {
-  "versionCode": 10105,
-  "versionName": "1.1.5",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.5/deepseek-1.1.5.apk",
-  "sha256": "977cc396fcce9e0727a53774cc3a1f1b114d560322194bb8a719d12d623d36e0",
+  "versionCode": 10108,
+  "versionName": "1.1.8",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.8/deepseek-1.1.8.apk",
+  "sha256": "196f8035f7475d503cb0cbc4dc05048c941029876eb417f9c4ca4a4240377fdc",
   "size": 14973531,
-  "notes": "1.1.5：\n· 修复手机端被自适应规则压窄，Compact 档恢复贴边原样\n· 空态文案行高在手机档恢复 28sp\n· 平板/宽屏自适应规则不变",
+  "notes": "1.1.8：\n· 底部高度改为单一来源 max(键盘, 附件面板)，键盘与面板不再挤压抖动\n· 去掉 imePadding() 双重计算\n· 加号面板与键盘切换连续渐变，不再先塌陷再顶起\n· 手机端比例保持最初版本",
   "force": false
 }
