@@ -1,9 +1,9 @@
 {
-  "versionCode": 10115,
-  "versionName": "1.1.15",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.15/deepseek-1.1.15.apk",
-  "sha256": "031e0354c12414ed8e4ac861947fe6ea4699dcb21cc1a60ca17741c2f4c37cd1",
+  "versionCode": 10116,
+  "versionName": "1.1.16",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.16/deepseek-1.1.16.apk",
+  "sha256": "52811d8b17d0a3a87c1e4aa1f08d2a172fb83582d7454f491456e195da4a511b",
   "size": 14989915,
-  "notes": "1.1.15：\n· 平板/宽屏改为常驻双栏：抽屉 + 1dp 分隔线 + 内容区吃剩余宽度，内容按本栏宽度重新排版\n· 去掉内容列 920dp 上限居中造成的屏幕两侧白边\n· 抽屉宽度改为 min(326dp, 窗口宽×0.8)，不再按屏宽百分比放大（原 1200dp 窗口会长到 400dp+）\n· 宽屏不再用覆盖式浮层 + 暗色 scrim（它会把内容右移顶出屏幕、右缘切字）\n· 双栏下顶栏汉堡按钮可开可关；抽屉面板外侧补底色，消掉 12dp 白缝\n· 手机（<600dp）逐像素零改动",
+  "notes": "1.1.16：\n· 还原宽屏抽屉的推入式动画与淡出遮罩（1.1.15 误换成并排两栏，把交互做没了）\n· 抽屉宽度改为与面板自身同宽（314dp），消掉抽屉右缘那条 12dp 白缝\n· 保留 1.1.15 的真正修复：内容列不再套 920dp 上限居中——那才是推入后露出白条的原因\n· 手机（<600dp）逐像素零改动",
   "force": false
 }
