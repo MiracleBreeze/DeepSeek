@@ -1,9 +1,9 @@
 {
-  "versionCode": 10128,
-  "versionName": "1.1.28",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.28/deepseek-1.1.28.apk",
-  "sha256": "a1d9ac2de236d4d9a24bfaa24bd0898e118b127b1e2d9c4ea540fed049f64c25",
+  "versionCode": 10129,
+  "versionName": "1.1.29",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.29/deepseek-1.1.29.apk",
+  "sha256": "84ff66581d19b6f7b72540494e94dda763d739aaed9453b7af488805edff0610",
   "size": 14989915,
-  "notes": "1.1.28：\n· 抽屉动画：缩放锚点改左缘中点(x=0,y=0.5)，切抽屉时聊天界面不再整体上移\n· 状态栏露白：抽屉背景改为先 background 再 padding，灰底铺到屏幕最顶\n· 超长会话卡死：restore 全量重建改到后台线程（含 generation 防串号），进会话不再卡\n· 滑动窗口：发送时按 token 预算从最新往前取（contextWindowTokens/2），不再全量外发；\n  与压缩摘要叠加，压缩负责记得住、窗口负责发得出去\n· 流式渲染：不再退化成纯文本，改按段落增量 Markdown —— 加粗等格式即时生效，字号回到 17sp\n· 行距：正文 28→30sp、段间 +8dp；输入框 EditText 设 lineSpacing(4dp, 1.28)\n· 键盘抬起：只有本来在底部时才跟随（翻历史不打断），且改为底部对齐而非顶对齐",
+  "notes": "1.1.29：\n· 抽屉改成纯平移：彻底去掉内容 scaleX/scaleY（任何缩放都会让聊天界面看起来往上跑/变小）\n· 修超长会话点输入框卡死：\n   - 键盘贴底原来的 scrollOffset=Int.MAX_VALUE/2 会让 LazyColumn 每帧重测极远位置 → 卡死；\n     改为 scrollToItem(last) + scrollBy(viewportH)，偏移有限可算\n   - MessageList 的 state.messages.count{role==USER} 原来每帧全量遍历（O(n)），改为 remember 缓存",
   "force": false
 }
