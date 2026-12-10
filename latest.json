@@ -1,9 +1,9 @@
 {
-  "versionCode": 10111,
-  "versionName": "1.1.11",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.11/deepseek-1.1.11.apk",
-  "sha256": "0ed8379cf0376294271a5837c71b8b65fb606a962dce24ed19f223656686627f",
+  "versionCode": 10112,
+  "versionName": "1.1.12",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.12/deepseek-1.1.12.apk",
+  "sha256": "0c1b8f8c452c6c8a1a947e46377265d16c73bcd5e22785d5f206179bad1a9cfd",
   "size": 14973531,
-  "notes": "1.1.11：\n· 附件面板高度固定，不再做高度联动动画\n· 键盘差额占位改放在输入卡与面板之间：键盘顶起输入卡、盖住面板\n· 键盘回落时面板原样露出，输入卡自然落回面板上沿\n· 无抖动、无空白缝隙",
+  "notes": "1.1.12：\n· 修复面板收起后仍占高度、输入卡下方出现空白带的问题\n· 面板收起时布局高度归零\n· 修复面板高度自测量的循环依赖\n· 底部高度处理收敛到输入栏内部",
   "force": false
 }
