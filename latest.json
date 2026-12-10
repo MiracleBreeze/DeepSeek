@@ -1,9 +1,9 @@
 {
-  "versionCode": 10112,
-  "versionName": "1.1.12",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.12/deepseek-1.1.12.apk",
-  "sha256": "0c1b8f8c452c6c8a1a947e46377265d16c73bcd5e22785d5f206179bad1a9cfd",
-  "size": 14973531,
-  "notes": "1.1.12：\n· 修复面板收起后仍占高度、输入卡下方出现空白带的问题\n· 面板收起时布局高度归零\n· 修复面板高度自测量的循环依赖\n· 底部高度处理收敛到输入栏内部",
+  "versionCode": 10114,
+  "versionName": "1.1.14",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.14/deepseek-1.1.14.apk",
+  "sha256": "768fe05273ec402a06f2ce5db6c1d55e56d2baea0bf3b5c7b136f2eeeab9ae9b",
+  "size": 14989915,
+  "notes": "1.1.14：\n· 修复键盘弹起瞬间面板先塌、卡片向下坠落约 195dp 再被顶回来的问题\n  根因：键盘高度按「历史最大值」归一化，上升期分母恒等于分子，比例恒为 1，面板首帧即归零\n· 面板与免责行改为按像素相减跟随键盘，不再依赖键盘总高，任意上报节奏下都单调\n· 修复同一原因导致的免责行首帧消失",
   "force": false
 }
