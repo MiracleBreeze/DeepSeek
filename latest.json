@@ -1,9 +1,9 @@
 {
-  "versionCode": 10127,
-  "versionName": "1.1.27",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.27/deepseek-1.1.27.apk",
-  "sha256": "3f657269bab7dc49367283bb29a13357637a09b931c778e6775e92347b294443",
+  "versionCode": 10128,
+  "versionName": "1.1.28",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.28/deepseek-1.1.28.apk",
+  "sha256": "a1d9ac2de236d4d9a24bfaa24bd0898e118b127b1e2d9c4ea540fed049f64c25",
   "size": 14989915,
-  "notes": "1.1.27：按对比图逐像素定位后修正\n· 平板遮罩丢失：scrim 原来画在 drawWithContent 里，被子节点不透明的 pageBg 整层盖住，\n  实测内容区仍是 255 纯白（官方 234）。改为顶层覆盖 Box，alpha 按实测取 0.082\n· 平板内容内缩：宽屏不再套手机那套 alpha=0.5 / scale=0.95 的覆盖式过渡（双栏应平铺）\n· 抽屉宽度：Medium 及以上固定 326dp（官方右缘实测 874px÷2.68=326.1dp），\n  原来 min(326, 可用×0.8) 被卡到 304dp，窄了 59px\n· 缩放原点钉左上角（手机档生效），避免左缘内缩露白",
+  "notes": "1.1.28：\n· 抽屉动画：缩放锚点改左缘中点(x=0,y=0.5)，切抽屉时聊天界面不再整体上移\n· 状态栏露白：抽屉背景改为先 background 再 padding，灰底铺到屏幕最顶\n· 超长会话卡死：restore 全量重建改到后台线程（含 generation 防串号），进会话不再卡\n· 滑动窗口：发送时按 token 预算从最新往前取（contextWindowTokens/2），不再全量外发；\n  与压缩摘要叠加，压缩负责记得住、窗口负责发得出去\n· 流式渲染：不再退化成纯文本，改按段落增量 Markdown —— 加粗等格式即时生效，字号回到 17sp\n· 行距：正文 28→30sp、段间 +8dp；输入框 EditText 设 lineSpacing(4dp, 1.28)\n· 键盘抬起：只有本来在底部时才跟随（翻历史不打断），且改为底部对齐而非顶对齐",
   "force": false
 }
