@@ -1,9 +1,9 @@
 {
-  "versionCode": 10129,
-  "versionName": "1.1.29",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.29/deepseek-1.1.29.apk",
-  "sha256": "84ff66581d19b6f7b72540494e94dda763d739aaed9453b7af488805edff0610",
+  "versionCode": 10130,
+  "versionName": "1.1.30",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.30/deepseek-1.1.30.apk",
+  "sha256": "bd1e5d5e1844f009a41afc599a47929ec14260628c2534cb639528ffe3bbd928",
   "size": 14989915,
-  "notes": "1.1.29：\n· 抽屉改成纯平移：彻底去掉内容 scaleX/scaleY（任何缩放都会让聊天界面看起来往上跑/变小）\n· 修超长会话点输入框卡死：\n   - 键盘贴底原来的 scrollOffset=Int.MAX_VALUE/2 会让 LazyColumn 每帧重测极远位置 → 卡死；\n     改为 scrollToItem(last) + scrollBy(viewportH)，偏移有限可算\n   - MessageList 的 state.messages.count{role==USER} 原来每帧全量遍历（O(n)），改为 remember 缓存",
+  "notes": "1.1.30：修复点输入框瞬间卡死（连光标都不出）\n· 根因：输入栏上无条件挂着 onGloballyPositioned { inputTopPx = ... }，\n  这是在**布局阶段写 Compose state** → 触发重组 → 再布局 → 再写 的循环。\n  平时位置不变看不出来；键盘弹出时输入栏每帧被顶起、位置逐帧变化，循环持续跑，\n  超长会话下每个循环都要重排几千条消息 → 主线程卡死。\n  这也解释了为什么展开面板/点其他按钮都正常（它们不改输入栏位置）。\n· 修法：仅在该位置真正被消费的录音态才挂这个回调，其余时候完全不挂。",
   "force": false
 }
