@@ -1,9 +1,9 @@
 {
-  "versionCode": 10114,
-  "versionName": "1.1.14",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.14/deepseek-1.1.14.apk",
-  "sha256": "768fe05273ec402a06f2ce5db6c1d55e56d2baea0bf3b5c7b136f2eeeab9ae9b",
+  "versionCode": 10115,
+  "versionName": "1.1.15",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.15/deepseek-1.1.15.apk",
+  "sha256": "031e0354c12414ed8e4ac861947fe6ea4699dcb21cc1a60ca17741c2f4c37cd1",
   "size": 14989915,
-  "notes": "1.1.14：\n· 修复键盘弹起瞬间面板先塌、卡片向下坠落约 195dp 再被顶回来的问题\n  根因：键盘高度按「历史最大值」归一化，上升期分母恒等于分子，比例恒为 1，面板首帧即归零\n· 面板与免责行改为按像素相减跟随键盘，不再依赖键盘总高，任意上报节奏下都单调\n· 修复同一原因导致的免责行首帧消失",
+  "notes": "1.1.15：\n· 平板/宽屏改为常驻双栏：抽屉 + 1dp 分隔线 + 内容区吃剩余宽度，内容按本栏宽度重新排版\n· 去掉内容列 920dp 上限居中造成的屏幕两侧白边\n· 抽屉宽度改为 min(326dp, 窗口宽×0.8)，不再按屏宽百分比放大（原 1200dp 窗口会长到 400dp+）\n· 宽屏不再用覆盖式浮层 + 暗色 scrim（它会把内容右移顶出屏幕、右缘切字）\n· 双栏下顶栏汉堡按钮可开可关；抽屉面板外侧补底色，消掉 12dp 白缝\n· 手机（<600dp）逐像素零改动",
   "force": false
 }
