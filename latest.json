@@ -1,9 +1,9 @@
 {
-  "versionCode": 10120,
-  "versionName": "1.1.20",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.20/deepseek-1.1.20.apk",
-  "sha256": "0526925c6a5aa7eca979629aa2a531da76718101f6407cf4d72277ffdf128f1c",
+  "versionCode": 10121,
+  "versionName": "1.1.21",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.21/deepseek-1.1.21.apk",
+  "sha256": "706190e2677a1ba823901edb88dfc800cb808c639338b516351f8a0ee639fe20",
   "size": 14989915,
-  "notes": "1.1.20：\n· 修根因：档位判断改用本 app 自己的 dp 宽度（screenWidthDp ÷ 11/12）。\n  Configuration.screenWidthDp 是按系统密度算的，被 11/12 扭小 ~9%，把这块平板判成了 Compact，\n  于是之前所有宽屏改动都落在不执行的分子里\n· 撤回 1.1.18 未经验证的 ×1.3 几何刻度\n· 抽屉面板宽度 = 推入距离（所有档位），右缘白缝彻底消除\n· 抽屉遮罩 17% 全档位生效（原来是 Compact 直接跳过）\n· 抽屉底部临时显示一行自报数（W/密度/档位/sheet/card），下一版删除",
+  "notes": "1.1.21：\n· 恢复 1.1.18 的宽屏 1.3 倍几何刻度（你确认那版聊天比例正确），档位门槛改用本 app 的 dp 宽度\n· 抽屉/面板宽度改用真实可用宽度（屏幕 px ÷ 当前密度）计算，不再用 Configuration，避免右侧被切\n· 修「点 × 停一小下才收」：pointerInput(Unit) 的闭包冻结了首帧 attachOpen，点 × 时读成 false，\n  把面板重新按住并走 delay(600) 兜底 → 改成 rememberUpdatedState 读最新值\n· 抽屉面板宽度 = 推入距离（全档位），右缘白缝消除\n· 抽屉遮罩 17% 全档位生效\n· 抽屉底部保留临时自报数一行",
   "force": false
 }
