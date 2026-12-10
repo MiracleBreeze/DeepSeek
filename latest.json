@@ -1,9 +1,9 @@
 {
-  "versionCode": 10133,
-  "versionName": "1.1.33",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.33/deepseek-1.1.33.apk",
-  "sha256": "01f1cf699156a7b99d458220807287f89b7e915feee5fa0910f13dff84df0508",
+  "versionCode": 10134,
+  "versionName": "1.1.34",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.34/deepseek-1.1.34.apk",
+  "sha256": "606ff49355933d40bf28b3cbcb57cd931a7a1636e091edc6ea28d1298349c96d",
   "size": 14989915,
-  "notes": "1.1.33：主页问候语字重修正\n· Medium(500) → SemiBold(600)。对比图逐像素量得官方笔画中位 4px、我们 2px，差一档字重\n· 该样式只用于空态问候语，不影响其他文本\n· 诊断探针继续保留（1.1.32 的抓取能力不变），点输入框卡死问题仍待日志定位",
+  "notes": "1.1.34：修复点输入框卡死（已用探针抓到真实栈定位）\n· 根因：EditText 获得焦点时 onCreateInputConnection 会调 focusSearch 找下一个可聚焦节点，\n  这触发 Compose 的 2D 焦点搜索，而它会通过 LazyLayoutBeyondBounds 把 LazyColumn 中\n  屏幕之外的 item 逐个组合遍历 —— 会话几千条时主线程永不返回，光标都画不出来。\n· 修法：输入框改用 InputEditText，重写 focusSearch 返回 null，从源头切断。\n· 思考过程文本行距 24→26sp（与正文松紧一致）\n· 诊断探针保留，便于继续验证",
   "force": false
 }
