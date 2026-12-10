@@ -1,9 +1,9 @@
 {
-  "versionCode": 10132,
-  "versionName": "1.1.32",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.32/deepseek-1.1.32.apk",
-  "sha256": "7fe5fe657a1c98d160d425bc7be6e81d3ca421c85975d1265c6e741008ab70a5",
+  "versionCode": 10133,
+  "versionName": "1.1.33",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.33/deepseek-1.1.33.apk",
+  "sha256": "01f1cf699156a7b99d458220807287f89b7e915feee5fa0910f13dff84df0508",
   "size": 14989915,
-  "notes": "1.1.32 诊断版（临时）：自带崩溃与卡死上报，请按下面步骤复现一次\n· 未捕获异常：自动上报完整栈 + 全线程栈\n· 主线程看门狗：主线程 4 秒不跳心跳即判定卡死，立刻抓主线程栈上报\n  （这是关键 —— 你说的无响应不恢复不会触发崩溃回调，只有它能抓到当时栈）\n· 链路打点：焦点/输入/insets 每步耗时超 800ms 也上报\n· 上报失败会存本地，下次启动自动补传\n复现方式：进那个 5.6MB 的会话，点一下输入框，卡住后等 10 秒（或强制关掉重开）即可",
+  "notes": "1.1.33：主页问候语字重修正\n· Medium(500) → SemiBold(600)。对比图逐像素量得官方笔画中位 4px、我们 2px，差一档字重\n· 该样式只用于空态问候语，不影响其他文本\n· 诊断探针继续保留（1.1.32 的抓取能力不变），点输入框卡死问题仍待日志定位",
   "force": false
 }
