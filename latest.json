@@ -1,9 +1,9 @@
 {
-  "versionCode": 10122,
-  "versionName": "1.1.22",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.22/deepseek-1.1.22.apk",
-  "sha256": "f86523c45e2c72c3e8adab10bfe77ca3687ccc4863766776d58e56108cf756e9",
+  "versionCode": 10123,
+  "versionName": "1.1.23",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.23/deepseek-1.1.23.apk",
+  "sha256": "bea81b012e92102a7bddedc659301e7d605ce3badc24e8abf3dff261db34e5e6",
   "size": 14989915,
-  "notes": "1.1.22：\n· 键盘→面板切换：面板展开固定 200ms 动画（原来键盘在场时时长 0，键盘收起瞬间面板弹满，看着就是下落太快）\n· 系统状态栏适配：充值/用量、网页登录、注销三个网页页补系统栏 inset（targetSdk 36 在 Android 15+ 被系统强制边到边，\n  这几个页面原来是 setContentView 裸 View，标题栏直接被状态栏截断）\n· 抽屉底部自报数保留（等你下一张截图）",
+  "notes": "1.1.23：\n· 撤回 1.1.22 的面板展开动画改动（它把键盘切面板变成了回弹），恢复 1.1.19 的时长逻辑\n· 抽屉顶部被状态栏截断：inset 收敛到一处 —— ModalDrawerSheet 的 windowInsets 改吃\n  safeDrawing(top+start)，删掉内部 Column 的重复 statusBarsPadding（原来上游一旦消费过 inset 就补成 0）\n· 抽屉底部自报数保留",
   "force": false
 }
