@@ -1,9 +1,9 @@
 {
-  "versionCode": 10124,
-  "versionName": "1.1.24",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.24/deepseek-1.1.24.apk",
-  "sha256": "ed72cb6ad2392fb87aa9ee38bfa1561c6434b599b788f2a7671362c585847882",
+  "versionCode": 10125,
+  "versionName": "1.1.25",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.25/deepseek-1.1.25.apk",
+  "sha256": "f44eab95567f938f0b25e2fdfa17ec7837f113157fcb55c1c8c9acdfc264af08",
   "size": 14989915,
-  "notes": "1.1.24：\n· 键盘切面板不再回弹：平滑改做在透明度上（140ms 淡入），高度瞬时到位。\n  依据专利 CN106873876A/CN106909393B：切换期间容器总高度必须不变，面板高度不能另加曲线\n· 发送后自动收起键盘（WindowInsetsControllerCompat.hide(Type.ime())，官方推荐写法）\n· 编辑态遮罩改为逐条压暗：正在编辑的那条消息保持原亮度，不再被一起盖掉\n· 编辑态点消息行空白处退出编辑（气泡本身的手势优先，不误触）\n· 抽屉底部自报数保留",
+  "notes": "1.1.25：\n· 语音录制浮层不再钉在屏幕底部：图层裁到输入区高度（窗口高 − 输入栏顶边），\n  wash 与提示文字都随输入卡一起上移 —— 面板展开时点语音，效果正好落在输入面板那里\n· 文字偏移随锚点切换（有锚点 nav+12dp，无锚点退回旧值 nav+156dp）",
   "force": false
 }
