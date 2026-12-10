@@ -1,9 +1,9 @@
 {
-  "versionCode": 10116,
-  "versionName": "1.1.16",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.16/deepseek-1.1.16.apk",
-  "sha256": "52811d8b17d0a3a87c1e4aa1f08d2a172fb83582d7454f491456e195da4a511b",
+  "versionCode": 10117,
+  "versionName": "1.1.17",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.17/deepseek-1.1.17.apk",
+  "sha256": "d27563a5241a8840c43bce3f18278f9d853aedd8ecb594245add259b7fa659bf",
   "size": 14989915,
-  "notes": "1.1.16：\n· 还原宽屏抽屉的推入式动画与淡出遮罩（1.1.15 误换成并排两栏，把交互做没了）\n· 抽屉宽度改为与面板自身同宽（314dp），消掉抽屉右缘那条 12dp 白缝\n· 保留 1.1.15 的真正修复：内容列不再套 920dp 上限居中——那才是推入后露出白条的原因\n· 手机（<600dp）逐像素零改动",
+  "notes": "1.1.17：\n· 加号/叉号与面板改为同一根浮点驱动：点 × 时图标回转与面板收起严格同时，不再「先变加号再收」\n· 宽屏附件面板家具按实测比例 0.78 缩放（缩略图 80→62dp、按钮卡 84→66dp、边距 20→16dp、间距 8→6dp）\n  依据：1720×2408 截图逐像素量测，官方缩略图 157px / 按钮卡 173px / 左边距 41px，我们是 200/210/65px；\n  同期占位符墨迹 44 vs 46px，说明只有面板几何该缩、字号不缩\n· 面板总高由此从约 550px 收到接近官方的 400px\n· 手机（<600dp）面板保持 1.0 不缩，逐像素不变",
   "force": false
 }
