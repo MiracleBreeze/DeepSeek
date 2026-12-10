@@ -1,9 +1,9 @@
 {
-  "versionCode": 10117,
-  "versionName": "1.1.17",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.17/deepseek-1.1.17.apk",
-  "sha256": "d27563a5241a8840c43bce3f18278f9d853aedd8ecb594245add259b7fa659bf",
+  "versionCode": 10118,
+  "versionName": "1.1.18",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.18/deepseek-1.1.18.apk",
+  "sha256": "374f4b4b1d47eebc6bf15091a07d46975789b35e0b70f6afa7f0766a815f7847",
   "size": 14989915,
-  "notes": "1.1.17：\n· 加号/叉号与面板改为同一根浮点驱动：点 × 时图标回转与面板收起严格同时，不再「先变加号再收」\n· 宽屏附件面板家具按实测比例 0.78 缩放（缩略图 80→62dp、按钮卡 84→66dp、边距 20→16dp、间距 8→6dp）\n  依据：1720×2408 截图逐像素量测，官方缩略图 157px / 按钮卡 173px / 左边距 41px，我们是 200/210/65px；\n  同期占位符墨迹 44 vs 46px，说明只有面板几何该缩、字号不缩\n· 面板总高由此从约 550px 收到接近官方的 400px\n· 手机（<600dp）面板保持 1.0 不缩，逐像素不变",
+  "notes": "1.1.18：\n· 按官方比例复刻宽屏几何：Medium 及以上密度 ×1.3、字号反向 ÷1.3，几何与官方同 px、文字不动\n  依据：1720×2408 截图逐项量测，官方 2.6px/dp 对本版 2.0px/dp，缩略图 200/157、按钮卡 210/173、\n  输入卡高 281/220、卡外边距 41/24，全部一致差 1.3 倍\n· 撤回 1.1.17 把面板按 0.78 缩小的错误方向\n· 输入卡外边距平板 16dp（手机 12dp 不变）、面板左右内边距平板 25dp（手机 20dp 不变）\n· 空态鲸鱼平板回到 41dp（实测官方 106px÷2.6，原来给到 56dp 偏大 40%）\n· 手机（<600dp）数值全部不动",
   "force": false
 }
