@@ -1,9 +1,9 @@
 {
-  "versionCode": 10131,
-  "versionName": "1.1.31",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.31/deepseek-1.1.31.apk",
-  "sha256": "2aa746690ce89a014abd8a8a1131208e7f2385b596197622a907784fe7727891",
+  "versionCode": 10132,
+  "versionName": "1.1.32",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.32/deepseek-1.1.32.apk",
+  "sha256": "7fe5fe657a1c98d160d425bc7be6e81d3ca421c85975d1265c6e741008ab70a5",
   "size": 14989915,
-  "notes": "1.1.31：彻底修布局期写 state 的循环（1.1.30 只堵了一半）\n· 1.1.30 改成只在录音态挂载有漏洞：点录音那一刻键盘收起动画会让输入栏逐帧移动，\n  同样触发循环。改为始终挂载、但只有值真变了才写。\n· 同类问题一并修掉（都是布局阶段写 Compose state，值是新实例导致判等失败）：\n   - attachRowRect（输入栏 boundsInRoot，每次回调都是新 Rect）\n   - boxOrigin（语音态 Offset）\n   - lineTop（正文每一行的 positionInRoot，几千条消息时是持续掉帧源）\n   - boxOriginInRoot（每条消息的 positionInRoot）",
+  "notes": "1.1.32 诊断版（临时）：自带崩溃与卡死上报，请按下面步骤复现一次\n· 未捕获异常：自动上报完整栈 + 全线程栈\n· 主线程看门狗：主线程 4 秒不跳心跳即判定卡死，立刻抓主线程栈上报\n  （这是关键 —— 你说的无响应不恢复不会触发崩溃回调，只有它能抓到当时栈）\n· 链路打点：焦点/输入/insets 每步耗时超 800ms 也上报\n· 上报失败会存本地，下次启动自动补传\n复现方式：进那个 5.6MB 的会话，点一下输入框，卡住后等 10 秒（或强制关掉重开）即可",
   "force": false
 }
