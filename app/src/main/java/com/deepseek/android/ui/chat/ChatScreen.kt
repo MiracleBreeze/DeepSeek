@@ -397,22 +397,8 @@ fun ChatScreen(vm: ChatViewModel = viewModel()) {
         onDispose { androidx.core.view.ViewCompat.setOnApplyWindowInsetsListener(rootView, null) }
     }
 
-    // ── 底部空间：键盘与面板同帧互补，输入栏绝对位置不动 ────────────────────────
-    //
-    // 目标是官方那种观感：键盘往下收的同时面板从下面顶上来填住同一条空间，
-    // 输入栏本身不移动。做法是让面板高度成为键盘高度的**反向补数**：
-    //
-    //     panelH = reserve − imeH        （reserve 为这次切换的空间基准高度）
-    //
-    // 于是 imeH + panelH 恒等于 reserve，输入栏被钉住；键盘收 1px、面板同帧长 1px。
-    //
-    // reserve 取 imeAnimationSource/Target 与「面板展开目标高度」三者的最大值：
-    //   · 键盘收起：source=满高, target=0 → reserve=满高，面板从 0 长到满高
-    //   · 键盘弹起：source=0, target=满高 → reserve=满高，面板从满高缩到 0
-    //   · 点「+」无键盘动画：ime 恒为 0，reserve 与 ime 相等 → 面板直接取自己的目标高度
-    val imeInsets = WindowInsets.ime
-    // 面板展开后的固定高度（px）：由面板内容上报，点「+」时用它当 reserve 基准
-    var panelTargetPx by remember { androidx.compose.runtime.mutableIntStateOf(0) }
+    // 底部空间的处理全部在 ChatInputBar 内部：面板固定高度、键盘差额占位夹在
+    // 输入卡与面板之间，这里不需要再算任何高度。
 
     // 多选分享模式（官方：点助手「分享」进入整屏多选，证据 re/share-sheet-evidence.md）
     var shareMode by remember { mutableStateOf(false) }
@@ -965,8 +951,6 @@ fun ChatScreen(vm: ChatViewModel = viewModel()) {
                 },
                 // 点输入框、键盘将要升起：面板同一刻开始渐隐，两个动画并行，不叠、也不等谁先结束
                 onImeWillShow = { attachOpen = false },
-                // 面板实时高度（px）：底部 spacer 用它算 max(0, 键盘 − 面板)
-                onPanelHeightPx = { panelTargetPx = it },
                 // M431：图片现在真的能发给模型（deepseek-flash 视觉），只有图片也能发
                 onSend = vm::send,
                 onSendPrompt = vm::sendPrompt,

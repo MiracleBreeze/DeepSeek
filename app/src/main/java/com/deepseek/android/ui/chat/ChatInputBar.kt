@@ -669,10 +669,25 @@ fun ChatInputBar(
         Modifier
             .fillMaxWidth()
             .graphicsLayer { alpha = expandAnim }
-            // 内容自然高度即面板固定高度，上报给差额占位用
-            .onSizeChanged { panelHForGap = it.height; onPanelHeightPx(it.height) },
+            // 收起时布局高度也必须归零：只改 alpha 的话它仍占着 P 那么高，
+            // 输入卡下面就会拖出一大片空白（截图里那条空带就是这么来的）。
+            // 这里按展开进度压缩布局高度，内容照常按自然高度排版、由父 Box 裁切。
+            .layout { measurable, constraints ->
+                val placeable = measurable.measure(
+                    constraints.copy(minHeight = 0, maxHeight = androidx.compose.ui.unit.Constraints.Infinity),
+                )
+                val h = (panelHForGap * expandAnim).toInt().coerceIn(0, constraints.maxHeight)
+                layout(placeable.width, h) { placeable.placeRelative(0, 0) }
+            }
+            .clipToBounds(),
     ) {
-        Column(modifier = Modifier.fillMaxWidth()) {
+        // 内容列量到的是**自然高度 P**（不受外层压缩影响），在这里上报，
+        // 避免「高度被 expandAnim 压缩 → 上报值也变小 → 下一帧算得更小」的循环依赖。
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .onSizeChanged { panelHForGap = it.height; onPanelHeightPx(it.height) },
+        ) {
             // M445：照官方实测（UploadPanelImageScroller）——横向 LazyRow：
             // 每张 80dp 正方形、16dp 圆角、右上角 20dp 勾选框（溢出 4dp）；末尾一个 80dp 的「+」。
             // 行：top 24dp、contentPadding 左右 20dp、项间无间距。
