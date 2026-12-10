@@ -1,9 +1,9 @@
 {
-  "versionCode": 10130,
-  "versionName": "1.1.30",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.30/deepseek-1.1.30.apk",
-  "sha256": "bd1e5d5e1844f009a41afc599a47929ec14260628c2534cb639528ffe3bbd928",
+  "versionCode": 10131,
+  "versionName": "1.1.31",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.31/deepseek-1.1.31.apk",
+  "sha256": "2aa746690ce89a014abd8a8a1131208e7f2385b596197622a907784fe7727891",
   "size": 14989915,
-  "notes": "1.1.30：修复点输入框瞬间卡死（连光标都不出）\n· 根因：输入栏上无条件挂着 onGloballyPositioned { inputTopPx = ... }，\n  这是在**布局阶段写 Compose state** → 触发重组 → 再布局 → 再写 的循环。\n  平时位置不变看不出来；键盘弹出时输入栏每帧被顶起、位置逐帧变化，循环持续跑，\n  超长会话下每个循环都要重排几千条消息 → 主线程卡死。\n  这也解释了为什么展开面板/点其他按钮都正常（它们不改输入栏位置）。\n· 修法：仅在该位置真正被消费的录音态才挂这个回调，其余时候完全不挂。",
+  "notes": "1.1.31：彻底修布局期写 state 的循环（1.1.30 只堵了一半）\n· 1.1.30 改成只在录音态挂载有漏洞：点录音那一刻键盘收起动画会让输入栏逐帧移动，\n  同样触发循环。改为始终挂载、但只有值真变了才写。\n· 同类问题一并修掉（都是布局阶段写 Compose state，值是新实例导致判等失败）：\n   - attachRowRect（输入栏 boundsInRoot，每次回调都是新 Rect）\n   - boxOrigin（语音态 Offset）\n   - lineTop（正文每一行的 positionInRoot，几千条消息时是持续掉帧源）\n   - boxOriginInRoot（每条消息的 positionInRoot）",
   "force": false
 }
