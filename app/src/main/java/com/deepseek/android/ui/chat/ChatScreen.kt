@@ -397,18 +397,22 @@ fun ChatScreen(vm: ChatViewModel = viewModel()) {
         onDispose { androidx.core.view.ViewCompat.setOnApplyWindowInsetsListener(rootView, null) }
     }
 
-    // 底部唯一占位高度 = max(键盘高度, 附件面板高度)。
+    // ── 底部空间：键盘与面板同帧互补，输入栏绝对位置不动 ────────────────────────
     //
-    // 以前是「imePadding() 管键盘 + AnimatedVisibility 面板自己撑高」两套独立高度，
-    // 切换时必然出现"先塌陷再顶起"或"两块叠在一起"。这里改成单一来源：
-    // 面板本身在布局流里占它自己的实时高度，底部再补 max(0, 键盘 − 面板)，
-    // 总和恒为 max(键盘, 面板)，两个 max 都连续，所以切换全程无跳变。
-    // 用 mutableIntStateOf 且**不在 composition 里读**：只在下面 spacer 的 layout 阶段读取，
-    // 于是面板高度变化只触发重新布局，不触发整页重组。
-    var panelHeightPx by remember { androidx.compose.runtime.mutableIntStateOf(0) }
-    // WindowInsets.ime 是 @Composable 属性，必须在 composable 作用域取；取到的是对象本身，
-    // 真正的 getBottom() 留在下面 layout 阶段调用，这样才跟得上键盘的逐帧动画。
+    // 目标是官方那种观感：键盘往下收的同时面板从下面顶上来填住同一条空间，
+    // 输入栏本身不移动。做法是让面板高度成为键盘高度的**反向补数**：
+    //
+    //     panelH = reserve − imeH        （reserve 为这次切换的空间基准高度）
+    //
+    // 于是 imeH + panelH 恒等于 reserve，输入栏被钉住；键盘收 1px、面板同帧长 1px。
+    //
+    // reserve 取 imeAnimationSource/Target 与「面板展开目标高度」三者的最大值：
+    //   · 键盘收起：source=满高, target=0 → reserve=满高，面板从 0 长到满高
+    //   · 键盘弹起：source=0, target=满高 → reserve=满高，面板从满高缩到 0
+    //   · 点「+」无键盘动画：ime 恒为 0，reserve 与 ime 相等 → 面板直接取自己的目标高度
     val imeInsets = WindowInsets.ime
+    // 面板展开后的固定高度（px）：由面板内容上报，点「+」时用它当 reserve 基准
+    var panelTargetPx by remember { androidx.compose.runtime.mutableIntStateOf(0) }
 
     // 多选分享模式（官方：点助手「分享」进入整屏多选，证据 re/share-sheet-evidence.md）
     var shareMode by remember { mutableStateOf(false) }
@@ -962,7 +966,7 @@ fun ChatScreen(vm: ChatViewModel = viewModel()) {
                 // 点输入框、键盘将要升起：面板同一刻开始渐隐，两个动画并行，不叠、也不等谁先结束
                 onImeWillShow = { attachOpen = false },
                 // 面板实时高度（px）：底部 spacer 用它算 max(0, 键盘 − 面板)
-                onPanelHeightPx = { panelHeightPx = it },
+                onPanelHeightPx = { panelTargetPx = it },
                 // M431：图片现在真的能发给模型（deepseek-flash 视觉），只有图片也能发
                 onSend = vm::send,
                 onSendPrompt = vm::sendPrompt,
@@ -998,23 +1002,6 @@ fun ChatScreen(vm: ChatViewModel = viewModel()) {
                 cancelLineY = cancelLineY,
             )
             }
-
-            // 键盘/面板的差额占位：底部总高恒等于 max(键盘, 面板)。
-            // 面板自己已在布局流里占了它的实时高度，这里只补「键盘比面板高出来的那部分」，
-            // 所以两者交替时总高度连续，既不会先塌陷再顶起，也不会两块叠在一起。
-            //
-            // 关键：IME 高度在 **layout 阶段**读取（官方文档推荐的时机——inset 的使用要延后到
-            // layout，才跟得上键盘的逐帧动画；在 composition 里读会偏早且每帧重组）。
-            Spacer(
-                Modifier.layout { measurable, constraints ->
-                    val target = (imeInsets.getBottom(this) - panelHeightPx).coerceAtLeast(0)
-                    val h = target.coerceAtMost(constraints.maxHeight)
-                    val placeable = measurable.measure(
-                        constraints.copy(minHeight = h, maxHeight = h),
-                    )
-                    layout(placeable.width, placeable.height) { placeable.placeRelative(0, 0) }
-                },
-            )
 
             // 免责行：原版在空态也保留同高占位（卡片底 2308px），因此两种状态固定 22dp 行高 + 8dp 下边距
             // M137：附件面板展开时官方隐藏免责行（m137_official_light_panel：面板底距窗口 12dp、无免责行）

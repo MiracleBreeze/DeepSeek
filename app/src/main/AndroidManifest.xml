@@ -24,6 +24,10 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Dsgoog">
 
+        <!-- adjustResize：保证 WindowInsets.ime 逐帧上报，面板才能跟着键盘动画连续回落。
+             用 adjustNothing 时部分 ROM 只在动画结束给一次最终值，面板会瞬间弹出。
+             双重计算的问题不靠 adjustNothing 解决，而是底部不使用 imePadding()，
+             改为在 layout 阶段自己读一次 ime 算高度（全链路只有这一处消费 IME）。 -->
         <activity
             android:name=".MainActivity"
             android:exported="true"

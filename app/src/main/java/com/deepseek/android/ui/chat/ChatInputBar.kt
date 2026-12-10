@@ -42,6 +42,10 @@ import androidx.compose.ui.input.pointer.positionChange
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.foundation.layout.imeAnimationSource
+import androidx.compose.foundation.layout.imeAnimationTarget
 import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Box
@@ -111,6 +115,7 @@ import com.airbnb.lottie.compose.rememberLottieComposition
  *  - 工具胶囊视觉 32dp（88px），水平 padding 12dp、图标 16dp、图标↔文字 4dp、间距 8.4dp
  *  - 右侧两个 36dp 盒（99px）/ 26dp 图标 / 间距 8dp：圆圈加号、语音；有输入或流式中变发送/停止
  */
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
 fun ChatInputBar(
     input: String,
@@ -149,10 +154,10 @@ fun ChatInputBar(
     /** 输入框即将获得焦点/弹出键盘：父级据此立刻开始收起附件面板（与键盘同一节奏，避免两块重叠）。 */
     onImeWillShow: () -> Unit = {},
     /**
-     * 附件面板**当前实时高度（px）**，动画过程中逐帧上报。
+     * 附件面板**展开后的满高（px）**。只在内容测量完时上报，不参与逐帧动画。
      *
-     * 父级用它算底部留白 `max(0, 键盘高度 - 面板高度)`，于是底部总高度恒为
-     * `max(键盘, 面板)`：键盘与面板交替时高度连续，既不塌陷也不叠加。
+     * 父级把它当作切换时的空间基准 reserve 之一：面板可见高度由 `reserve − 当前IME`
+     * 逐帧算出，所以键盘收多少、面板就长多少，输入栏位置不动。
      */
     onPanelHeightPx: (Int) -> Unit = {},
     /** M435：快捷提示点一下直接发送 */
@@ -637,25 +642,36 @@ fun ChatInputBar(
     }
 
     // 官方附件面板（re/r57_attach3.png）：输入卡下方三张圆角卡片 拍照 / 相册 / 文件
-    // M123：展开/收起 ≈230ms（官方同屏 10x 实测 11–12 帧 ≈2.3s）
     //
-    // 与键盘保持同一节奏：面板展开/收起走 230ms 的渐显渐隐 + 高度渐变，
-    // 和系统 IME 的弹出/收起同时开始、同时结束，中间不做任何「等键盘收完再动」的停顿。
-    AnimatedVisibility(
-        visible = attachOpen,
-        // 挂在 AnimatedVisibility 自己身上：展开/收缩过程中拿到的是**动画中的真实高度**；
-        // 量里面的内容不行，内容被 clip，永远只报满高。
-        modifier = Modifier.onSizeChanged { onPanelHeightPx(it.height) },
-        enter = expandVertically(animationSpec = tween(230), expandFrom = Alignment.Top) +
-            fadeIn(animationSpec = tween(230)),
-        exit = shrinkVertically(animationSpec = tween(230), shrinkTowards = Alignment.Top) +
-            fadeOut(animationSpec = tween(230)),
+    // 高度固定为内容自身高度 P，全程不做任何联动动画。
+    // 官方真机对比：键盘弹起时面板被键盘**盖住**（不是被推上去），键盘回落时原样露出。
+    // 所以差额占位放在上面（输入卡与面板之间），面板本身高度不变。
+    val expandAnim by androidx.compose.animation.core.animateFloatAsState(
+        targetValue = if (attachOpen) 1f else 0f,
+        animationSpec = androidx.compose.animation.core.tween(230),
+        label = "panelExpand",
+    )
+    // 键盘高出面板的那一段，插在「输入卡」与「面板」之间：
+    // 键盘升起时把输入卡顶上去、面板被留在下面由键盘盖住，而不是面板被推到键盘上方。
+    // 面板不展开（attachOpen=false）时面板本身高度为 0，这里等价于补满整个键盘高度。
+    val imeForGap = androidx.compose.foundation.layout.WindowInsets.ime
+    var panelHForGap by androidx.compose.runtime.remember { androidx.compose.runtime.mutableIntStateOf(0) }
+    Spacer(
+        Modifier.layout { measurable, constraints ->
+            val imePx = imeForGap.getBottom(this)
+            val panelPx = (panelHForGap * expandAnim).toInt()
+            val h = (imePx - panelPx).coerceIn(0, constraints.maxHeight)
+            val placeable = measurable.measure(constraints.copy(minHeight = h, maxHeight = h))
+            layout(placeable.width, placeable.height) { placeable.placeRelative(0, 0) }
+        },
+    )
+    Box(
+        Modifier
+            .fillMaxWidth()
+            .graphicsLayer { alpha = expandAnim }
+            // 内容自然高度即面板固定高度，上报给差额占位用
+            .onSizeChanged { panelHForGap = it.height; onPanelHeightPx(it.height) },
     ) {
-        // 收起动画结束后内容整体离开组合，onSizeChanged 不会再来一次 0，这里补上归零；
-        // 否则残留的旧高度会让底部 spacer 算小，键盘升起时输入栏被压到键盘下面。
-        androidx.compose.runtime.DisposableEffect(Unit) {
-            onDispose { onPanelHeightPx(0) }
-        }
         Column(modifier = Modifier.fillMaxWidth()) {
             // M445：照官方实测（UploadPanelImageScroller）——横向 LazyRow：
             // 每张 80dp 正方形、16dp 圆角、右上角 20dp 勾选框（溢出 4dp）；末尾一个 80dp 的「+」。
