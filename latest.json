@@ -1,9 +1,9 @@
 {
-  "versionCode": 10126,
-  "versionName": "1.1.26",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.26/deepseek-1.1.26.apk",
-  "sha256": "a8127d47a41808aa4da58c93a79dfc2a6d492f9e87c38ab611be3b253238b96b",
+  "versionCode": 10127,
+  "versionName": "1.1.27",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.27/deepseek-1.1.27.apk",
+  "sha256": "3f657269bab7dc49367283bb29a13357637a09b931c778e6775e92347b294443",
   "size": 14989915,
-  "notes": "1.1.26：\n· 语音浮层位置修正：一开始录音就收起面板并收键盘，输入条回到原位，浮层正好落在面板那一处\n  —— 回滚 1.1.25 的裁剪图层（裁小会把 wash 渐变压扁，视觉重心反而掉到最底部）\n· 抽屉不再被状态栏截断：inset 统一在 DsDrawerHost 外层显式消费（windowInsetsPadding），\n  ModalDrawerSheet 自身归零，避免两处叠加 / 上游消费导致补成 0\n· 平板抽屉白边：关闭 M3 Drawer 默认的 tonalElevation，消除 surface tint 与底层 pageBg 的色缝",
+  "notes": "1.1.27：按对比图逐像素定位后修正\n· 平板遮罩丢失：scrim 原来画在 drawWithContent 里，被子节点不透明的 pageBg 整层盖住，\n  实测内容区仍是 255 纯白（官方 234）。改为顶层覆盖 Box，alpha 按实测取 0.082\n· 平板内容内缩：宽屏不再套手机那套 alpha=0.5 / scale=0.95 的覆盖式过渡（双栏应平铺）\n· 抽屉宽度：Medium 及以上固定 326dp（官方右缘实测 874px÷2.68=326.1dp），\n  原来 min(326, 可用×0.8) 被卡到 304dp，窄了 59px\n· 缩放原点钉左上角（手机档生效），避免左缘内缩露白",
   "force": false
 }
