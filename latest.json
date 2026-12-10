@@ -1,9 +1,9 @@
 {
-  "versionCode": 10123,
-  "versionName": "1.1.23",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.23/deepseek-1.1.23.apk",
-  "sha256": "bea81b012e92102a7bddedc659301e7d605ce3badc24e8abf3dff261db34e5e6",
+  "versionCode": 10124,
+  "versionName": "1.1.24",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.24/deepseek-1.1.24.apk",
+  "sha256": "ed72cb6ad2392fb87aa9ee38bfa1561c6434b599b788f2a7671362c585847882",
   "size": 14989915,
-  "notes": "1.1.23：\n· 撤回 1.1.22 的面板展开动画改动（它把键盘切面板变成了回弹），恢复 1.1.19 的时长逻辑\n· 抽屉顶部被状态栏截断：inset 收敛到一处 —— ModalDrawerSheet 的 windowInsets 改吃\n  safeDrawing(top+start)，删掉内部 Column 的重复 statusBarsPadding（原来上游一旦消费过 inset 就补成 0）\n· 抽屉底部自报数保留",
+  "notes": "1.1.24：\n· 键盘切面板不再回弹：平滑改做在透明度上（140ms 淡入），高度瞬时到位。\n  依据专利 CN106873876A/CN106909393B：切换期间容器总高度必须不变，面板高度不能另加曲线\n· 发送后自动收起键盘（WindowInsetsControllerCompat.hide(Type.ime())，官方推荐写法）\n· 编辑态遮罩改为逐条压暗：正在编辑的那条消息保持原亮度，不再被一起盖掉\n· 编辑态点消息行空白处退出编辑（气泡本身的手势优先，不误触）\n· 抽屉底部自报数保留",
   "force": false
 }
