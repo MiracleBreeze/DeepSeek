@@ -1,9 +1,9 @@
 {
-  "versionCode": 10136,
-  "versionName": "1.1.36",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.36/deepseek-1.1.36.apk",
-  "sha256": "272e2b4c019488baa7adb3b6ec9d033266a90a13061ab08988f7a6ac1185bd6c",
+  "versionCode": 10137,
+  "versionName": "1.1.37",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.37/deepseek-1.1.37.apk",
+  "sha256": "8be094e429b91a2eaa0f6ab1efc3864945d8f68241366e723ff2bbd3c53644e0",
   "size": 14989915,
-  "notes": "1.1.36：遮罩 / 键盘跟随 / 思考段间距 / 流式平滑\n· 抽屉遮罩终于生效：原来用 drawBehind 画，被内容自己的不透明底色整层盖住；\n  改为画在内容之上的浮层（位于抽屉面板之前），按打开进度 0→0.18 递增\n· 会话底部跟随抬升：弃用不生效的 imeVisible+scrollBy，改由 MessageList 内部\n  在键盘可见性变化时贴底（用户已在底部才跟随，翻历史不打断）\n· 思考过程段间距：空行额外加 8dp\n· 流式输出平滑：匀速揭示（欠账越多追得越快，基准 90 字/秒）+ 尾部 180ms 淡入，\n  参考 llm-typewriter / dsh-smooth-stream 的做法，不再是 token 一到就跳一下",
+  "notes": "1.1.37：流式按参考实现重写 + 遮罩/键盘真修\n· 流式揭示引擎改用 dsh-smooth-stream 的公式 v = 90 + backlog^1.25 × P，逐帧增量，\n  不再整段倾泻；单帧 dt 钳 32ms 防瞬移\n· 接通真实文本源：普通回复正文在 state.streaming 里，之前只喂 streamingText（只有 MCP 路径才有值），\n  等于平滑器一直拿空串 —— 这就是加了等于没加的原因\n· 尾部淡入改为逐字渐变（末尾 24 字由 0.30 升到 1.0），只改样式不改字形宽度，不跳动\n· 遮罩：深色 0.42 / 浅色 0.16，按打开进度递增（深色下原来的 0.18 几乎看不出）\n· 键盘跟随：改用 Compose WindowInsets.ime 直接读，替换原来那个拿不到翻转的监听",
   "force": false
 }
