@@ -1,9 +1,9 @@
 {
-  "versionCode": 10145,
-  "versionName": "1.1.45",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.45/deepseek-1.1.45.apk",
-  "sha256": "7cbe094ab352a1b56a4462b6e7ca13cc138a5dba874d431bc9065f21c8e2435b",
+  "versionCode": 10146,
+  "versionName": "1.1.46",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.46/deepseek-1.1.46.apk",
+  "sha256": "c479c465a0a0701b4a7ff7770ec231a0eae5f90a6cc8949bb312e989cdb9b252",
   "size": 15022683,
-  "notes": "1.1.45：修复注册后立刻登录报\"用户名或密码错误\"\n· 根因：客户端把 verifier 的十六进制字符串当作 HMAC 密钥，服务端用的是解码后的字节，\n  两边证明永远不一致 —— 账号建成功了，但随后的自动登录必然失败，再点一次就提示已有账号\n· 服务端单账号放宽：登录只校验密码证明，用户名只是显示名，输错也不影响\n· 注册遇到已有账号时自动切到登录页并带出服务器上的用户名",
+  "notes": "1.1.46：状态栏硬边 / 流式遮罩 / 底部抬升 / 键盘遮挡\n· 状态栏那圈白色硬边：applyWindowTheme 把 statusBarColor 刷成了不透明页面色，\n  这层是窗口级绘制、盖在 Compose 之上，抽屉遮罩到不了状态栏区域。改为透明，\n  底色由窗口 background 兜底，内容一帧画满（官方就是 edge-to-edge）\n· 流式改成真正的遮罩：文字底部 26dp 用 DstIn 渐变切出透明度，随增长平滑揭开；\n  速度降到基准 35 字/秒、封顶 120（之前 160 仍偏快）\n· 底部抬升改为检测列表视口变矮（键盘升起必然发生），不再依赖键盘布尔量\n· 设置类子页统一 imePadding，输入框不再被键盘遮挡",
   "force": false
 }
