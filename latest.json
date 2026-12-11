@@ -1,9 +1,9 @@
 {
-  "versionCode": 10144,
-  "versionName": "1.1.44",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.44/deepseek-1.1.44.apk",
-  "sha256": "a6aef6a64b8fd2e1f69030856de8d9caa0fb91f192f652aa2da6697702783df4",
+  "versionCode": 10145,
+  "versionName": "1.1.45",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.45/deepseek-1.1.45.apk",
+  "sha256": "7cbe094ab352a1b56a4462b6e7ca13cc138a5dba874d431bc9065f21c8e2435b",
   "size": 15022683,
-  "notes": "1.1.44：恢复完整账号管理页 + 平板两个交互修复\n· 1.1.43 把路由劫持了，原来的账号管理页（开放平台/余额/API Key/导入记录等）被顶掉；\n  现在恢复原页，多端同步作为其中一个区块并入\n· 平板抽屉拉出时冲过头再弹回：吸附弹簧由欠阻尼(0.9)改为临界阻尼(1.0)\n· 平板先点键盘再点「+」面板不出来：键盘占满时那条清 hold 分支会立刻把面板收回，\n  改为只在面板逻辑上关闭时才清，用户刚点开时不再误触发",
+  "notes": "1.1.45：修复注册后立刻登录报\"用户名或密码错误\"\n· 根因：客户端把 verifier 的十六进制字符串当作 HMAC 密钥，服务端用的是解码后的字节，\n  两边证明永远不一致 —— 账号建成功了，但随后的自动登录必然失败，再点一次就提示已有账号\n· 服务端单账号放宽：登录只校验密码证明，用户名只是显示名，输错也不影响\n· 注册遇到已有账号时自动切到登录页并带出服务器上的用户名",
   "force": false
 }
