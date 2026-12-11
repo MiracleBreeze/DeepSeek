@@ -1,9 +1,9 @@
 {
-  "versionCode": 10135,
-  "versionName": "1.1.35",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.35/deepseek-1.1.35.apk",
-  "sha256": "492b198d5c81fc28909bae790bcfadd233274755d9b91fd2805c589f613b99d4",
+  "versionCode": 10136,
+  "versionName": "1.1.36",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.36/deepseek-1.1.36.apk",
+  "sha256": "272e2b4c019488baa7adb3b6ec9d033266a90a13061ab08988f7a6ac1185bd6c",
   "size": 14989915,
-  "notes": "1.1.35：抽屉遮罩 + 清理调试行\n· 遮罩写反了：原来用 (1-progress)，抽屉全开时反而为 0，只有拖动过程中有暗色。\n  改为随打开进度递增 progress×0.18，打开后内容持续压暗（对比图实测官方两侧同为 15，\n  我们原来抽屉 15 / 内容 29，形成色差）\n· 去掉重复的那层遮罩（原来只在非 Compact 生效，手机上永远没有）\n· 删除抽屉底部那行临时自报数",
+  "notes": "1.1.36：遮罩 / 键盘跟随 / 思考段间距 / 流式平滑\n· 抽屉遮罩终于生效：原来用 drawBehind 画，被内容自己的不透明底色整层盖住；\n  改为画在内容之上的浮层（位于抽屉面板之前），按打开进度 0→0.18 递增\n· 会话底部跟随抬升：弃用不生效的 imeVisible+scrollBy，改由 MessageList 内部\n  在键盘可见性变化时贴底（用户已在底部才跟随，翻历史不打断）\n· 思考过程段间距：空行额外加 8dp\n· 流式输出平滑：匀速揭示（欠账越多追得越快，基准 90 字/秒）+ 尾部 180ms 淡入，\n  参考 llm-typewriter / dsh-smooth-stream 的做法，不再是 token 一到就跳一下",
   "force": false
 }
