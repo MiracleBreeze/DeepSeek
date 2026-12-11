@@ -1,9 +1,9 @@
 {
-  "versionCode": 10137,
-  "versionName": "1.1.37",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.37/deepseek-1.1.37.apk",
-  "sha256": "8be094e429b91a2eaa0f6ab1efc3864945d8f68241366e723ff2bbd3c53644e0",
+  "versionCode": 10138,
+  "versionName": "1.1.38",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.38/deepseek-1.1.38.apk",
+  "sha256": "360ebfa70c9a39f4011a9b1b5c069c9da9147f03ee711382def709befca480e8",
   "size": 14989915,
-  "notes": "1.1.37：流式按参考实现重写 + 遮罩/键盘真修\n· 流式揭示引擎改用 dsh-smooth-stream 的公式 v = 90 + backlog^1.25 × P，逐帧增量，\n  不再整段倾泻；单帧 dt 钳 32ms 防瞬移\n· 接通真实文本源：普通回复正文在 state.streaming 里，之前只喂 streamingText（只有 MCP 路径才有值），\n  等于平滑器一直拿空串 —— 这就是加了等于没加的原因\n· 尾部淡入改为逐字渐变（末尾 24 字由 0.30 升到 1.0），只改样式不改字形宽度，不跳动\n· 遮罩：深色 0.42 / 浅色 0.16，按打开进度递增（深色下原来的 0.18 几乎看不出）\n· 键盘跟随：改用 Compose WindowInsets.ime 直接读，替换原来那个拿不到翻转的监听",
+  "notes": "1.1.38：流式降速+节流；键盘跟随补真正贴底并加埋点\n· 揭示速度封顶 160 字/秒（原来 backlog 暴涨会推到几千字/秒 = 没限速）\n· 状态更新节流到 ~55ms 一次，减少每帧重排整段文本导致的跳闪\n· 键盘贴底：scrollToItem 后再 scrollBy 到底（前者只把该项顶到顶部，末尾项需这一步）\n· 新增 ime / scroll / scroll-after 三条事件上报，用于确认键盘高度与滚动位置实际值",
   "force": false
 }
