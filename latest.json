@@ -1,9 +1,9 @@
 {
-  "versionCode": 10139,
-  "versionName": "1.1.39",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.39/deepseek-1.1.39.apk",
-  "sha256": "130c2380a08d9752a401a83c20a5547c4d4a2b37c58715652c4b64f1dc1b51bd",
-  "size": 15006299,
-  "notes": "1.1.39：新增多端同步（自建服务端 + 端到端加密）\n· 入口：设置 → 多端同步，填同一个同步码即可跨设备同步\n· 同步内容：会话历史、预设、设置、MCP 配置、API 供应商与密钥\n· 端到端加密：同步码经 PBKDF2 派生 AES-256，本地加解密；服务端只存密文，\n  路径是同步码的 SHA-256，拿不到同步码既定位不到也解不开\n· 会话按 id 合并（updatedAt 新的胜出，两边独有的都保留，不删数据）\n· 上传带乐观锁，版本冲突会重下再合并，避免互相覆盖\n· 附：1.1.38 及之前的埋点仍在，键盘跟随与流式参数待真机反馈",
+  "versionCode": 10140,
+  "versionName": "1.1.40",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.40/deepseek-1.1.40.apk",
+  "sha256": "df62d83301f01252ea54c816765c9bf11b043facecfa8877b1236a25b7d7c91c",
+  "size": 15022683,
+  "notes": "1.1.40：多端同步改为标准单账号体系\n· 注册：首次创建账号（服务端只允许一个），一次性下发恢复码用于找回密码\n· 登录：挑战-响应，口令永不上网（服务端给 nonce，客户端用 PBKDF2 派生凭据做 HMAC 证明）\n· 忘记密码：用恢复码重置，重置后旧令牌全部失效\n· 支持修改密码、退出登录；令牌 30 天有效\n· 数据仍然端到端加密（AES-256-GCM），服务端只存密文；数据密钥用 Android Keystore 包裹保存在本机\n· 会话按 id 合并（updatedAt 新者胜），服务端保留最近 5 个版本防误覆盖",
   "force": false
 }
