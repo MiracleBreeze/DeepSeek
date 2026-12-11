@@ -1,9 +1,9 @@
 {
-  "versionCode": 10141,
-  "versionName": "1.1.41",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.41/deepseek-1.1.41.apk",
-  "sha256": "bc7d8019f99ab355fecf199c210d93a4eecfc919c6632bde072e13e03d966337",
+  "versionCode": 10142,
+  "versionName": "1.1.42",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.42/deepseek-1.1.42.apk",
+  "sha256": "d5b53fd9284a82793b06fe37fac9cc38c93ae56ddeee30ffd1b90f975275e4d0",
   "size": 15022683,
-  "notes": "1.1.41：同步简化 + 空数据保护\n· 去掉恢复码和找回密码（单人使用不需要）\n· 用户名、密码可随时修改：设置里填当前密码验证后即可改，留空表示不改；\n  数据按账号固定存储，改名不会丢数据；改密后其他设备需重新登录\n· 空数据保护（重点）：\n   - 先下载远端 → 合并 → 再上传，永远先拉后推\n   - 远端有数据但解不开（换了密码/账号）时**中止，不上传**，避免覆盖\n   - 合并结果比远端会话数还少时中止\n   - 两边都没有会话时不上传\n· 修复 salt 不一致：创建/改密时 salt 由客户端生成并上送，否则之后登录对不上",
+  "notes": "1.1.42：同步入口并入「账号管理」，去掉服务器地址栏\n· 不再单独新增「多端同步」菜单，改为从原有「账号管理」进入\n· 移除服务器地址输入，固定使用内置服务器\n· 功能与 1.1.41 一致：创建账号 / 登录 / 随时改用户名密码 / 立即同步，含空数据保护",
   "force": false
 }
