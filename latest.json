@@ -1,9 +1,9 @@
 {
-  "versionCode": 10142,
-  "versionName": "1.1.42",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.42/deepseek-1.1.42.apk",
-  "sha256": "d5b53fd9284a82793b06fe37fac9cc38c93ae56ddeee30ffd1b90f975275e4d0",
+  "versionCode": 10143,
+  "versionName": "1.1.43",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.43/deepseek-1.1.43.apk",
+  "sha256": "f42c32f22f0f2350bb964afd19267aacc2d3e6a1a6208c1e7754e9a9a51c397d",
   "size": 15022683,
-  "notes": "1.1.42：同步入口并入「账号管理」，去掉服务器地址栏\n· 不再单独新增「多端同步」菜单，改为从原有「账号管理」进入\n· 移除服务器地址输入，固定使用内置服务器\n· 功能与 1.1.41 一致：创建账号 / 登录 / 随时改用户名密码 / 立即同步，含空数据保护",
+  "notes": "1.1.43：账号管理页按项目既有规范重做\n· 恢复原有账号说明，多端同步并入同一页，不再单独占一栏\n· 输入框改用项目统一组件 DsTextField（与第三方接口页一致），不再自绘\n· 分组用 SubSectionLabel + SubCard/SubRow，与其它设置页保持一致的转场与间距",
   "force": false
 }
