@@ -1,9 +1,9 @@
 {
-  "versionCode": 10143,
-  "versionName": "1.1.43",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.43/deepseek-1.1.43.apk",
-  "sha256": "f42c32f22f0f2350bb964afd19267aacc2d3e6a1a6208c1e7754e9a9a51c397d",
+  "versionCode": 10144,
+  "versionName": "1.1.44",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.44/deepseek-1.1.44.apk",
+  "sha256": "a6aef6a64b8fd2e1f69030856de8d9caa0fb91f192f652aa2da6697702783df4",
   "size": 15022683,
-  "notes": "1.1.43：账号管理页按项目既有规范重做\n· 恢复原有账号说明，多端同步并入同一页，不再单独占一栏\n· 输入框改用项目统一组件 DsTextField（与第三方接口页一致），不再自绘\n· 分组用 SubSectionLabel + SubCard/SubRow，与其它设置页保持一致的转场与间距",
+  "notes": "1.1.44：恢复完整账号管理页 + 平板两个交互修复\n· 1.1.43 把路由劫持了，原来的账号管理页（开放平台/余额/API Key/导入记录等）被顶掉；\n  现在恢复原页，多端同步作为其中一个区块并入\n· 平板抽屉拉出时冲过头再弹回：吸附弹簧由欠阻尼(0.9)改为临界阻尼(1.0)\n· 平板先点键盘再点「+」面板不出来：键盘占满时那条清 hold 分支会立刻把面板收回，\n  改为只在面板逻辑上关闭时才清，用户刚点开时不再误触发",
   "force": false
 }
