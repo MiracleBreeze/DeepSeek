@@ -1,9 +1,9 @@
 {
-  "versionCode": 10138,
-  "versionName": "1.1.38",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.38/deepseek-1.1.38.apk",
-  "sha256": "360ebfa70c9a39f4011a9b1b5c069c9da9147f03ee711382def709befca480e8",
-  "size": 14989915,
-  "notes": "1.1.38：流式降速+节流；键盘跟随补真正贴底并加埋点\n· 揭示速度封顶 160 字/秒（原来 backlog 暴涨会推到几千字/秒 = 没限速）\n· 状态更新节流到 ~55ms 一次，减少每帧重排整段文本导致的跳闪\n· 键盘贴底：scrollToItem 后再 scrollBy 到底（前者只把该项顶到顶部，末尾项需这一步）\n· 新增 ime / scroll / scroll-after 三条事件上报，用于确认键盘高度与滚动位置实际值",
+  "versionCode": 10139,
+  "versionName": "1.1.39",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.39/deepseek-1.1.39.apk",
+  "sha256": "130c2380a08d9752a401a83c20a5547c4d4a2b37c58715652c4b64f1dc1b51bd",
+  "size": 15006299,
+  "notes": "1.1.39：新增多端同步（自建服务端 + 端到端加密）\n· 入口：设置 → 多端同步，填同一个同步码即可跨设备同步\n· 同步内容：会话历史、预设、设置、MCP 配置、API 供应商与密钥\n· 端到端加密：同步码经 PBKDF2 派生 AES-256，本地加解密；服务端只存密文，\n  路径是同步码的 SHA-256，拿不到同步码既定位不到也解不开\n· 会话按 id 合并（updatedAt 新的胜出，两边独有的都保留，不删数据）\n· 上传带乐观锁，版本冲突会重下再合并，避免互相覆盖\n· 附：1.1.38 及之前的埋点仍在，键盘跟随与流式参数待真机反馈",
   "force": false
 }
