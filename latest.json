@@ -1,9 +1,9 @@
 {
-  "versionCode": 10157,
-  "versionName": "1.1.57",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.57/deepseek-1.1.57.apk",
-  "sha256": "0613162793f8f137525503da453955f7f4d4b3d1699c7da1354a2419e8ff05fd",
+  "versionCode": 10158,
+  "versionName": "1.1.58",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.58/deepseek-1.1.58.apk",
+  "sha256": "e203ea1771f3056cdb33b9aa9b2fd3f5b5913cbe39f788634898ef52afa8a601",
   "size": 15039067,
-  "notes": "1.1.57：按压反馈与菜单动画按官方做法\n· 用户气泡：改用 detectTapGestures 的 onPress 自己管状态。\n  combinedClickable 的 interactionSource 在长按场景下 Release 会提前发出，\n  导致刚变暗就回弹（这是之前完全没反馈的原因）\n· AI 回复：整条回复都反馈（思考层除外）。alpha 作用在 body 上，\n  ThinkBlock 内部抵消回 1，所以思考区不变暗\n· 菜单动画沿用官方节奏（进入 spring scale 0.8->1 + alpha，用户菜单延迟 60ms）",
+  "notes": "1.1.58：按压反馈改缩放、淡入参数调整、离屏按需启用\n· AI 回复按压：alpha 0.82 在浅色背景几乎看不出，改成 scale 0.96（官方文档做法），\n  整条一起缩，思考层不再需要特殊处理\n· 淡入：时长 100->220ms、错峰 40->28ms，起手透明度从全擦掉改为留 35% 可见，\n  解决感知不明显和延迟感\n· 跳闪：离屏图层（Offscreen）改为只在确有未完成淡入时启用，\n  避免每帧重建文本大小的缓冲",
   "force": false
 }
