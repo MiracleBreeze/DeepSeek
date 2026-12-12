@@ -1,9 +1,9 @@
 {
-  "versionCode": 10150,
-  "versionName": "1.1.50",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.50/deepseek-1.1.50.apk",
-  "sha256": "e82e7205d0f8242e3b6c6feb3d24d8042c4077390bc185621b1c186cbf973161",
+  "versionCode": 10151,
+  "versionName": "1.1.51",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.51/deepseek-1.1.51.apk",
+  "sha256": "370c53453b9119d31001792c8abdc7a89c48711a5c02a5678e6fccb17c94a96e",
   "size": 15022683,
-  "notes": "1.1.50 beta：聊天页一批修复\n· 回前台不再跳到最新会话（原来会比较 updatedAt 并把当前会话顶掉）\n· 长按消息：按下渐暗(0.82)、松手恢复；用户与 AI 回复同一套 spring 反馈\n· 长按菜单：延迟 60ms 后弹出，scale+淡入，形成先暗后出的先后\n· 搜索/浏览卡片按片段原始顺序穿插在思考正文里，不再堆到末尾\n· 正文行距 30→28sp（按官方截图实测 77px 反推，之前方向弄反了）\n· 撤回上一版误加的「修改输入」灰带动画",
+  "notes": "1.1.51：聊天页排版与交互一批修复\n· 回前台不再跳到最新会话（原来按 updatedAt 比较会把当前会话顶掉）\n· 长按消息：按下渐暗、松手恢复；用户气泡与 AI 回复同一套 spring 反馈\n· 长按菜单延迟 60ms 后弹出，scale + 淡入，形成先暗后出的先后\n· 网页搜索卡片按片段原始顺序穿插在思考正文里，不再全堆到末尾\n· 排版按官方截图实测对齐：正文行距 28sp、段间距 14dp、标题上边距 32/20dp、列表缩进 16dp\n· 思考区展开/收起统一 200ms，箭头与高度同源\n· 思考正文按空行分段并加圆点，与官方观感一致\n· 搜索结果卡片行高与内边距对齐\n· 撤回上一版误加的「修改输入」灰带动画",
   "force": false
 }
