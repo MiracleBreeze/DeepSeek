@@ -1,9 +1,9 @@
 {
-  "versionCode": 10155,
-  "versionName": "1.1.55",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.55/deepseek-1.1.55.apk",
-  "sha256": "e127b3cf6953919e2ca2cc9d46e839cbd1185764f8a60249e10eaaf377e8e11c",
+  "versionCode": 10156,
+  "versionName": "1.1.56",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.56/deepseek-1.1.56.apk",
+  "sha256": "77b24c0f65feb1872a2e96d66a1258932760d284dab07ddfd0542a3b94041a27",
   "size": 15039067,
-  "notes": "1.1.55：修两个一直没修好的 bug + 字号回调\n· 流式淡入真正生效：drawWithContent 没有逐帧回调，之前画一帧就停。\n  现在加 withFrameNanos 驱动的帧计数器，淡入期间每帧重绘\n· 点键盘再点加号面板不显示：根因是 LaunchedEffect(imeVisible) 里\n  `if (imeVisible) attachOpen = false` 在键盘可见期间持续生效，\n  点加号后键盘收起动画未完成时把刚设的 true 又改回 false。\n  改成只在键盘高度**上升**那一刻触发一次\n· 标题 31->27sp（1.3 倍过头），去掉多加的下边距",
+  "notes": "1.1.56：流式淡入按成熟方案重写（draw-phase DstOut）\n· 之前全错：用 SpanStyle 改 alpha 会重建文本节点，用 drawText 重绘要重新测量。\n  两者都不是正确路径，所以怎么调都出不来效果\n· 现在照 Sebastiano Poggi《Fading in streamed text》的方案：\n  整段文本完整画出（不重建不重测），再用 BlendMode.DstOut 把未完成淡入的词\n  按 clearAlpha 擦掉一部分，每帧只递减这个数字\n· 参数：每词 100ms、错峰 40ms、fast-out-slow-in 曲线\n· 离屏图层（CompositingStrategy.Offscreen）保证 DstOut 只作用于文字本身\n· 段落间距 16->10dp、标题上边距 16->10dp",
   "force": false
 }
