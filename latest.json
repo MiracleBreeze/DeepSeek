@@ -1,9 +1,9 @@
 {
-  "versionCode": 10156,
-  "versionName": "1.1.56",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.56/deepseek-1.1.56.apk",
-  "sha256": "77b24c0f65feb1872a2e96d66a1258932760d284dab07ddfd0542a3b94041a27",
+  "versionCode": 10157,
+  "versionName": "1.1.57",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.57/deepseek-1.1.57.apk",
+  "sha256": "0613162793f8f137525503da453955f7f4d4b3d1699c7da1354a2419e8ff05fd",
   "size": 15039067,
-  "notes": "1.1.56：流式淡入按成熟方案重写（draw-phase DstOut）\n· 之前全错：用 SpanStyle 改 alpha 会重建文本节点，用 drawText 重绘要重新测量。\n  两者都不是正确路径，所以怎么调都出不来效果\n· 现在照 Sebastiano Poggi《Fading in streamed text》的方案：\n  整段文本完整画出（不重建不重测），再用 BlendMode.DstOut 把未完成淡入的词\n  按 clearAlpha 擦掉一部分，每帧只递减这个数字\n· 参数：每词 100ms、错峰 40ms、fast-out-slow-in 曲线\n· 离屏图层（CompositingStrategy.Offscreen）保证 DstOut 只作用于文字本身\n· 段落间距 16->10dp、标题上边距 16->10dp",
+  "notes": "1.1.57：按压反馈与菜单动画按官方做法\n· 用户气泡：改用 detectTapGestures 的 onPress 自己管状态。\n  combinedClickable 的 interactionSource 在长按场景下 Release 会提前发出，\n  导致刚变暗就回弹（这是之前完全没反馈的原因）\n· AI 回复：整条回复都反馈（思考层除外）。alpha 作用在 body 上，\n  ThinkBlock 内部抵消回 1，所以思考区不变暗\n· 菜单动画沿用官方节奏（进入 spring scale 0.8->1 + alpha，用户菜单延迟 60ms）",
   "force": false
 }
