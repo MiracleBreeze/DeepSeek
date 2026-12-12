@@ -1,9 +1,9 @@
 {
-  "versionCode": 10159,
-  "versionName": "1.1.59",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.59/deepseek-1.1.59.apk",
-  "sha256": "8ac88b791c64d1fa16090512c52c44d2af649f6f50094f3dea11d5671d09c006",
+  "versionCode": 10160,
+  "versionName": "1.1.60",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.60/deepseek-1.1.60.apk",
+  "sha256": "2e46488268caa5bb0f6fbc0d63704b7ee6cfdeb7a05f30526d91972507a8ad65",
   "size": 15039067,
-  "notes": "1.1.59：按压反馈保持到松手 + 菜单入场动画真正接上\n· 按压反馈：tryAwaitRelease 在长按触发时就返回，导致手还在屏幕上反馈就消失。\n  改用 awaitRelease，手指抬起才恢复\n· 反馈方式改回变暗（官方气泡没有缩放），强度 0.6，明显可见\n· 菜单动画：MenuEntrance 之前只定义没调用，所以菜单像直接出现。\n  现在用户菜单与 AI 菜单都接上：延迟 40ms + 180ms 淡入 + scale 0.90->1 + 上浮 8px",
+  "notes": "1.1.60：修按压卡死 + 夜间提亮 + 思考行距\n· 按压后恢复不回来：awaitRelease 在手势被取消（滑出边界/父级滚动抢事件）时不返回，\n  assistantPressed 永远停在 true。改用 tryAwaitRelease 并在 finally 里复位\n· 夜间模式按压反馈改为**提亮**（深底上压暗几乎看不出，官方夜间就是提亮）\n· 思考区行高 24->26sp（用户实测偏小）",
   "force": false
 }
