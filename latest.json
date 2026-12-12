@@ -1,9 +1,9 @@
 {
-  "versionCode": 10146,
-  "versionName": "1.1.46",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.46/deepseek-1.1.46.apk",
-  "sha256": "c479c465a0a0701b4a7ff7770ec231a0eae5f90a6cc8949bb312e989cdb9b252",
+  "versionCode": 10147,
+  "versionName": "1.1.47",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.47/deepseek-1.1.47.apk",
+  "sha256": "4e588df6987d5c46bafa752f761a051ac946ace1dc08a7fd238e21555537253b",
   "size": 15022683,
-  "notes": "1.1.46：状态栏硬边 / 流式遮罩 / 底部抬升 / 键盘遮挡\n· 状态栏那圈白色硬边：applyWindowTheme 把 statusBarColor 刷成了不透明页面色，\n  这层是窗口级绘制、盖在 Compose 之上，抽屉遮罩到不了状态栏区域。改为透明，\n  底色由窗口 background 兜底，内容一帧画满（官方就是 edge-to-edge）\n· 流式改成真正的遮罩：文字底部 26dp 用 DstIn 渐变切出透明度，随增长平滑揭开；\n  速度降到基准 35 字/秒、封顶 120（之前 160 仍偏快）\n· 底部抬升改为检测列表视口变矮（键盘升起必然发生），不再依赖键盘布尔量\n· 设置类子页统一 imePadding，输入框不再被键盘遮挡",
+  "notes": "1.1.47：撤掉黑遮罩与双重叠加，修状态栏下的阴影截断\n· 流式黑块：BlendMode.DstIn 遮罩在没有独立图层时会按窗口合成，看着就是一块黑；\n  而且它和 Markdown 的逐字透明度叠成了双重效果。遮罩已整段移除，\n  只保留末尾 12 字的阶梯透明度（0.55→1.0），克制、不跳、不变形\n· 抽屉阴影只到状态栏下：windowInsetsPadding 放在绘制之前，drawWithContent 的尺寸\n  被缩到状态栏以下，渐变带画不上去。现在外层保持整高，padding 下移到内层容器",
   "force": false
 }
