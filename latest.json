@@ -1,8 +1,8 @@
 {
-  "versionCode": 10147,
-  "versionName": "1.1.47",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.47/deepseek-1.1.47.apk",
-  "sha256": "4e588df6987d5c46bafa752f761a051ac946ace1dc08a7fd238e21555537253b",
+  "versionCode": 10150,
+  "versionName": "1.1.50",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.50/deepseek-1.1.50.apk",
+  "sha256": "e82e7205d0f8242e3b6c6feb3d24d8042c4077390bc185621b1c186cbf973161",
   "size": 15022683,
   "notes": "1.1.50 beta：聊天页一批修复\n· 回前台不再跳到最新会话（原来会比较 updatedAt 并把当前会话顶掉）\n· 长按消息：按下渐暗(0.82)、松手恢复；用户与 AI 回复同一套 spring 反馈\n· 长按菜单：延迟 60ms 后弹出，scale+淡入，形成先暗后出的先后\n· 搜索/浏览卡片按片段原始顺序穿插在思考正文里，不再堆到末尾\n· 正文行距 30→28sp（按官方截图实测 77px 反推，之前方向弄反了）\n· 撤回上一版误加的「修改输入」灰带动画",
   "force": false
