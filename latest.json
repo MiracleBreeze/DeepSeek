@@ -1,9 +1,9 @@
 {
-  "versionCode": 10158,
-  "versionName": "1.1.58",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.58/deepseek-1.1.58.apk",
-  "sha256": "e203ea1771f3056cdb33b9aa9b2fd3f5b5913cbe39f788634898ef52afa8a601",
+  "versionCode": 10159,
+  "versionName": "1.1.59",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.59/deepseek-1.1.59.apk",
+  "sha256": "8ac88b791c64d1fa16090512c52c44d2af649f6f50094f3dea11d5671d09c006",
   "size": 15039067,
-  "notes": "1.1.58：按压反馈改缩放、淡入参数调整、离屏按需启用\n· AI 回复按压：alpha 0.82 在浅色背景几乎看不出，改成 scale 0.96（官方文档做法），\n  整条一起缩，思考层不再需要特殊处理\n· 淡入：时长 100->220ms、错峰 40->28ms，起手透明度从全擦掉改为留 35% 可见，\n  解决感知不明显和延迟感\n· 跳闪：离屏图层（Offscreen）改为只在确有未完成淡入时启用，\n  避免每帧重建文本大小的缓冲",
+  "notes": "1.1.59：按压反馈保持到松手 + 菜单入场动画真正接上\n· 按压反馈：tryAwaitRelease 在长按触发时就返回，导致手还在屏幕上反馈就消失。\n  改用 awaitRelease，手指抬起才恢复\n· 反馈方式改回变暗（官方气泡没有缩放），强度 0.6，明显可见\n· 菜单动画：MenuEntrance 之前只定义没调用，所以菜单像直接出现。\n  现在用户菜单与 AI 菜单都接上：延迟 40ms + 180ms 淡入 + scale 0.90->1 + 上浮 8px",
   "force": false
 }
