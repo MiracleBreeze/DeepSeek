@@ -1,9 +1,9 @@
 {
-  "versionCode": 10154,
-  "versionName": "1.1.54",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.54/deepseek-1.1.54.apk",
-  "sha256": "e4a4bccbe0c1b3992abba8c0e71ae6063fa989a98aede2726abbfb3f1987da33",
-  "size": 15022683,
-  "notes": "1.1.54：字号与标题层级按真机对比修正\n· 正文 16->17sp：全局 density 被 DS_UI_SCALE(11/12) 缩小 8%，同样写 16sp 会小一档\n· 标题整体放大 1.3 倍：h1 31sp / h2 28 / h3 25 / h4 20（行高同步），\n  依据是同机截图对比，官方 App 渲染明显大于 web CSS 基准值\n· 标题下边距 +5dp（实测标题底到正文：官方 60px、我们 46px）\n· 流式尾部淡入此前没接上：tailAlpha 默认恒为 1f，Draw 重绘分支从未挂载，现已接上",
+  "versionCode": 10155,
+  "versionName": "1.1.55",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.55/deepseek-1.1.55.apk",
+  "sha256": "e127b3cf6953919e2ca2cc9d46e839cbd1185764f8a60249e10eaaf377e8e11c",
+  "size": 15039067,
+  "notes": "1.1.55：修两个一直没修好的 bug + 字号回调\n· 流式淡入真正生效：drawWithContent 没有逐帧回调，之前画一帧就停。\n  现在加 withFrameNanos 驱动的帧计数器，淡入期间每帧重绘\n· 点键盘再点加号面板不显示：根因是 LaunchedEffect(imeVisible) 里\n  `if (imeVisible) attachOpen = false` 在键盘可见期间持续生效，\n  点加号后键盘收起动画未完成时把刚设的 true 又改回 false。\n  改成只在键盘高度**上升**那一刻触发一次\n· 标题 31->27sp（1.3 倍过头），去掉多加的下边距",
   "force": false
 }
