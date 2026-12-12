@@ -1,9 +1,9 @@
 {
-  "versionCode": 10151,
-  "versionName": "1.1.51",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.51/deepseek-1.1.51.apk",
-  "sha256": "370c53453b9119d31001792c8abdc7a89c48711a5c02a5678e6fccb17c94a96e",
+  "versionCode": 10153,
+  "versionName": "1.1.53",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.53/deepseek-1.1.53.apk",
+  "sha256": "6dbe01646f948423cb5fd46b46fe51ca7894fd9bc2937854b637e29f9bdfb55d",
   "size": 15022683,
-  "notes": "1.1.51：聊天页排版与交互一批修复\n· 回前台不再跳到最新会话（原来按 updatedAt 比较会把当前会话顶掉）\n· 长按消息：按下渐暗、松手恢复；用户气泡与 AI 回复同一套 spring 反馈\n· 长按菜单延迟 60ms 后弹出，scale + 淡入，形成先暗后出的先后\n· 网页搜索卡片按片段原始顺序穿插在思考正文里，不再全堆到末尾\n· 排版按官方截图实测对齐：正文行距 28sp、段间距 14dp、标题上边距 32/20dp、列表缩进 16dp\n· 思考区展开/收起统一 200ms，箭头与高度同源\n· 思考正文按空行分段并加圆点，与官方观感一致\n· 搜索结果卡片行高与内边距对齐\n· 撤回上一版误加的「修改输入」灰带动画",
+  "notes": "1.1.53：排版按官方值重做 + 流式与附件面板对齐\n· 正文 16/28、思考 14/24、段距 16/12（官方 chat-demo 的 font-markdown 变量）\n· 标题 h1-h4 = 700 24/34、700 22/32、700 20/30、600 16/28；标题上边距 16（原来 32/20 是空得奇怪的主因）\n· 列表 padding-left 18\n· 流式：尾部 20 字符、240ms、cubic-bezier(.22,.9,.24,1)、0.12->0.72->1，\n  在 Draw 阶段重绘，不重建文本节点（这才是之前闪烁的根源）\n· 附件缩略图 88->81dp；删除按钮 19dp 深色底+白叉，内缩到图内\n· 提示胶囊固定 29dp 高；来源胶囊改白底+1dp 描边",
   "force": false
 }
