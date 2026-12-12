@@ -1,9 +1,9 @@
 {
-  "versionCode": 10153,
-  "versionName": "1.1.53",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.53/deepseek-1.1.53.apk",
-  "sha256": "6dbe01646f948423cb5fd46b46fe51ca7894fd9bc2937854b637e29f9bdfb55d",
+  "versionCode": 10154,
+  "versionName": "1.1.54",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.54/deepseek-1.1.54.apk",
+  "sha256": "e4a4bccbe0c1b3992abba8c0e71ae6063fa989a98aede2726abbfb3f1987da33",
   "size": 15022683,
-  "notes": "1.1.53：排版按官方值重做 + 流式与附件面板对齐\n· 正文 16/28、思考 14/24、段距 16/12（官方 chat-demo 的 font-markdown 变量）\n· 标题 h1-h4 = 700 24/34、700 22/32、700 20/30、600 16/28；标题上边距 16（原来 32/20 是空得奇怪的主因）\n· 列表 padding-left 18\n· 流式：尾部 20 字符、240ms、cubic-bezier(.22,.9,.24,1)、0.12->0.72->1，\n  在 Draw 阶段重绘，不重建文本节点（这才是之前闪烁的根源）\n· 附件缩略图 88->81dp；删除按钮 19dp 深色底+白叉，内缩到图内\n· 提示胶囊固定 29dp 高；来源胶囊改白底+1dp 描边",
+  "notes": "1.1.54：字号与标题层级按真机对比修正\n· 正文 16->17sp：全局 density 被 DS_UI_SCALE(11/12) 缩小 8%，同样写 16sp 会小一档\n· 标题整体放大 1.3 倍：h1 31sp / h2 28 / h3 25 / h4 20（行高同步），\n  依据是同机截图对比，官方 App 渲染明显大于 web CSS 基准值\n· 标题下边距 +5dp（实测标题底到正文：官方 60px、我们 46px）\n· 流式尾部淡入此前没接上：tailAlpha 默认恒为 1f，Draw 重绘分支从未挂载，现已接上",
   "force": false
 }
