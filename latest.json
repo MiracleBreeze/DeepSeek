@@ -1,9 +1,9 @@
 {
-  "versionCode": 10194,
-  "versionName": "1.1.94",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.94/deepseek-1.1.94.apk",
-  "sha256": "eeb3fdecb436643d0d0a3149ab4bc252c64aba0751405ce91a2f153cda55dde8",
-  "size": 15039067,
-  "notes": "1.1.94：流式揭示/淡入/滚动/排版全面修\n· 揭示速率改用 dsh-smooth-stream 公式 v=90+backlog^1.25×P：低负载从容、高积压平稳追赶，\n  绝不倾泻整段（之前封顶 6 字/帧 = 360 字/秒，太快）\n· 淡入 260->120ms、起手 0.4，跟得上揭示，不再整页出来还没淡入\n· 流式时用户上滑立即停止跟随（不等惯性停），不再被拽回底部\n· 正文段间距统一固定 8dp（之前随字号浮动导致忽大忽小）",
+  "versionCode": 10195,
+  "versionName": "1.1.95",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.95/deepseek-1.1.95.apk",
+  "sha256": "3fc420f04579f33a12ced5e0bbaa9b6765c98e36861798e6c67ce7d81f269765",
+  "size": 15055451,
+  "notes": "1.1.95：流式加「模糊到清晰」柔化（blur-to-clear）\n· 官方是淡入 + 柔化，不只淡入。拆成主层（已完成清晰）+ 柔化层（正在淡入的字带 blur）\n· 柔化层整层套 Modifier.blur，blur 半径随淡入进度减小（模糊→清晰），alpha 同步升\n· 文本结构不变，不重排不跳；用 1.7.5 自带的 Modifier.blur，不升级 Compose",
   "force": false
 }
