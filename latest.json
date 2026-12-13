@@ -1,9 +1,9 @@
 {
-  "versionCode": 10179,
-  "versionName": "1.1.79",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.79/deepseek-1.1.79.apk",
-  "sha256": "fd078c864bd83191a1c221aafc0c965aa2ac2742fe72a6fb868aa27bb8675d5e",
+  "versionCode": 10180,
+  "versionName": "1.1.80",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.80/deepseek-1.1.80.apk",
+  "sha256": "e0bb686e9e77c7dc46b450f136b8adfc15809ba6d61c7e5bd28a4f1481224d56",
   "size": 15039067,
-  "notes": "1.1.79：选区把手水滴比例 + 位置\n· 圆头加大、尖端缩短，不显扁\n· 方向不变（尖端朝上），整体下移让尖端对准每行文字底部\n· 面板图标 22dp / 文字 13sp，间距 2dp；卡片 168dp",
+  "notes": "1.1.80：更新下载走镜像 + 已下载直接安装\n· APK 下载改走 gh-proxy / ghfast 镜像优先、原地址兜底，国内网络更快\n· 检查更新时先看本地缓存：上次下载完但安装被中断的，直接给「安装」，不再重下\n· 缓存包会做 SHA256 校验，损坏的自动丢弃重下",
   "force": false
 }
