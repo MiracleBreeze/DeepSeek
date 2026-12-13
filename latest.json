@@ -1,9 +1,9 @@
 {
-  "versionCode": 10189,
-  "versionName": "1.1.89",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.89/deepseek-1.1.89.apk",
-  "sha256": "c3c3216e5f899230dd1eb15fe55dff6a8b007ae43d65d584af20b3f7ab99946c",
+  "versionCode": 10190,
+  "versionName": "1.1.90",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.90/deepseek-1.1.90.apk",
+  "sha256": "a5f12959d9dd2e5ffe25d0fae43b0fca56cfdc9a1a232eaf587a58087646858f",
   "size": 15039067,
-  "notes": "1.1.89：修双选区 + 面板颜色/居中 + 深色选中色\n· 选中一段后还能再选另一段：之前既进 SelectionContainer 又设 selectedBlock，两套选区叠加。\n  现在只用 selectedBlock 一套；已选中时长按别处先取消原选中再选新的\n· 选中态不触发按压反馈\n· 面板颜色改 menuBg（深色下更亮，不再太深）、按钮 SpaceEvenly 居中\n· 深色模式选中色改深蓝 #3A5BA8（之前浅蓝太浅）",
+  "notes": "1.1.90：更新下载并发测速选最快镜像\n· 实测镜像速度波动很大（同一镜像不同时刻 0.1~1.4MB/s），写死顺序不可靠\n· 改成下载前并发测速所有镜像（各下 512KB），选最快的下全量\n· 镜像池扩充：gh-proxy / ghfast / gh.llkk.cc / ghproxy.vip / moeyy",
   "force": false
 }
