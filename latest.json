@@ -1,9 +1,9 @@
 {
-  "versionCode": 10201,
-  "versionName": "1.2.1",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.2.1/deepseek-1.2.1.apk",
-  "sha256": "6bc1a9747ad0111460c1fd62026b31df5111d5bae42e30c24ac715ca9704b9f2",
+  "versionCode": 10202,
+  "versionName": "1.2.2",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.2.2/deepseek-1.2.2.apk",
+  "sha256": "0210c8d4f1e396dbd94b334438533e0bf0030a9bc3805c6d66596843e9339f3e",
   "size": 16783801,
-  "notes": "1.2.1：揭示速率线性化（修输出过快/忽快忽慢）\n· 之前用 backlog^1.25×6：backlog 500 时约 14000 字/秒，等于瞬间追平\n· 改成「backlog 在 1.5 秒内排空」并夹在 30..200 字/秒，匀速浮现\n· 1.2.0 的流式增量渲染 + 行距系统性修复一并生效",
+  "notes": "1.2.2：修有引用时段落间距丢失\n· citationGroups 把正文切成多个 MarkdownText 时 trimStart 去掉了空行、块间又没补间距，\n  导致有引用的回答段落间距忽大忽小。现在块间补统一 8dp。\n· 1.2.0/1.2.1 的流式增量渲染、行距修复、揭示速率一并生效",
   "force": false
 }
