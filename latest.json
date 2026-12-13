@@ -1,9 +1,9 @@
 {
-  "versionCode": 10168,
-  "versionName": "1.1.68",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.68/deepseek-1.1.68.apk",
-  "sha256": "17e734f36f62691900e6af2bcddd4ccc65e6ea752097f47e7c368c1b2c5283bd",
+  "versionCode": 10169,
+  "versionName": "1.1.69",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.69/deepseek-1.1.69.apk",
+  "sha256": "2db43be6927e25c99d8f7db9f0d2c8e1a49416d4c23d23be73c1a1d70282cef9",
   "size": 15039067,
-  "notes": "1.1.68：逐词淡入 + 不跳（AnnotatedString SpanStyle 方案）\n· 之前两难：逐行拆多个 Text 会重排跳动；单个 Text 又丢失逐行淡入\n· 现在用官方 Text styling 的做法：整段一个 AnnotatedString，\n  按词给 SpanStyle(color.copy(alpha))。文本结构不变、只改颜色透明度，\n  不触发重新测量/换行 → 既逐词淡入又不跳",
+  "notes": "1.1.69：逐字符淡入（更顺滑）+ 正文段距归零\n· 之前按词淡入，一个词的字符同时从 0.15 起跳，换行时整块出现显得硬。\n  改成逐字符：每个字符独立错峰 18ms、淡入 260ms，从 0.05 升到 1，逐字浮现\n· 正文段距 2->0dp（完全靠行高呼吸）",
   "force": false
 }
