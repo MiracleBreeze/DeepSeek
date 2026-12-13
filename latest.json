@@ -1,9 +1,9 @@
 {
-  "versionCode": 10204,
-  "versionName": "1.2.4",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.2.4/deepseek-1.2.4.apk",
-  "sha256": "37a6fb98929134349c6fa0470877f8635e3f38e56a8b61b15eaf9b715a9f4cd7",
+  "versionCode": 10205,
+  "versionName": "1.2.5",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.2.5/deepseek-1.2.5.apk",
+  "sha256": "9354d0d7c46746c2b65169b637296d73b81fb4fc9cf337dfbf2f44567bfde201",
   "size": 16783801,
-  "notes": "1.2.4：连续空行合并 + 引用块间距统一 + 诊断误报修复\n· 实测截图：连续行行距 77px(28dp) 是均匀正确的；参差来自块间距。\n· 连续空行只渲染一个 8dp（模型常吐 5~10 个空行，实测累积出 685px/249dp 空洞）\n· 引用块 padding 4->8dp，与段落间距一致\n· CrashProbe：息屏时不再误报 ANR；slow 阈值 800->3000ms（打字间隔不算卡顿）",
+  "notes": "1.2.5：流式滚动改轻量 scrollBy（修每帧 scrollToItem 卡顿）\n· streamingLength 之前是 LaunchedEffect 的 key，每来一个 chunk 就 scrollToItem(total)，\n  scrollToItem 会重新测量/定位 item，流式时每帧一次 → 卡顿和跳动\n· 拆开：total 变化才 scrollToItem；流式增长只 scrollBy 贴底（轻量）",
   "force": false
 }
