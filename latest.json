@@ -1,9 +1,9 @@
 {
-  "versionCode": 10199,
-  "versionName": "1.1.99",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.99/deepseek-1.1.99.apk",
-  "sha256": "86705056645d97e0a0b5e2654c3f2f53dbbef1e6dbfae9393fd9321fc94a2cbd",
+  "versionCode": 10200,
+  "versionName": "1.2.0",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.2.0/deepseek-1.2.0.apk",
+  "sha256": "5537b9042f5dbd356d2786d210aff9126521a03b0d5547d12aede3aa11ab34a8",
   "size": 16783801,
-  "notes": "1.1.99：思考区字号 + 列表空心点\n· 思考区字号 14->15sp、行高 25->26sp\n· 思考区列表项（有序/无序）改用空心圆点 ◦，和开头实心点区分\n· 正文列表保持原样（实心 • / 数字）",
+  "notes": "1.2.0：流式增量渲染 + 行距系统性修复\n· 流式：改成「已完成块冻结缓存 + 只有尾块重解析」（所有成熟流式 Markdown 库的共同做法），\n  之前每帧全量解析整段，导致输出跟不上、块边界跳变、大块空白\n· 空行改成 Spacer(8dp)：之前 Text(\" \") 继承 28sp 行高，heightIn 只是下限，\n  空行实际占满一整行 → 连续空行累积成大块空白\n· 删除 heightIn(min=lineHeight.value.dp)：sp 当 dp 用，fontScale≠1 时行高被强行撑大\n· Markdown 正文 includeFontPadding=false：行高严格等于 lineHeight，\n  混排符号 fallback 字体不再撑高个别行\n· 思考区整段一个 MarkdownText（之前按行切+每条16dp，条目多时累积大空白）\n· 标题上方间距 10->8dp 与段落统一",
   "force": false
 }
