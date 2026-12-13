@@ -1,9 +1,9 @@
 {
-  "versionCode": 10196,
-  "versionName": "1.1.96",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.96/deepseek-1.1.96.apk",
-  "sha256": "fa702bcf77a4095d45153e46f00abcc47f7d9372fbde00734c090251faeae488",
+  "versionCode": 10197,
+  "versionName": "1.1.97",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.97/deepseek-1.1.97.apk",
+  "sha256": "b8df3e10d3b8c936a61b60c0c9f5a73e4a587578130b4d52608698f1b9f2c405",
   "size": 16783801,
-  "notes": "1.1.96：Compose 升级 1.7.5 -> 1.11.4（对齐官方 App 同期版本）\n· BOM 2024.10.01 -> 2026.06.01（Compose 1.11.4 + Material3 1.4.0）\n· 官方 App 2.1.6 发布于 2026-06，同期稳定版正是 1.11.x，按此对齐\n· Kotlin/AGP/compileSdk 均不动（1.11.4 只要求 compileSdk>=35、AGP>=8.6）\n· 零代码改动即编译通过，文字渲染/性能改进；请回归流式、选择、滚动、输入框等",
+  "notes": "1.1.97：修下载卡住不重试 + 断点续传\n· 下载卡住不自动重试：之前单次请求无整体超时，卡在 IO 读取会无限挂起。\n  加 callTimeout 25s，卡住就抛异常换镜像/重试（3 轮）\n· 断点续传：失败不再删已下载文件，用 Range 头续传，下次接着下\n· 后台继续：用 job 是否存活判断（不只看状态），job 死了再进来自动重启下载",
   "force": false
 }
