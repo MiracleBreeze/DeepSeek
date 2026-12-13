@@ -1,9 +1,9 @@
 {
-  "versionCode": 10183,
-  "versionName": "1.1.83",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.83/deepseek-1.1.83.apk",
-  "sha256": "8e1ceff168241f1a26f8391a87043dbc042779d09a627360877a042ee393f105",
+  "versionCode": 10184,
+  "versionName": "1.1.84",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.84/deepseek-1.1.84.apk",
+  "sha256": "88d7d2783e961aad790d9f17a68c6b118308c767b69d463975d662fb11b5e5b7",
   "size": 15039067,
-  "notes": "1.1.83：修滑动收起时键盘上跳、面板停顿\n· 键盘上跳：滑动收起键盘时 imeVisible 变化会触发贴底滚动，导致列表往上跳。\n  滑动收起期间屏蔽自动贴底（suppressAutoScroll）\n· 面板停顿：之前面板内容先淡出、高度等 600ms 才收。滑动收起时立即整体收起（instantClosePanel）",
+  "notes": "1.1.84：启动自动检查更新诊断 + 镜像优先\n· 更新地址改成镜像优先（raw.githubusercontent 国内直连实测 8s 超时，放第一位白等）\n· 启动检查加诊断日志，确认到底走没走、成功没成功\n· 滑动收起键盘上跳/面板停顿修复（1.1.83）",
   "force": false
 }
