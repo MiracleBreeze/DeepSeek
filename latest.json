@@ -1,9 +1,9 @@
 {
-  "versionCode": 10162,
-  "versionName": "1.1.62",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.62/deepseek-1.1.62.apk",
-  "sha256": "7d2061e0b34a6519366876571c2f213dd36b465446c83b97153bbc62f3aeee11",
+  "versionCode": 10163,
+  "versionName": "1.1.63",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.63/deepseek-1.1.63.apk",
+  "sha256": "1a46d3ce2483e3cdc297ce1559d5894b09437efea242d20b607c6d86037a6f87",
   "size": 15039067,
-  "notes": "1.1.62：按压反馈明暗判断改用主题标志\n· 上一版用颜色亮度反推明暗，在你的主题下判错了（浅色被判成深色，所以变亮）。\n  现在由 DsgoogTheme 直接提供 LocalDsDarkTheme，用户气泡与 AI 回复都用它\n· 浅色：压暗到 0.6；深色：叠加 8% 白色提亮",
+  "notes": "1.1.63：按压反馈改用叠加层 + 思考区段距字号\n· 按压变亮的真正原因：之前用 alpha 让内容整体变透明，浅色下浅蓝气泡透出白底，\n  看起来反而变亮。改用叠加半透明层：浅色叠黑、深色叠白，不再透底\n· 思考区段间距 12->16dp（怕分开/不能顺着这两行太挤）\n· 思考区字号 14->15sp，行高 26->27sp",
   "force": false
 }
