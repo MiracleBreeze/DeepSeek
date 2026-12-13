@@ -1,9 +1,9 @@
 {
-  "versionCode": 10173,
-  "versionName": "1.1.73",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.73/deepseek-1.1.73.apk",
-  "sha256": "3dee0d6861149e1d65a14c39db1f1a1a1c3bab2081f386dd3aced466cbd39f8c",
+  "versionCode": 10174,
+  "versionName": "1.1.74",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.74/deepseek-1.1.74.apk",
+  "sha256": "da2a606dc75cbc28773ed3b5b2c93fcfbc74274f8ee2f70c932cbf273258a028",
   "size": 15039067,
-  "notes": "1.1.73：选区把手改墨滴 + 复制面板缩小 + 选中色改浅蓝\n· 选区把手之前是纯圆，改成官方墨滴形（上圆下尖的水滴）\n· 复制/全选/分享面板：宽 232->180dp、内边距收紧、图标 20->18dp，浮在选中段上方\n· 选中色块之前偏紫偏深（brandPrimary 0.24），改成浅而中性的蓝 #B4D0FE",
+  "notes": "1.1.74：选区把手改成完整水滴（修复断成两截）\n· 之前用圆+三角拼接，中间断开。改成贝塞尔曲线一笔画成完整水滴，尖端朝上、圆头朝下\n· 复制面板宽 232->180dp、内边距收紧、图标 20->18dp\n· 选中色改浅蓝 #B4D0FE（之前偏紫偏深）",
   "force": false
 }
