@@ -1,9 +1,9 @@
 {
-  "versionCode": 10167,
-  "versionName": "1.1.67",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.67/deepseek-1.1.67.apk",
-  "sha256": "c11db95ec9929cee0251172930415187f5c4d1cd1609a46f4a8af8aaa21c8f7c",
+  "versionCode": 10168,
+  "versionName": "1.1.68",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.68/deepseek-1.1.68.apk",
+  "sha256": "17e734f36f62691900e6af2bcddd4ccc65e6ea752097f47e7c368c1b2c5283bd",
   "size": 15039067,
-  "notes": "1.1.67：流式改单 Text 渲染消除跳动 + 段距字号微调\n· 流式跳动根源：ProseLines 逐行拆成多个 Text，每来一个 chunk 都重新 split、\n  行数变化导致整个 Column 重排。流式期间改用单个 Text 渲染，布局只随文本线性增长\n· 正文段距 4->2dp\n· 思考字号 15->14sp，行高 27->25sp",
+  "notes": "1.1.68：逐词淡入 + 不跳（AnnotatedString SpanStyle 方案）\n· 之前两难：逐行拆多个 Text 会重排跳动；单个 Text 又丢失逐行淡入\n· 现在用官方 Text styling 的做法：整段一个 AnnotatedString，\n  按词给 SpanStyle(color.copy(alpha))。文本结构不变、只改颜色透明度，\n  不触发重新测量/换行 → 既逐词淡入又不跳",
   "force": false
 }
