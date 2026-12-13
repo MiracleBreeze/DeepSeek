@@ -1,9 +1,9 @@
 {
-  "versionCode": 10165,
-  "versionName": "1.1.65",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.65/deepseek-1.1.65.apk",
-  "sha256": "e909182a9037a2e87c0d20558d02558dd2bc94126f94a30921f46d34a396719b",
+  "versionCode": 10166,
+  "versionName": "1.1.66",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.66/deepseek-1.1.66.apk",
+  "sha256": "af6d494b9daeb20d4fb671e6d05f98a3f015543b122690e795332db9b7e2c61e",
   "size": 15039067,
-  "notes": "1.1.65：修正段间距真正控制点\n· 之前一直在改 paragraphGap，但它只作用于空行高度，不是段落间距\n· 正文段距真正控制点：MarkdownText 里 block 之间的 Spacer，8->4dp\n· 思考区段距真正控制点：每个 para 的 padding(top)，10->16dp",
+  "notes": "1.1.66：思考区按单换行切段，段间距才真正生效\n· 上一版思考区仍按空行切段，但模型条目之间常用单换行，\n  导致多条挤在同一段里、padding 段间距失效\n· 改为按单换行切，每条独立成段，16dp 段间距生效",
   "force": false
 }
