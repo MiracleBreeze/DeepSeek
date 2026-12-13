@@ -1,9 +1,9 @@
 {
-  "versionCode": 10178,
-  "versionName": "1.1.78",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.78/deepseek-1.1.78.apk",
-  "sha256": "521f23a8c20e7f0687aa556e5e55c9a2e0bb83da7d9927237cea0abfa3d0f090",
+  "versionCode": 10179,
+  "versionName": "1.1.79",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.79/deepseek-1.1.79.apk",
+  "sha256": "fd078c864bd83191a1c221aafc0c965aa2ac2742fe72a6fb868aa27bb8675d5e",
   "size": 15039067,
-  "notes": "1.1.78：选中态点别处不反馈 + 修滑动收起面板\n· 选中文字状态下点其他部分：只取消选中，不再出现按压反馈\n· 滑动收起面板/键盘之前没生效：LaunchedEffect 闭包捕获了旧值，\n  改用 rememberUpdatedState 读最新状态",
+  "notes": "1.1.79：选区把手水滴比例 + 位置\n· 圆头加大、尖端缩短，不显扁\n· 方向不变（尖端朝上），整体下移让尖端对准每行文字底部\n· 面板图标 22dp / 文字 13sp，间距 2dp；卡片 168dp",
   "force": false
 }
