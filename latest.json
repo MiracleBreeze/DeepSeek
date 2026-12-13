@@ -1,9 +1,9 @@
 {
-  "versionCode": 10195,
-  "versionName": "1.1.95",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.95/deepseek-1.1.95.apk",
-  "sha256": "3fc420f04579f33a12ced5e0bbaa9b6765c98e36861798e6c67ce7d81f269765",
-  "size": 15055451,
-  "notes": "1.1.95：流式加「模糊到清晰」柔化（blur-to-clear）\n· 官方是淡入 + 柔化，不只淡入。拆成主层（已完成清晰）+ 柔化层（正在淡入的字带 blur）\n· 柔化层整层套 Modifier.blur，blur 半径随淡入进度减小（模糊→清晰），alpha 同步升\n· 文本结构不变，不重排不跳；用 1.7.5 自带的 Modifier.blur，不升级 Compose",
+  "versionCode": 10196,
+  "versionName": "1.1.96",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.96/deepseek-1.1.96.apk",
+  "sha256": "fa702bcf77a4095d45153e46f00abcc47f7d9372fbde00734c090251faeae488",
+  "size": 16783801,
+  "notes": "1.1.96：Compose 升级 1.7.5 -> 1.11.4（对齐官方 App 同期版本）\n· BOM 2024.10.01 -> 2026.06.01（Compose 1.11.4 + Material3 1.4.0）\n· 官方 App 2.1.6 发布于 2026-06，同期稳定版正是 1.11.x，按此对齐\n· Kotlin/AGP/compileSdk 均不动（1.11.4 只要求 compileSdk>=35、AGP>=8.6）\n· 零代码改动即编译通过，文字渲染/性能改进；请回归流式、选择、滚动、输入框等",
   "force": false
 }
