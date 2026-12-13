@@ -1,9 +1,9 @@
 {
-  "versionCode": 10192,
-  "versionName": "1.1.92",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.92/deepseek-1.1.92.apk",
-  "sha256": "8b0274ce5a9222eedd6ee1796fefbacb8da430912699023f947f4d9c4fd5712c",
+  "versionCode": 10193,
+  "versionName": "1.1.93",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.93/deepseek-1.1.93.apk",
+  "sha256": "ea68a7d30bad2e977941f2774e9dca1214f2537c11c6a3bc058a09e9d8acbbd4",
   "size": 15039067,
-  "notes": "1.1.92：选中态长按不弹菜单 + 面板按钮均分 + 顶部不挤\n· 已选中时长按别处：直接改选新长按的那一段，不再弹 8 项菜单\n· 面板三个按钮等宽（weight 1f）各自居中，分布均匀\n· 面板顶部 padding 加大（9dp），图标不贴上边缘",
+  "notes": "1.1.93：切会话清附件 + 预览图顶部留白 + 提示胶囊改透明描边\n· 切会话时清空待发送附件（之前 applyRestorePayload 没重置 attachments，图片/文件残留到别的会话）\n· 附件预览行顶部加 6dp，图片不贴输入卡上边缘\n· 「这是什么」等提示胶囊改成无底色 + 圆角矩形 + 灰色描边（和亮度自适应）",
   "force": false
 }
