@@ -1,9 +1,9 @@
 {
-  "versionCode": 10185,
-  "versionName": "1.1.85",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.85/deepseek-1.1.85.apk",
-  "sha256": "3d0ec9b06cc901047b16e193ce17bf40102c594bff976b3fc6c3767f351f3e82",
+  "versionCode": 10186,
+  "versionName": "1.1.86",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.86/deepseek-1.1.86.apk",
+  "sha256": "3792fd19160a6acaa83bcb9d053246b8869879b9eb10e37b383f2a854f82489b",
   "size": 15039067,
-  "notes": "1.1.85：修键盘收起时列表闪跳（找对方向了）\n· 根因：键盘收起时视口变大，内容本不该动；但代码在 imeVisible 变化时无条件\n  scrollToItem 强制贴底，把内容拽到底 → 闪跳\n· 改成区分升起/收起：只在键盘**升起**时贴底，收起时不贴底\n· 滑动收起期间屏蔽自动贴底（suppressAutoScroll）+ 面板立即收起",
+  "notes": "1.1.86：修滑动收起键盘时输入框闪跳\n· 根因：滑动收起时同时调了 clearFocus + hide，clearFocus 让输入框失焦、\n  触发重绘/高度变化，和 IME 收起动画叠加 → 输入框闪跳\n· 改成只 hide 键盘，不 clearFocus\n· 键盘收起时列表不贴底（1.1.85）",
   "force": false
 }
