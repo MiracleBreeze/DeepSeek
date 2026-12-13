@@ -1,9 +1,9 @@
 {
-  "versionCode": 10164,
-  "versionName": "1.1.64",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.64/deepseek-1.1.64.apk",
-  "sha256": "4020a29cc5f419156b387756244b7359cfa384000515a6047033669b7b30fb20",
+  "versionCode": 10165,
+  "versionName": "1.1.65",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.65/deepseek-1.1.65.apk",
+  "sha256": "e909182a9037a2e87c0d20558d02558dd2bc94126f94a30921f46d34a396719b",
   "size": 15039067,
-  "notes": "1.1.64：修跳闪 + 强化流式淡入 + 正文段距\n· 跳闪主因：离屏图层在 Offscreen/Auto 之间每帧来回切，反复重建纹理。\n  现在流式期间固定 Offscreen，结束整体摘掉\n· 流式淡入：每词 220->320ms、错峰 28->55ms，起手透明度留 15%，\n  每个词都真正走完淡入，输出快时也看得出逐词浮现\n· 正文段间距 10->6dp",
+  "notes": "1.1.65：修正段间距真正控制点\n· 之前一直在改 paragraphGap，但它只作用于空行高度，不是段落间距\n· 正文段距真正控制点：MarkdownText 里 block 之间的 Spacer，8->4dp\n· 思考区段距真正控制点：每个 para 的 padding(top)，10->16dp",
   "force": false
 }
