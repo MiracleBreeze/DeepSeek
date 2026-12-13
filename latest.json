@@ -1,9 +1,9 @@
 {
-  "versionCode": 10184,
-  "versionName": "1.1.84",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.84/deepseek-1.1.84.apk",
-  "sha256": "88d7d2783e961aad790d9f17a68c6b118308c767b69d463975d662fb11b5e5b7",
+  "versionCode": 10185,
+  "versionName": "1.1.85",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.85/deepseek-1.1.85.apk",
+  "sha256": "3d0ec9b06cc901047b16e193ce17bf40102c594bff976b3fc6c3767f351f3e82",
   "size": 15039067,
-  "notes": "1.1.84：启动自动检查更新诊断 + 镜像优先\n· 更新地址改成镜像优先（raw.githubusercontent 国内直连实测 8s 超时，放第一位白等）\n· 启动检查加诊断日志，确认到底走没走、成功没成功\n· 滑动收起键盘上跳/面板停顿修复（1.1.83）",
+  "notes": "1.1.85：修键盘收起时列表闪跳（找对方向了）\n· 根因：键盘收起时视口变大，内容本不该动；但代码在 imeVisible 变化时无条件\n  scrollToItem 强制贴底，把内容拽到底 → 闪跳\n· 改成区分升起/收起：只在键盘**升起**时贴底，收起时不贴底\n· 滑动收起期间屏蔽自动贴底（suppressAutoScroll）+ 面板立即收起",
   "force": false
 }
