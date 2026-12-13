@@ -1,9 +1,9 @@
 {
-  "versionCode": 10198,
-  "versionName": "1.1.98",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.98/deepseek-1.1.98.apk",
-  "sha256": "a086b0be7168e28757815b938381c90693af0d51f57c8531339b3ee723f6a972",
+  "versionCode": 10199,
+  "versionName": "1.1.99",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.99/deepseek-1.1.99.apk",
+  "sha256": "86705056645d97e0a0b5e2654c3f2f53dbbef1e6dbfae9393fd9321fc94a2cbd",
   "size": 16783801,
-  "notes": "1.1.98：流式淡入改 Draw 阶段 + 行距统一 + 键盘滑动收起\n· 流式淡入追不上：之前每帧在 Composition 重建整段 AnnotatedString + 整段 Text 重组，太重。\n  改成 Draw 阶段只对未完成的字盖背景色（不重组），字从背景浮现\n· 带格式行（要点/粗体/公式）行距参差：加 LineHeightStyle 强制每行等高\n· 键盘弹起时滑动收起失效：改用 NestedScrollConnection 的 onPreScroll（贴底不可滚也能收到拖动）\n· 提示胶囊边框加深（浅色 #D5D5D5 / 深色 #5A5A5A）",
+  "notes": "1.1.99：思考区字号 + 列表空心点\n· 思考区字号 14->15sp、行高 25->26sp\n· 思考区列表项（有序/无序）改用空心圆点 ◦，和开头实心点区分\n· 正文列表保持原样（实心 • / 数字）",
   "force": false
 }
