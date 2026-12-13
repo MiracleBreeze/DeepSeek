@@ -1,9 +1,9 @@
 {
-  "versionCode": 10170,
-  "versionName": "1.1.70",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.70/deepseek-1.1.70.apk",
-  "sha256": "93b4e5a4228ac5b122350e38b812b4cd6bbc249d5d5d9a608ad34b4ab5afc5fd",
+  "versionCode": 10171,
+  "versionName": "1.1.71",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.71/deepseek-1.1.71.apk",
+  "sha256": "d285b1d795d928a6fd91d84b4385e6f780689e776af3d587e774d4e6d341f8fe",
   "size": 15039067,
-  "notes": "1.1.70：修按压反馈（文字区域也能触发）+ 匀速揭示 + 正文段距真凶\n· 长按只有空白处有反馈：文字每行的 pointerInput 消费了触摸，外层收不到。\n  现在行级手势把按下/长按上报给外层，文字上按也有反馈、也能弹菜单\n· 用户气泡按压：overlay 之前被不透明 Surface 盖住看不到，改叠加到气泡色上\n· AI 按压高亮：提到外层 Box（无水平 padding），铺满到屏幕左右边缘，颜色 0.10->0.06\n· 流式顿挫：token burst 到达，加匀速揭示节奏器（每帧按速率追赶，欠多追快）\n· 正文段距真凶：段落间空行占满整行 lineHeight，改为半行高",
+  "notes": "1.1.71：菜单阴影 + 按压全宽 + 选择文本立即框选\n· AI 菜单没阴影：shadowElevation 0->8dp\n· 用户菜单阴影弹出后才出现：MenuEntrance 的 graphicsLayer scale 会裁切阴影，\n  去掉 scale 只留 alpha+上移\n· AI 按压高亮有缝：列表 contentPadding 16dp 导致到不了屏幕边缘，\n  改用 drawBehind 向外各扩 16dp 画满\n· 选择文本：点击后立即把长按命中的那一段整段蓝色框选，不用再手动拖",
   "force": false
 }
