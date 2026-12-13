@@ -1,9 +1,9 @@
 {
-  "versionCode": 10174,
-  "versionName": "1.1.74",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.74/deepseek-1.1.74.apk",
-  "sha256": "da2a606dc75cbc28773ed3b5b2c93fcfbc74274f8ee2f70c932cbf273258a028",
+  "versionCode": 10175,
+  "versionName": "1.1.75",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.75/deepseek-1.1.75.apk",
+  "sha256": "a88c0d567b427b1722d6ac7b0da8a98e7dc689a3810c01ff79bcefb3aa929ac8",
   "size": 15039067,
-  "notes": "1.1.74：选区把手改成完整水滴（修复断成两截）\n· 之前用圆+三角拼接，中间断开。改成贝塞尔曲线一笔画成完整水滴，尖端朝上、圆头朝下\n· 复制面板宽 232->180dp、内边距收紧、图标 20->18dp\n· 选中色改浅蓝 #B4D0FE（之前偏紫偏深）",
+  "notes": "1.1.75：选区把手水滴比例修正\n· 之前尖端太长太细（2.1r），改成圆头饱满、尖端只伸出约 0.9r，像图钉/水滴\n· 尖端朝上、圆头朝下，与官方一致",
   "force": false
 }
