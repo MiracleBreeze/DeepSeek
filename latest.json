@@ -1,9 +1,9 @@
 {
-  "versionCode": 10163,
-  "versionName": "1.1.63",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.63/deepseek-1.1.63.apk",
-  "sha256": "1a46d3ce2483e3cdc297ce1559d5894b09437efea242d20b607c6d86037a6f87",
+  "versionCode": 10164,
+  "versionName": "1.1.64",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.64/deepseek-1.1.64.apk",
+  "sha256": "4020a29cc5f419156b387756244b7359cfa384000515a6047033669b7b30fb20",
   "size": 15039067,
-  "notes": "1.1.63：按压反馈改用叠加层 + 思考区段距字号\n· 按压变亮的真正原因：之前用 alpha 让内容整体变透明，浅色下浅蓝气泡透出白底，\n  看起来反而变亮。改用叠加半透明层：浅色叠黑、深色叠白，不再透底\n· 思考区段间距 12->16dp（怕分开/不能顺着这两行太挤）\n· 思考区字号 14->15sp，行高 26->27sp",
+  "notes": "1.1.64：修跳闪 + 强化流式淡入 + 正文段距\n· 跳闪主因：离屏图层在 Offscreen/Auto 之间每帧来回切，反复重建纹理。\n  现在流式期间固定 Offscreen，结束整体摘掉\n· 流式淡入：每词 220->320ms、错峰 28->55ms，起手透明度留 15%，\n  每个词都真正走完淡入，输出快时也看得出逐词浮现\n· 正文段间距 10->6dp",
   "force": false
 }
