@@ -1,9 +1,9 @@
 {
-  "versionCode": 10187,
-  "versionName": "1.1.87",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.87/deepseek-1.1.87.apk",
-  "sha256": "a560a64aaf464bfdada1be4c09f306817188bce1064385c85e534b1fef7ba200",
+  "versionCode": 10188,
+  "versionName": "1.1.88",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.88/deepseek-1.1.88.apk",
+  "sha256": "c70bc0d9f0fa56c47ee8070f8e0c75b7a4c1810950a962042a55c83249c2b57c",
   "size": 15039067,
-  "notes": "1.1.87：启动自动检查更新真正生效\n· 日志确认根因：被 24 小时节流挡住（lastAt 距今 19.8 小时 < 24h，直接 return）\n· 去掉 24 小时节流，改成每次进 APP 都检查（进程内标记防重复，重启 APP 重新查）\n· 检查到新版本自动弹更新横幅",
+  "notes": "1.1.88：复制面板放大 + 真实高度定位不挡文字\n· 面板整体放大：宽 176dp、图标 22dp、文字 13sp（高度靠减垂直 padding 保持）\n· 位置改用 onGloballyPositioned 拿真实测量高度，浮在选中段上方 14dp，彻底不压文字",
   "force": false
 }
