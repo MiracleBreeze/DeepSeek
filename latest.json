@@ -1,9 +1,9 @@
 {
-  "versionCode": 10193,
-  "versionName": "1.1.93",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.93/deepseek-1.1.93.apk",
-  "sha256": "ea68a7d30bad2e977941f2774e9dca1214f2537c11c6a3bc058a09e9d8acbbd4",
+  "versionCode": 10194,
+  "versionName": "1.1.94",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.94/deepseek-1.1.94.apk",
+  "sha256": "eeb3fdecb436643d0d0a3149ab4bc252c64aba0751405ce91a2f153cda55dde8",
   "size": 15039067,
-  "notes": "1.1.93：切会话清附件 + 预览图顶部留白 + 提示胶囊改透明描边\n· 切会话时清空待发送附件（之前 applyRestorePayload 没重置 attachments，图片/文件残留到别的会话）\n· 附件预览行顶部加 6dp，图片不贴输入卡上边缘\n· 「这是什么」等提示胶囊改成无底色 + 圆角矩形 + 灰色描边（和亮度自适应）",
+  "notes": "1.1.94：流式揭示/淡入/滚动/排版全面修\n· 揭示速率改用 dsh-smooth-stream 公式 v=90+backlog^1.25×P：低负载从容、高积压平稳追赶，\n  绝不倾泻整段（之前封顶 6 字/帧 = 360 字/秒，太快）\n· 淡入 260->120ms、起手 0.4，跟得上揭示，不再整页出来还没淡入\n· 流式时用户上滑立即停止跟随（不等惯性停），不再被拽回底部\n· 正文段间距统一固定 8dp（之前随字号浮动导致忽大忽小）",
   "force": false
 }
