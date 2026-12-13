@@ -1,9 +1,9 @@
 {
-  "versionCode": 10205,
-  "versionName": "1.2.5",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.2.5/deepseek-1.2.5.apk",
-  "sha256": "9354d0d7c46746c2b65169b637296d73b81fb4fc9cf337dfbf2f44567bfde201",
+  "versionCode": 10206,
+  "versionName": "1.2.6",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.2.6/deepseek-1.2.6.apk",
+  "sha256": "46a24363566fa727bd6dff19d7c9f094b4f7aa18f59e4c265c7d9204002decff",
   "size": 16783801,
-  "notes": "1.2.5：流式滚动改轻量 scrollBy（修每帧 scrollToItem 卡顿）\n· streamingLength 之前是 LaunchedEffect 的 key，每来一个 chunk 就 scrollToItem(total)，\n  scrollToItem 会重新测量/定位 item，流式时每帧一次 → 卡顿和跳动\n· 拆开：total 变化才 scrollToItem；流式增长只 scrollBy 贴底（轻量）",
+  "notes": "1.2.6：修选中态重复文本被同时高亮\n· 之前 isSelected 用 line==selectedBlock 判断，同一回答里若有两行文字完全相同，\n  选中时会同时出现两个蓝色高亮块。改成按行索引只高亮命中的那一行。",
   "force": false
 }
