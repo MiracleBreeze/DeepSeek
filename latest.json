@@ -1,9 +1,9 @@
 {
-  "versionCode": 10190,
-  "versionName": "1.1.90",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.90/deepseek-1.1.90.apk",
-  "sha256": "a5f12959d9dd2e5ffe25d0fae43b0fca56cfdc9a1a232eaf587a58087646858f",
+  "versionCode": 10191,
+  "versionName": "1.1.91",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.91/deepseek-1.1.91.apk",
+  "sha256": "fef66ac5732bea8ba640c613a7ec6654e6ae91929976a1f854ac7f8f389a6b46",
   "size": 15039067,
-  "notes": "1.1.90：更新下载并发测速选最快镜像\n· 实测镜像速度波动很大（同一镜像不同时刻 0.1~1.4MB/s），写死顺序不可靠\n· 改成下载前并发测速所有镜像（各下 512KB），选最快的下全量\n· 镜像池扩充：gh-proxy / ghfast / gh.llkk.cc / ghproxy.vip / moeyy",
+  "notes": "1.1.91：后台下载真正生效（再进来看到实时进度）\n· 根因：下载状态和协程都在弹窗的 remember 里，弹窗一关就取消协程、状态丢失，\n  所以后台继续实际没继续，再进来重新下\n· 改成全局单例 UpdateDownloader 持有下载状态和协程，不随弹窗销毁\n· 弹窗只观察单例：关闭后继续下，再进来看到实时进度；下载完再进来直接给「安装」",
   "force": false
 }
