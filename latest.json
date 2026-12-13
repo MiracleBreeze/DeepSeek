@@ -1,9 +1,9 @@
 {
-  "versionCode": 10202,
-  "versionName": "1.2.2",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.2.2/deepseek-1.2.2.apk",
-  "sha256": "0210c8d4f1e396dbd94b334438533e0bf0030a9bc3805c6d66596843e9339f3e",
+  "versionCode": 10204,
+  "versionName": "1.2.4",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.2.4/deepseek-1.2.4.apk",
+  "sha256": "37a6fb98929134349c6fa0470877f8635e3f38e56a8b61b15eaf9b715a9f4cd7",
   "size": 16783801,
-  "notes": "1.2.2：修有引用时段落间距丢失\n· citationGroups 把正文切成多个 MarkdownText 时 trimStart 去掉了空行、块间又没补间距，\n  导致有引用的回答段落间距忽大忽小。现在块间补统一 8dp。\n· 1.2.0/1.2.1 的流式增量渲染、行距修复、揭示速率一并生效",
+  "notes": "1.2.4：连续空行合并 + 引用块间距统一 + 诊断误报修复\n· 实测截图：连续行行距 77px(28dp) 是均匀正确的；参差来自块间距。\n· 连续空行只渲染一个 8dp（模型常吐 5~10 个空行，实测累积出 685px/249dp 空洞）\n· 引用块 padding 4->8dp，与段落间距一致\n· CrashProbe：息屏时不再误报 ANR；slow 阈值 800->3000ms（打字间隔不算卡顿）",
   "force": false
 }
