@@ -1,9 +1,9 @@
 {
-  "versionCode": 10169,
-  "versionName": "1.1.69",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.69/deepseek-1.1.69.apk",
-  "sha256": "2db43be6927e25c99d8f7db9f0d2c8e1a49416d4c23d23be73c1a1d70282cef9",
+  "versionCode": 10170,
+  "versionName": "1.1.70",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.70/deepseek-1.1.70.apk",
+  "sha256": "93b4e5a4228ac5b122350e38b812b4cd6bbc249d5d5d9a608ad34b4ab5afc5fd",
   "size": 15039067,
-  "notes": "1.1.69：逐字符淡入（更顺滑）+ 正文段距归零\n· 之前按词淡入，一个词的字符同时从 0.15 起跳，换行时整块出现显得硬。\n  改成逐字符：每个字符独立错峰 18ms、淡入 260ms，从 0.05 升到 1，逐字浮现\n· 正文段距 2->0dp（完全靠行高呼吸）",
+  "notes": "1.1.70：修按压反馈（文字区域也能触发）+ 匀速揭示 + 正文段距真凶\n· 长按只有空白处有反馈：文字每行的 pointerInput 消费了触摸，外层收不到。\n  现在行级手势把按下/长按上报给外层，文字上按也有反馈、也能弹菜单\n· 用户气泡按压：overlay 之前被不透明 Surface 盖住看不到，改叠加到气泡色上\n· AI 按压高亮：提到外层 Box（无水平 padding），铺满到屏幕左右边缘，颜色 0.10->0.06\n· 流式顿挫：token burst 到达，加匀速揭示节奏器（每帧按速率追赶，欠多追快）\n· 正文段距真凶：段落间空行占满整行 lineHeight，改为半行高",
   "force": false
 }
