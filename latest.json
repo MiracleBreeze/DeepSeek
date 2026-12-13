@@ -1,9 +1,9 @@
 {
-  "versionCode": 10181,
-  "versionName": "1.1.81",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.81/deepseek-1.1.81.apk",
-  "sha256": "574b221228ab12d1524788fc05de73c8bb6fee79f1393e131ad8ab28543f7634",
+  "versionCode": 10182,
+  "versionName": "1.1.82",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.82/deepseek-1.1.82.apk",
+  "sha256": "bf59c45735a3bcaa211529e49abe69998f6787c22a88599ac01ae79f39d2378d",
   "size": 15039067,
-  "notes": "1.1.81：修启动自动检查更新检测不到\n· 根因：之前先记时间戳再请求，网络失败也把时间戳写了，导致接下来 24 小时不再查。\n  改成只有成功才记时间，失败下次启动重试\n· 更新下载走镜像、已下载直接安装（1.1.80）",
+  "notes": "1.1.82：复制面板缩小+间隔加大+位置修正，把手改细长水滴\n· 面板整体缩小：宽 150dp、图标 18dp、文字 11sp，按钮间隔加大（SpaceBetween）\n· 面板高度估算修正（52dp），浮在选中文字上方 14dp，不再压住文字\n· 把手改细长水滴（尖端伸出 1.5r），不再是栗子形",
   "force": false
 }
