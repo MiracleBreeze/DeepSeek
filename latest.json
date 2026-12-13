@@ -1,9 +1,9 @@
 {
-  "versionCode": 10188,
-  "versionName": "1.1.88",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.88/deepseek-1.1.88.apk",
-  "sha256": "c70bc0d9f0fa56c47ee8070f8e0c75b7a4c1810950a962042a55c83249c2b57c",
+  "versionCode": 10189,
+  "versionName": "1.1.89",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.89/deepseek-1.1.89.apk",
+  "sha256": "c3c3216e5f899230dd1eb15fe55dff6a8b007ae43d65d584af20b3f7ab99946c",
   "size": 15039067,
-  "notes": "1.1.88：复制面板放大 + 真实高度定位不挡文字\n· 面板整体放大：宽 176dp、图标 22dp、文字 13sp（高度靠减垂直 padding 保持）\n· 位置改用 onGloballyPositioned 拿真实测量高度，浮在选中段上方 14dp，彻底不压文字",
+  "notes": "1.1.89：修双选区 + 面板颜色/居中 + 深色选中色\n· 选中一段后还能再选另一段：之前既进 SelectionContainer 又设 selectedBlock，两套选区叠加。\n  现在只用 selectedBlock 一套；已选中时长按别处先取消原选中再选新的\n· 选中态不触发按压反馈\n· 面板颜色改 menuBg（深色下更亮，不再太深）、按钮 SpaceEvenly 居中\n· 深色模式选中色改深蓝 #3A5BA8（之前浅蓝太浅）",
   "force": false
 }
