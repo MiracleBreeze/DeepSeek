@@ -1,9 +1,9 @@
 {
-  "versionCode": 10180,
-  "versionName": "1.1.80",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.80/deepseek-1.1.80.apk",
-  "sha256": "e0bb686e9e77c7dc46b450f136b8adfc15809ba6d61c7e5bd28a4f1481224d56",
+  "versionCode": 10181,
+  "versionName": "1.1.81",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.81/deepseek-1.1.81.apk",
+  "sha256": "574b221228ab12d1524788fc05de73c8bb6fee79f1393e131ad8ab28543f7634",
   "size": 15039067,
-  "notes": "1.1.80：更新下载走镜像 + 已下载直接安装\n· APK 下载改走 gh-proxy / ghfast 镜像优先、原地址兜底，国内网络更快\n· 检查更新时先看本地缓存：上次下载完但安装被中断的，直接给「安装」，不再重下\n· 缓存包会做 SHA256 校验，损坏的自动丢弃重下",
+  "notes": "1.1.81：修启动自动检查更新检测不到\n· 根因：之前先记时间戳再请求，网络失败也把时间戳写了，导致接下来 24 小时不再查。\n  改成只有成功才记时间，失败下次启动重试\n· 更新下载走镜像、已下载直接安装（1.1.80）",
   "force": false
 }
