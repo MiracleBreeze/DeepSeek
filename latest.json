@@ -1,9 +1,9 @@
 {
-  "versionCode": 10197,
-  "versionName": "1.1.97",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.97/deepseek-1.1.97.apk",
-  "sha256": "b8df3e10d3b8c936a61b60c0c9f5a73e4a587578130b4d52608698f1b9f2c405",
+  "versionCode": 10198,
+  "versionName": "1.1.98",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.98/deepseek-1.1.98.apk",
+  "sha256": "a086b0be7168e28757815b938381c90693af0d51f57c8531339b3ee723f6a972",
   "size": 16783801,
-  "notes": "1.1.97：修下载卡住不重试 + 断点续传\n· 下载卡住不自动重试：之前单次请求无整体超时，卡在 IO 读取会无限挂起。\n  加 callTimeout 25s，卡住就抛异常换镜像/重试（3 轮）\n· 断点续传：失败不再删已下载文件，用 Range 头续传，下次接着下\n· 后台继续：用 job 是否存活判断（不只看状态），job 死了再进来自动重启下载",
+  "notes": "1.1.98：流式淡入改 Draw 阶段 + 行距统一 + 键盘滑动收起\n· 流式淡入追不上：之前每帧在 Composition 重建整段 AnnotatedString + 整段 Text 重组，太重。\n  改成 Draw 阶段只对未完成的字盖背景色（不重组），字从背景浮现\n· 带格式行（要点/粗体/公式）行距参差：加 LineHeightStyle 强制每行等高\n· 键盘弹起时滑动收起失效：改用 NestedScrollConnection 的 onPreScroll（贴底不可滚也能收到拖动）\n· 提示胶囊边框加深（浅色 #D5D5D5 / 深色 #5A5A5A）",
   "force": false
 }
