@@ -1,9 +1,9 @@
 {
-  "versionCode": 10161,
-  "versionName": "1.1.61",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.61/deepseek-1.1.61.apk",
-  "sha256": "d6b55a4538c6316e134512d289f4cef918bd9574e7c3054cfa4249d3235ce09b",
+  "versionCode": 10162,
+  "versionName": "1.1.62",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.1.62/deepseek-1.1.62.apk",
+  "sha256": "7d2061e0b34a6519366876571c2f213dd36b465446c83b97153bbc62f3aeee11",
   "size": 15039067,
-  "notes": "1.1.61：修第三方接口 405 + 按压方向 + 提示胶囊样式\n· 第三方接口 405：拉模型列表会依次试 /models、/v1/models、去 /v1 三个候选，\n  但聊天只拼一个 /chat/completions —— 命中的往往不是同一个地址。\n  现在聊天也走同一套候选，遇 404/405 自动换下一个\n· 按压反馈明暗判断修正：改用正文色与底色的亮度关系，之前判断反了\n· 提示胶囊改白底 + 灰色描边 + 圆角矩形（官方样式）\n· 就绪缩略图 81->74dp",
+  "notes": "1.1.62：按压反馈明暗判断改用主题标志\n· 上一版用颜色亮度反推明暗，在你的主题下判错了（浅色被判成深色，所以变亮）。\n  现在由 DsgoogTheme 直接提供 LocalDsDarkTheme，用户气泡与 AI 回复都用它\n· 浅色：压暗到 0.6；深色：叠加 8% 白色提亮",
   "force": false
 }
