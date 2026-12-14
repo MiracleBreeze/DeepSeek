@@ -1,9 +1,9 @@
 {
-  "versionCode": 10208,
-  "versionName": "1.2.8",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.2.8/deepseek-1.2.8.apk",
-  "sha256": "b46ef574516cb983ca33076bce31827c56cf7b9a503515c28e6eb628826a676a",
+  "versionCode": 10209,
+  "versionName": "1.2.9",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.2.9/deepseek-1.2.9.apk",
+  "sha256": "8034117b9a58c4e56d19fdedf6394624e17b1f9501380e68929cede4b1b61380",
   "size": 16783801,
-  "notes": "1.2.8：揭示节奏改用官方自适应算法 + 间隔缓动滚动\n· 揭示：smooth-stream-text 完整算法（targetLatency 180ms / adapt 250ms /\n  下限 12 字每秒 / 预测延迟超 2s 直接跳）。平滑的是速率不是 backlog，\n  所以短文本按 pending/180ms 快速显示、长 burst 只短暂加速、极端落后直接跳（不卡）\n· 滚动：每 250ms 用 animateScrollBy 做一次平滑动画（间隔缓动），不是每帧微调\n· 含 1.2.7：滑动收键盘修复（NestedScrollSource UserInput）、标题字号调小、\n  块间距 10dp、思考区空心点 ○",
+  "notes": "1.2.9：Markdown 分割线 + 抽屉账号信息与头像\n· 新增 Block.Divider：--- / *** / ___ 渲染成水平分割线（之前原样显示 ---）\n· 抽屉底部账号区改为读同步账号设置里的最新用户名（之前硬编码本地账号）\n· 新增 AvatarStore：账号设置里可上传/移除头像，抽屉底部同步显示（最长边 512 压缩落盘）",
   "force": false
 }
