@@ -1,9 +1,9 @@
 {
-  "versionCode": 10400,
-  "versionName": "1.4.0",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.4.0/deepseek-1.4.0.apk",
-  "sha256": "16596351f739f7c22984a23393ef5fd8883dca1300ceae7fb362fca048558c14",
+  "versionCode": 10401,
+  "versionName": "1.4.1",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.4.1/deepseek-1.4.1.apk",
+  "sha256": "ff947c802520ab0742aaa3bd98b035e2931fca901ecdb2524172809cbe458540",
   "size": 16800185,
-  "notes": "1.4.0 定稿版\n【键盘】滑动列表收起键盘根因修复：Compose 1.11 把 NestedScrollSource.Drag 废弃改用 UserInput，\n  原判断永远不匹配；改判 !=SideEffect，并加 pointerInput Initial-pass 兜底\n【流式】揭示节奏改用 smooth-stream-text 完整算法（targetLatency 180ms / adapt 250ms /\n  下限 12 字每秒 / 预测延迟超 2s 直接跳）：短文本不慢、长文本不卡\n【滚动】每 250ms animateScrollBy 一次间隔缓动（单次上限 800px），不再每帧挤压\n【排版】标题字号 h1 25/35、h2 23/33、h3 21/30；块间距统一 10dp；\n  连续空行只渲染一个（之前会累积出 685px 空洞）；设置类 prefs 按 key 合并\n【选中】思考区列表空心点改 inline 绘制 6dp 圆环（与开头实心点同尺寸），不再用字符\n【Markdown】--- / *** / ___ 渲染为水平分割线（之前原样显示）\n【同步】新增自动同步（每 60s + 数据变更 5s 防抖）、登录后立即同步；\n  第三方接口按 id+updatedAt LWW 合并（之前完全没有合并逻辑）；\n  版本冲突重试 3 轮；设置 prefs 按 key 并集合并，不再整文件覆盖\n【账号】抽屉底部显示同步账号用户名；新增头像上传/移除",
+  "notes": "1.4.1 定稿版：更新下载改用 Android 系统 DownloadManager\n【卡死根因】之前 callTimeout 只有 25 秒，而 15MB 文件在 235KB/s 下要 64 秒，\n  每 25 秒就被掐断重试，半小时只前进 10%。已去掉这个总时长限制\n【系统级后台】改用 DownloadManager：下载跑在系统独立进程，App 被杀/屏幕关闭/切后台都继续，\n  系统自己处理断点续传和重试，不会再卡死\n【重启恢复】downloadId 持久化，App 重启或重新打开弹窗会继续跟踪进度，不会重新下\n【镜像】实测 ghproxy.vip 可稳定完整下载 16.8MB（2.68MB/s / 6.3s，SHA256 校验一致），\n  已调为第一镜像；其余 gh-proxy/ghfast/gh.llkk.cc 多次超时\n【龟速检测】5 秒内低于 30KB/s 判定为龟速源，自动换下一个镜像\n【含 1.4.0 全部改动】键盘滑动收起、流式自适应节奏、间隔缓动滚动、排版、分割线、\n  自动同步、第三方接口 LWW 合并、按 key 合并设置、账号头像",
   "force": false
 }
