@@ -1,9 +1,9 @@
 {
-  "versionCode": 10401,
-  "versionName": "1.4.1",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.4.1/deepseek-1.4.1.apk",
-  "sha256": "ff947c802520ab0742aaa3bd98b035e2931fca901ecdb2524172809cbe458540",
+  "versionCode": 10402,
+  "versionName": "1.4.2",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.4.2/deepseek-1.4.2.apk",
+  "sha256": "11c74e2a47687bebecb327e5024f7da2067d68596c04a565e7233d4c2454be2d",
   "size": 16800185,
-  "notes": "1.4.1 定稿版：更新下载改用 Android 系统 DownloadManager\n【卡死根因】之前 callTimeout 只有 25 秒，而 15MB 文件在 235KB/s 下要 64 秒，\n  每 25 秒就被掐断重试，半小时只前进 10%。已去掉这个总时长限制\n【系统级后台】改用 DownloadManager：下载跑在系统独立进程，App 被杀/屏幕关闭/切后台都继续，\n  系统自己处理断点续传和重试，不会再卡死\n【重启恢复】downloadId 持久化，App 重启或重新打开弹窗会继续跟踪进度，不会重新下\n【镜像】实测 ghproxy.vip 可稳定完整下载 16.8MB（2.68MB/s / 6.3s，SHA256 校验一致），\n  已调为第一镜像；其余 gh-proxy/ghfast/gh.llkk.cc 多次超时\n【龟速检测】5 秒内低于 30KB/s 判定为龟速源，自动换下一个镜像\n【含 1.4.0 全部改动】键盘滑动收起、流式自适应节奏、间隔缓动滚动、排版、分割线、\n  自动同步、第三方接口 LWW 合并、按 key 合并设置、账号头像",
+  "notes": "1.4.2 定稿版：路径修正（不是继续加兜底）\n【滑动收键盘】删掉 MessageList 里重复的两套手势（NestedScrollConnection + pointerInput + 参数），\n  只保留 ChatScreen 聊天区外层一处 pointerInput（Initial pass 只读不消费）。\n  onUserScroll 改为无条件执行：之前用 imeVisible 做前置条件，insets 拿不到值时整个逻辑不执行；\n  并加 InputMethodManager 兜底（keyboardController 部分场景拿不到实例）。\n  suppressAutoScroll 改为固定 1.5s 恢复，不再依赖 imeVisible。\n【引用角标路径】根因是 HelpActivity.linkIntent 没传标题（默认显示“帮助与反馈”），\n  且 customUrl 为空时会回落到帮助页 URL。已改为：标题取 URL host；linkMode 且无有效 URL 时\n  不再加载帮助页。样式改为浅品牌色小标签（9sp / 2dp padding / 12sp 占位），不再是代码块灰底\n【含 1.4.1】DownloadManager 系统级后台下载、ghproxy.vip 镜像、龟速检测、重启恢复\n【含 1.4.0】流式自适应节奏、间隔缓动滚动、排版、分割线、自动同步、第三方接口 LWW 合并",
   "force": false
 }
