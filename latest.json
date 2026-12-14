@@ -1,9 +1,9 @@
 {
-  "versionCode": 10300,
-  "versionName": "1.3.0",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.3.0/deepseek-1.3.0.apk",
-  "sha256": "86ec6e8185b04c96746167d7414d019214e0deaf2146ef105e5787d268f91090",
-  "size": 16783801,
-  "notes": "1.3.0：滚动单次上限 + 含 1.2.9 全部分割线与账号头像改动\n· animateScrollBy 单次最多 800px，长文本 burst 时不会变成几秒慢动画\n· 含 1.2.9：--- 分割线渲染、抽屉账号显示同步用户名、头像上传/移除\n· 含 1.2.8：smooth-stream-text 自适应揭示节奏、间隔缓动滚动",
+  "versionCode": 10301,
+  "versionName": "1.3.1",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.3.1/deepseek-1.3.1.apk",
+  "sha256": "7c94636677e1d0fe3b76b469d5462a39cfbc3fcc34cdf4a63b9669fcbf8d8bf5",
+  "size": 16800185,
+  "notes": "1.3.1：空心点改为 6dp 绘制 + 自动同步 + 第三方接口同步\n· 思考区列表空心点：不再用字符 ○（大小不可控），改成 inline 绘制 6dp 圆环，\n  与 ThinkBlock 开头实心点同尺寸\n· 自动同步：登录后每 60 秒静默同步一次 + 数据变更后 5 秒防抖同步（之前只有手动点）\n· 第三方接口同步：ApiProvider 增加 updatedAt，同步时按 id+updatedAt LWW 合并，\n  不再整体覆盖；同步结果会显示更新了几个接口",
   "force": false
 }
