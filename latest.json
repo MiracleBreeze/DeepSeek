@@ -1,9 +1,9 @@
 {
-  "versionCode": 10206,
-  "versionName": "1.2.6",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.2.6/deepseek-1.2.6.apk",
-  "sha256": "46a24363566fa727bd6dff19d7c9f094b4f7aa18f59e4c265c7d9204002decff",
+  "versionCode": 10207,
+  "versionName": "1.2.7",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.2.7/deepseek-1.2.7.apk",
+  "sha256": "58a49dd9f84690611509f6941aca8e1eff4684dfb8ba81a470ee48846357dc41",
   "size": 16783801,
-  "notes": "1.2.6：修选中态重复文本被同时高亮\n· 之前 isSelected 用 line==selectedBlock 判断，同一回答里若有两行文字完全相同，\n  选中时会同时出现两个蓝色高亮块。改成按行索引只高亮命中的那一行。",
+  "notes": "1.2.7：滑动收起键盘终于修好 + 缓动跟随 + 字号/间距/空心点\n· 滑动收键盘失效根因：Compose 1.11 把 NestedScrollSource.Drag 废弃改用 UserInput，\n  原来判断 ==Drag 永远不匹配。改判 !=SideEffect，并加 pointerInput Initial-pass 兜底\n· 流式滚动改「每帧追剩余距离 12%」的缓动跟随（官方手感），不再 scrollBy(100000) 一下跳到底\n· 揭示上限 200->80 字/秒（≈1.3字/帧），减少成群结队感\n· 标题字号调小：h1 25/35、h2 23/33、h3 21/30\n· 块间距 8->10dp；思考区空心点 ◦->○（更大）",
   "force": false
 }
