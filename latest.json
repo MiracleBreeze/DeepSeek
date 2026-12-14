@@ -1,9 +1,9 @@
 {
-  "versionCode": 10402,
-  "versionName": "1.4.2",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.4.2/deepseek-1.4.2.apk",
-  "sha256": "11c74e2a47687bebecb327e5024f7da2067d68596c04a565e7233d4c2454be2d",
+  "versionCode": 10403,
+  "versionName": "1.4.3",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.4.3/deepseek-1.4.3.apk",
+  "sha256": "bdef0f8ce45c955b3c7c9bcac05272564e5157f1f2fa4fad2f126baecc2a3d0e",
   "size": 16800185,
-  "notes": "1.4.2 定稿版：路径修正（不是继续加兜底）\n【滑动收键盘】删掉 MessageList 里重复的两套手势（NestedScrollConnection + pointerInput + 参数），\n  只保留 ChatScreen 聊天区外层一处 pointerInput（Initial pass 只读不消费）。\n  onUserScroll 改为无条件执行：之前用 imeVisible 做前置条件，insets 拿不到值时整个逻辑不执行；\n  并加 InputMethodManager 兜底（keyboardController 部分场景拿不到实例）。\n  suppressAutoScroll 改为固定 1.5s 恢复，不再依赖 imeVisible。\n【引用角标路径】根因是 HelpActivity.linkIntent 没传标题（默认显示“帮助与反馈”），\n  且 customUrl 为空时会回落到帮助页 URL。已改为：标题取 URL host；linkMode 且无有效 URL 时\n  不再加载帮助页。样式改为浅品牌色小标签（9sp / 2dp padding / 12sp 占位），不再是代码块灰底\n【含 1.4.1】DownloadManager 系统级后台下载、ghproxy.vip 镜像、龟速检测、重启恢复\n【含 1.4.0】流式自适应节奏、间隔缓动滚动、排版、分割线、自动同步、第三方接口 LWW 合并",
+  "notes": "1.4.3 最终定稿：清理死代码 + 含 1.4.2 全部路径修正\n【死代码清理】删除无调用者的 streamFade / hasPendingFade / wordEnd / buildStreamingAnnotated\n  以及 MessageList 里重复的两套滑动手势（只保留 ChatScreen 外层一处），减少代码和包体积\n【滑动收键盘】唯一入口：ChatScreen 聊天区外层 pointerInput（Initial pass 只读不消费）；\n  onUserScroll 无条件执行（不再用 imeVisible 当前置条件）+ InputMethodManager 兜底；\n  suppressAutoScroll 固定 1.5s 恢复\n【引用角标】HelpActivity.linkIntent 补标题（取 URL host），linkMode 且无有效 URL 时不再回落帮助页；\n  样式改浅品牌色小标签（9sp / 2dp padding / 12sp 占位），不再是代码块灰底\n【含 1.4.1】DownloadManager 系统级后台下载 + ghproxy.vip 镜像 + 龟速检测 + 重启恢复\n【含 1.4.0】流式自适应节奏、间隔缓动滚动、排版、分割线、自动同步、第三方接口 LWW、设置按 key 合并",
   "force": false
 }
