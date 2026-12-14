@@ -1,9 +1,9 @@
 {
-  "versionCode": 10207,
-  "versionName": "1.2.7",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.2.7/deepseek-1.2.7.apk",
-  "sha256": "58a49dd9f84690611509f6941aca8e1eff4684dfb8ba81a470ee48846357dc41",
+  "versionCode": 10208,
+  "versionName": "1.2.8",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.2.8/deepseek-1.2.8.apk",
+  "sha256": "b46ef574516cb983ca33076bce31827c56cf7b9a503515c28e6eb628826a676a",
   "size": 16783801,
-  "notes": "1.2.7：滑动收起键盘终于修好 + 缓动跟随 + 字号/间距/空心点\n· 滑动收键盘失效根因：Compose 1.11 把 NestedScrollSource.Drag 废弃改用 UserInput，\n  原来判断 ==Drag 永远不匹配。改判 !=SideEffect，并加 pointerInput Initial-pass 兜底\n· 流式滚动改「每帧追剩余距离 12%」的缓动跟随（官方手感），不再 scrollBy(100000) 一下跳到底\n· 揭示上限 200->80 字/秒（≈1.3字/帧），减少成群结队感\n· 标题字号调小：h1 25/35、h2 23/33、h3 21/30\n· 块间距 8->10dp；思考区空心点 ◦->○（更大）",
+  "notes": "1.2.8：揭示节奏改用官方自适应算法 + 间隔缓动滚动\n· 揭示：smooth-stream-text 完整算法（targetLatency 180ms / adapt 250ms /\n  下限 12 字每秒 / 预测延迟超 2s 直接跳）。平滑的是速率不是 backlog，\n  所以短文本按 pending/180ms 快速显示、长 burst 只短暂加速、极端落后直接跳（不卡）\n· 滚动：每 250ms 用 animateScrollBy 做一次平滑动画（间隔缓动），不是每帧微调\n· 含 1.2.7：滑动收键盘修复（NestedScrollSource UserInput）、标题字号调小、\n  块间距 10dp、思考区空心点 ○",
   "force": false
 }
