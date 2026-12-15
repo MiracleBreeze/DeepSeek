@@ -1,9 +1,9 @@
 {
-  "versionCode": 10505,
-  "versionName": "1.5.5",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.5.5/deepseek-1.5.5.apk",
-  "sha256": "6cbeac33db5c1d0bcc95e16d2c24fbce33cf2232bcc21217a6569f546b3d165f",
+  "versionCode": 10506,
+  "versionName": "1.5.6",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.5.6/deepseek-1.5.6.apk",
+  "sha256": "83ee93b73985aab555217147020975c98f127373b8ee6e6586e9ed8dc4b020dc",
   "size": 12654921,
-  "notes": "1.5.5 定稿：修长按面板阴影延迟出现\n【阴影延迟】MenuEntrance 之前用 translationY=(1-v)*8f 做上移动画，会把内容推出\n  Popup 窗口边界、把底部阴影裁掉（表现就是弹出一瞬间才突然有阴影）。现在只做 alpha；\n  两处 Popup 同时设 clippingEnabled=false，让阴影完整绘制\n【含 1.5.4】图标恢复官方（jadx 提取 4 个 + core 的 Face）、空对话修复（无用户消息判定）、\n  下载进度用目标文件大小兜底",
+  "notes": "1.5.6 定稿：选择文本残留 + 行距一致 + 下载进度\n【选择文本后长按弹不出菜单】文字区域的点击走行级手势，onTap 之前只 ++tick、\n  没清 selectedBlock → 残留导致下次长按走已选中改选分支。现在 onTap 一并清掉\n【流式行距】逐行 Text 之前删了 heightIn，单行实际高度可能小于 lineHeight，\n  而流式是整段一个 Text（严格 = lineHeight）→ 两条路径一松一紧。加回\n  heightIn(min = lineHeight.toDp())（正确的 sp→dp 换算）\n【下载 0%】镜像测速之前是串行（5 个 × 8s 超时 = 最坏 40s 都停在 0%），改并发；\n  进度条改自绘（Material3 1.4 的 LinearProgressIndicator 带 stop indicator，表现异常）\n【含 1.5.5】长按面板阴影延迟（去 translationY + Popup clippingEnabled=false）",
   "force": false
 }
