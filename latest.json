@@ -1,9 +1,9 @@
 {
-  "versionCode": 10508,
-  "versionName": "1.5.8",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.5.8/deepseek-1.5.8.apk",
-  "sha256": "e9a12c34f5665b63aac324492e0b46b680772f2d1a4aaa3dc4659685abed69aa",
+  "versionCode": 10509,
+  "versionName": "1.5.9",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.5.9/deepseek-1.5.9.apk",
+  "sha256": "375e561ec220ee8ecc1a868c093822d0a2065c7a13b54f5e30dfdb96926641c3",
   "size": 12654921,
-  "notes": "1.5.8 定稿：第三方接口 API key 误判 + 接口配置默认不同步\n【第三方接口提示填 API key】send() 开头**无条件**检查官方 ApiKeyStore，官方 key 为空就直接报错，\n  根本没看有没有启用的第三方接口。现在只有走官方接口时才检查官方 key；第三方接口改用自己的\n  provider.apiKey（为空时提示去「设置 → 第三方接口」补）\n【接口配置默认不同步】BackupManager.Selection.providers 之前默认 false → 同步时第三方接口配置\n  根本不打包。改为默认 true\n【active_id】本地选中的接口 id 在合并后列表里不存在时，也采用同步来的 active_id（之前只在本地为空时采用）\n【头像】AVATAR 已在 settings 分支打包/恢复（settings 默认 true）；需新版上传一次后另一台才能拿到\n【注意】1.4.6 没有这些修复，请手动装本版",
+  "notes": "1.5.9 定稿：清理历史遗留的旧下载任务\n【下载管理器显示 1.4 / 卡 0%】resumeIfNeeded 之前无条件恢复 prefs 里存的 download_id，\n  而这个 id 很可能是从 1.4.x 时代留下的旧任务（系统下载管理器里那条通知就是它）。\n  现在记录 versionCode；恢复时若 versionCode <= 当前版本（含旧数据 vc=0）就清掉 prefs 和\n  单例里残留的下载态，界面不会再显示正在下载 1.4\n【含 1.5.8】第三方接口 API key 误判（send 无条件检查官方 key）、providers 默认同步、active_id\n【注意】请手动装本版；装好后更新检查会直接给出比当前版本新的包",
   "force": false
 }
