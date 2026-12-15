@@ -1,9 +1,9 @@
 {
-  "versionCode": 10404,
-  "versionName": "1.4.4",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.4.4/deepseek-1.4.4.apk",
-  "sha256": "434b4a22aa6a368efb10aca160ca836946ad4697026cb982050172782546e8dc",
+  "versionCode": 10405,
+  "versionName": "1.4.5",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.4.5/deepseek-1.4.5.apk",
+  "sha256": "646e0c852cee4d8d21e6b4102b631859cdf0c193b4a2a107443c0ea6732e7bfc",
   "size": 16800185,
-  "notes": "1.4.4 定稿：本轮全部问题的路径修复\n【长按菜单】改用官方 ContextMenuPopupPositionProvider 的 alignAxis 算法：每个轴优先 start 对齐\n  按压点，放不下改 end 对齐，再不行夹到窗口内 —— 菜单真正跟随按压位置\n【设置页键盘】SettingsActivity 只 import 了 enableEdgeToEdge 却没调用，WindowInsets.ime 拿不到值导致\n  imePadding 避让不到位。已补上 enableEdgeToEdge() + setDecorFitsSystemWindows(false)\n【网页胶囊】N 个网页按钮改无底色 + 白色圆角边框（深色白框/浅色深灰框）\n【搜索结果弹层】点 N 个网页 → 列表（标题「搜索结果」+ ✕ + 站点/日期/序号/标题/摘要 + 分隔线）；\n  点正文数字角标 → 单条详情（同样式 + 打开网页按钮），不再直接跳浏览器\n【引用样式】代码块灰底 → 浅品牌色小标签（9sp / 2dp padding / 12sp 占位）\n【思考空心点】之前把 \\uFFFC 当普通字符 append，Compose 渲染成 OBJ + 虚线框；\n  改为 appendInlineContent + 6dp 圆环绘制\n【会话打开】新增 ChatViewModel.restoreTick（applyRestorePayload 完成时自增），界面据此滚到底；\n  之前用 messages.size>0 会被旧会话列表误导\n【滚动跟随】gap 计算改用 canScrollForward（visibleItemsInfo 只含可见项，最后一项不可见时 gap 恒 0）；\n  每 200ms 一次 animateScrollBy + 3 次滚动预算（长文本只象征性跟几下就停，短文本一次到位）\n【流式行距】splitStreamingBlocks 按空行切块把空行吃掉了，块间没补间距 → 输出中行距为 0、\n  输出完才补上。现在块间统一 10dp\n（含 1.4.3/1.4.2/1.4.1/1.4.0 全部改动）",
+  "notes": "1.4.5 定稿：自动跟随重写 + 引用样式 + 同步修复\n【自动跟随】重写为常驻协程 + snapshotFlow(streamingLength) + collectLatest + animateScrollBy：\n  不随 key 重启（之前 LaunchedEffect(key) 每次重启会取消滚动）、不用可见项算 gap（之前 gap 恒 0）、\n  不再依赖会耗尽的预算。长文本只滚 3 次（象征性跟随），短文本 1~2 次到位\n【引用角标】蓝色改官方灰色（surfaceMuted 浅 #F5F5F5 / 深 #333333 自适应），文字次要灰\n【网页胶囊】“N 个网页”文字改 textPrimary（黑色）\n【单条详情】去掉“打开网页”按钮（按截图，只保留信息展示）\n【同步·请先配置 API key】ApiProviderStore 有两个 key：providers 和 active_id。\n  之前只合并 providers、没同步 active_id → 同步后没有选中接口 → 回落官方 Key → 报错。已补上\n【自动同步】间隔 60s → 3 分钟：sync 全量打包可能超过 60s，导致互斥一直命中、后续全跳过\n【含 1.4.4】长按菜单 alignAxis、设置页 edge-to-edge、搜索结果列表/详情弹层、\n  思考空心点 inline、会话打开 restoreTick、流式块间距",
   "force": false
 }
