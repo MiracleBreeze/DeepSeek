@@ -1,9 +1,9 @@
 {
-  "versionCode": 10504,
-  "versionName": "1.5.4",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.5.4/deepseek-1.5.4.apk",
-  "sha256": "b9e01c7d7ff7b294b5221e64f3ff6711016ad097edacd27790b5090cd9d43465",
+  "versionCode": 10505,
+  "versionName": "1.5.5",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.5.5/deepseek-1.5.5.apk",
+  "sha256": "6cbeac33db5c1d0bcc95e16d2c24fbce33cf2232bcc21217a6569f546b3d165f",
   "size": 12654921,
-  "notes": "1.5.4 定稿：图标恢复官方 + 空对话修复 + 下载进度兜底\n【图标】之前手写的 3 个矢量 path 数据是错的（Api 画成了别的东西）。现在用 jadx 从\n  material-icons-extended 的 aar 里反编译提取 4 个图标的官方 path（Api/Extension/UnfoldLess/FlashOn），\n  生成 DsIcons.kt；第 5 个 Face 来自 material-icons-core。外观与原来完全一致，\n  只多一个小体积 core 依赖（不再是 4.2MB 的 extended）\n【空对话】newChat 之前用 messages.isEmpty() 判断，预设开场白会让新会话非空 → 可无限新建。\n  改成「没有任何用户消息」判定；persist 不再落盘空的非当前会话；启动清理同样扩展\n【下载进度】DownloadManager 的 COLUMN_BYTES_DOWNLOADED_SO_FAR 某些版本不更新，\n  用目标文件实际大小兜底；加百分比变化日志（stage=dl）便于真机确认\n【包体】12.65MB（含 core 约 0.1MB），仍比 1.5.2 的 16.8MB 少 4.1MB",
+  "notes": "1.5.5 定稿：修长按面板阴影延迟出现\n【阴影延迟】MenuEntrance 之前用 translationY=(1-v)*8f 做上移动画，会把内容推出\n  Popup 窗口边界、把底部阴影裁掉（表现就是弹出一瞬间才突然有阴影）。现在只做 alpha；\n  两处 Popup 同时设 clippingEnabled=false，让阴影完整绘制\n【含 1.5.4】图标恢复官方（jadx 提取 4 个 + core 的 Face）、空对话修复（无用户消息判定）、\n  下载进度用目标文件大小兜底",
   "force": false
 }
