@@ -1,9 +1,9 @@
 {
-  "versionCode": 10407,
-  "versionName": "1.4.7",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.4.7/deepseek-1.4.7.apk",
-  "sha256": "c44f8dd548ccddd3b3516f98ccf3fbddba47d3f39d633e11e57be38858bcc036",
+  "versionCode": 10408,
+  "versionName": "1.4.8",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.4.8/deepseek-1.4.8.apk",
+  "sha256": "6e5568a2e33158062c187eea8c7aa757d6020a6107c6e050c25bdc3100880d7c",
   "size": 16800185,
-  "notes": "1.4.7 定稿：修复系统下载器进度不动\n【进度不动】DownloadManager 的 COLUMN_TOTAL_SIZE_BYTES 在服务器不返回 Content-Length 时为 -1，\n  按 total>0 算百分比就永远 0%。改用 latest.json 的 info.size 兜底；resume 时也从 prefs 恢复 size\n【query 线程】dm.query 是阻塞 Cursor 调用，之前跑在主线程，已移到 Dispatchers.IO\n【含 1.4.6】头像加入同步（BackupManager.AVATAR）+ 同步后 SessionStoreBus.bump 刷新界面\n【含 1.4.5】自动跟随重写（snapshotFlow+collectLatest+animateScrollBy，长文本滚 3 次）、\n  角标灰色自适应、N 个网页黑字、去掉打开网页按钮、active_id 同步、自动同步 3 分钟",
+  "notes": "1.4.8 定稿：思考区搜索结果改弹层 + 样式微调\n【思考区搜索卡片】点「已阅读/已搜索到 N 个网页」和「已浏览 N 个页面」不再原地展开列表，\n  改为和正文末尾按钮一样从底部弹出面板（列表展示，点条目进应用内浏览）\n【弹层】去掉每条搜索结果之间的分隔线\n【N 个网页】按钮文字从 textPrimary 改为 textBody（偏深灰，不是纯黑）\n【含 1.4.7】DownloadManager 进度用 info.size 兜底（修 0% 不动）、query 移 IO\n【含 1.4.6】头像加入同步 + 同步后刷新界面",
   "force": false
 }
