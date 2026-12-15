@@ -1,9 +1,9 @@
 {
-  "versionCode": 10408,
-  "versionName": "1.4.8",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.4.8/deepseek-1.4.8.apk",
-  "sha256": "6e5568a2e33158062c187eea8c7aa757d6020a6107c6e050c25bdc3100880d7c",
+  "versionCode": 10409,
+  "versionName": "1.4.9",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.4.9/deepseek-1.4.9.apk",
+  "sha256": "243988ec1ed5b5d426a17d891f5f73360a8bc449627fca42aa865e1f2cd6b7f7",
   "size": 16800185,
-  "notes": "1.4.8 定稿：思考区搜索结果改弹层 + 样式微调\n【思考区搜索卡片】点「已阅读/已搜索到 N 个网页」和「已浏览 N 个页面」不再原地展开列表，\n  改为和正文末尾按钮一样从底部弹出面板（列表展示，点条目进应用内浏览）\n【弹层】去掉每条搜索结果之间的分隔线\n【N 个网页】按钮文字从 textPrimary 改为 textBody（偏深灰，不是纯黑）\n【含 1.4.7】DownloadManager 进度用 info.size 兜底（修 0% 不动）、query 移 IO\n【含 1.4.6】头像加入同步 + 同步后刷新界面",
+  "notes": "1.4.9 定稿：头像裁剪（可调取景范围）\n【头像裁剪】选图后不再直接压到 512 保存，而是先进入裁剪页：圆形取景区、\n  单指拖动调整位置、双指缩放（1x~4x，带边界限制），确认后按当前取景裁出正方形再保存\n【含 1.4.8】思考区搜索卡片改底部弹层（不再原地展开）、弹层去分隔线、N 个网页文字深灰\n【含 1.4.7】DownloadManager 进度用 info.size 兜底、query 移 IO\n【含 1.4.6】头像加入同步 + 同步后刷新界面",
   "force": false
 }
