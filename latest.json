@@ -1,9 +1,9 @@
 {
-  "versionCode": 10502,
-  "versionName": "1.5.2",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.5.2/deepseek-1.5.2.apk",
-  "sha256": "698b1e70ae44204c1e0ee9c8db3ecab05f59b9bbb6f1b2ae35fe1b553a6f06dc",
-  "size": 16800185,
-  "notes": "1.5.2 定稿：修自动同步不生效\n【自触发死循环】sync 成功后 SessionStoreBus.bump() → storeVersion 变化 → 界面再次 autoSync\n  → 被 15s 节流挡住 → 死循环空转，还会吃掉用户真实变更那次 autoSync 的时间窗。\n  sync 自己不再 bump\n【数据变更传不上去】storeVersion 每次变化都起一个新 LaunchedEffect，多个并发 delay 5s 后\n  一起调 autoSync，15s 节流只放行第一个，后面全被挡。现在变更触发用 force=true 绕过节流\n【进 App 不自动拉】之前要等 3 分钟才有第一次同步；现在进 App 立即同步一次（force）\n【token 过期静默跳过】之前 loggedIn=false 直接 return，用户只看到自动同步不生效。\n  现在检测 expired，记原因并让账号页跳登录页（用户名预填）\n【含 1.5.1】自动跟随改监听 layoutInfo、删除强制回底部",
+  "versionCode": 10503,
+  "versionName": "1.5.3",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.5.3/deepseek-1.5.3.apk",
+  "sha256": "f64f7a234f4bad69eb0d93036358970b3c6a5a202aa1ef8fb773b50661835502",
+  "size": 12560773,
+  "notes": "1.5.3 定稿：性能与包体优化（功能界面不变）\n【包体 -25%】删除 material-icons-extended 依赖（只用了 5 个图标，全换成自绘 drawable）：\n  16.8MB → 12.56MB，减少 4.24MB / 25.2%\n【死代码清理】删除无调用的 rememberSmoothStream / naturalDelayMs / TYPE_BASE_MS（约 60 行）、\n  ChatViewModel 死字段 refreshToken\n【减少重组】ChatScreen 两个 LaunchedEffect(storeVersion) 合并为一个\n【独立复核】subagent 只读审查本轮全部改动，确认无残留引用、图标齐全、逻辑等价\n【含 1.5.2】自动同步修复（自触发循环/变更 force/进 App 立即同步/token 过期提示）",
   "force": false
 }
