@@ -1,9 +1,9 @@
 {
-  "versionCode": 10405,
-  "versionName": "1.4.5",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.4.5/deepseek-1.4.5.apk",
-  "sha256": "646e0c852cee4d8d21e6b4102b631859cdf0c193b4a2a107443c0ea6732e7bfc",
+  "versionCode": 10406,
+  "versionName": "1.4.6",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.4.6/deepseek-1.4.6.apk",
+  "sha256": "74f13baf1943ac13de0cfef377474069119e1a3cc7ca9b4bd4f0fbc193e85bf2",
   "size": 16800185,
-  "notes": "1.4.5 定稿：自动跟随重写 + 引用样式 + 同步修复\n【自动跟随】重写为常驻协程 + snapshotFlow(streamingLength) + collectLatest + animateScrollBy：\n  不随 key 重启（之前 LaunchedEffect(key) 每次重启会取消滚动）、不用可见项算 gap（之前 gap 恒 0）、\n  不再依赖会耗尽的预算。长文本只滚 3 次（象征性跟随），短文本 1~2 次到位\n【引用角标】蓝色改官方灰色（surfaceMuted 浅 #F5F5F5 / 深 #333333 自适应），文字次要灰\n【网页胶囊】“N 个网页”文字改 textPrimary（黑色）\n【单条详情】去掉“打开网页”按钮（按截图，只保留信息展示）\n【同步·请先配置 API key】ApiProviderStore 有两个 key：providers 和 active_id。\n  之前只合并 providers、没同步 active_id → 同步后没有选中接口 → 回落官方 Key → 报错。已补上\n【自动同步】间隔 60s → 3 分钟：sync 全量打包可能超过 60s，导致互斥一直命中、后续全跳过\n【含 1.4.4】长按菜单 alignAxis、设置页 edge-to-edge、搜索结果列表/详情弹层、\n  思考空心点 inline、会话打开 restoreTick、流式块间距",
+  "notes": "1.4.6 定稿：头像加入同步 + 同步后刷新界面\n【头像同步】AvatarStore 只存本地文件，之前完全没进备份/同步清单。现在 BackupManager 增加\n  AVATAR 条目（files/account_avatar.jpg），export 时随设置一起打包，restore/SyncManager 时恢复。\n  多端同步后另一台设备的抽屉头像也会更新\n【同步后刷新】SyncManager.sync 成功后 SessionStoreBus.bump()，通知界面刷新头像/用户名\n【含 1.4.5】自动跟随重写（snapshotFlow+collectLatest+animateScrollBy，长文本滚 3 次）、\n  角标灰色自适应、N 个网页黑字、去掉打开网页按钮、active_id 同步（修请先配置 API key）、\n  自动同步间隔改 3 分钟",
   "force": false
 }
