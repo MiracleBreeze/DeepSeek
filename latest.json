@@ -1,9 +1,9 @@
 {
-  "versionCode": 10506,
-  "versionName": "1.5.6",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.5.6/deepseek-1.5.6.apk",
-  "sha256": "83ee93b73985aab555217147020975c98f127373b8ee6e6586e9ed8dc4b020dc",
+  "versionCode": 10507,
+  "versionName": "1.5.7",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.5.7/deepseek-1.5.7.apk",
+  "sha256": "814e5c97fff1e25d45010f4d6bbbba798a63e57588212565857a2ac1bfd8f51c",
   "size": 12654921,
-  "notes": "1.5.6 定稿：选择文本残留 + 行距一致 + 下载进度\n【选择文本后长按弹不出菜单】文字区域的点击走行级手势，onTap 之前只 ++tick、\n  没清 selectedBlock → 残留导致下次长按走已选中改选分支。现在 onTap 一并清掉\n【流式行距】逐行 Text 之前删了 heightIn，单行实际高度可能小于 lineHeight，\n  而流式是整段一个 Text（严格 = lineHeight）→ 两条路径一松一紧。加回\n  heightIn(min = lineHeight.toDp())（正确的 sp→dp 换算）\n【下载 0%】镜像测速之前是串行（5 个 × 8s 超时 = 最坏 40s 都停在 0%），改并发；\n  进度条改自绘（Material3 1.4 的 LinearProgressIndicator 带 stop indicator，表现异常）\n【含 1.5.5】长按面板阴影延迟（去 translationY + Popup clippingEnabled=false）",
+  "notes": "1.5.7 定稿：修「检测到新版却下载到旧版本」\n【根因】latest.json 被 raw.githubusercontent / gh-proxy 这类 CDN 缓存，发布后仍返回旧版本，\n  里面的 apkUrl 就指向旧 APK。现在 updateUrls() 给每个地址追加 ?ts=时间戳绕过缓存，\n  UpdateChecker 请求同时带 Cache-Control: no-cache, no-store\n【注意】1.4.6 及更早版本没有这个修复，需要**手动下载本版安装一次**，之后自动更新恢复正常\n【含 1.5.6】选择文本残留、流式行距一致（heightIn toDp）、镜像并发测速 + 自绘进度条\n【含 1.5.5】长按面板阴影延迟",
   "force": false
 }
