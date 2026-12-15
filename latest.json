@@ -1,9 +1,9 @@
 {
-  "versionCode": 10602,
-  "versionName": "1.6.2",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.6.2/deepseek-1.6.2.apk",
-  "sha256": "9bfd783db2cc1f8012adb5c394cd0f2a9806bdaf95c7d03aa69aeca558e45dea",
+  "versionCode": 10605,
+  "versionName": "1.6.5",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.6.5/deepseek-1.6.5.apk",
+  "sha256": "8c097d4457669350267a86cb985d870f453e7f1bb0cfa9cdfbaf47926322b7a9",
   "size": 12654921,
-  "notes": "1.6.2 定稿：排版视觉优化 + 搜索卡片 UI\n【列表续行缩进】有序/无序列表的续行（没有自己的标记）之前不缩进，\n  导致小标题有缩进而下面正文顶格。现在续行与列表项对齐（18dp + 嵌套缩进）\n【视觉拥挤】段落/块间距从 10dp 调到 14dp（流式与非流式两条路径统一），\n  特殊格式多的回答不再眼花\n【搜索卡片】第三方接口 + 开启搜索时，DeepSeek /v1/tools/search 的结果会作为\n  ToolSearchFragment 挂到流式消息上，用现有搜索卡片展示（已阅读 N 个网页，可点开列表）\n【含 1.6.0】DeepSeek 独立搜索 API 接入（结果注入 system）",
+  "notes": "1.6.5 定稿：发送回底 + 后台输入态 + 思考壳固定高度 + 滚动策略\n【发送后立即回底】之前只把 followBottom 置 true，真正滚动要等另一个 effect 的条件判断\n  （suppressAutoScroll/dragging 都可能拦住）。现在用户消息数变化时直接强制滚到底\n【切后台不保留输入态】官方行为：ON_STOP 清焦点 + 收键盘（之前反而保留了输入态）\n【思考壳】思考中固定高度 260dp，内容在窗内滚动跟随、外层列表不动；标题前加官方上下双箭头\n【滚动跟随】正文阶段缓动最多 2 次（长文本只象征性跟两下）；思考阶段只滚到思考块位置就停\n【排版】列表续行缩进对齐、段落间距 14dp\n【搜索结果】第三方接口 + 搜索时 DeepSeek /v1/tools/search 结果挂成搜索卡片\n【含 1.6.2】列表缩进与间距",
   "force": false
 }
