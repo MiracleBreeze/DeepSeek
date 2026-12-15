@@ -1,9 +1,9 @@
 {
-  "versionCode": 10600,
-  "versionName": "1.6.0",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.6.0/deepseek-1.6.0.apk",
-  "sha256": "031481dfb916c3a6969d5a3e52b7d7a04fbcab274a474941433ca86c606029a9",
+  "versionCode": 10602,
+  "versionName": "1.6.2",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.6.2/deepseek-1.6.2.apk",
+  "sha256": "9bfd783db2cc1f8012adb5c394cd0f2a9806bdaf95c7d03aa69aeca558e45dea",
   "size": 12654921,
-  "notes": "1.6.0 定稿：第三方接口可调用 DeepSeek 搜索 API\n【为什么之前不搜】OpenAiCompatBackend 里发的是 DeepSeek 专有的 deepseek_web_search tool，\n  只有 DeepSeek 官方认；第三方 provider 的 serverToolsSupported 默认 false，等于从来不搜\n【现在】开启搜索 + 使用第三方接口时，先调 DeepSeek 独立搜索接口 POST /v1/tools/search\n  （用设置里的官方 API Key），把标题/URL/摘要注入 system，再发给第三方模型\n  官方接口仍走原来的 server tool 搜索，不重复调用\n【计费】DeepSeek 搜索 API 按次计费（$0.75 / 1K 次），只在开启搜索且用第三方接口时触发\n【含 1.5.9】旧下载任务清理、含 1.5.8 第三方接口 API key 误判修复",
+  "notes": "1.6.2 定稿：排版视觉优化 + 搜索卡片 UI\n【列表续行缩进】有序/无序列表的续行（没有自己的标记）之前不缩进，\n  导致小标题有缩进而下面正文顶格。现在续行与列表项对齐（18dp + 嵌套缩进）\n【视觉拥挤】段落/块间距从 10dp 调到 14dp（流式与非流式两条路径统一），\n  特殊格式多的回答不再眼花\n【搜索卡片】第三方接口 + 开启搜索时，DeepSeek /v1/tools/search 的结果会作为\n  ToolSearchFragment 挂到流式消息上，用现有搜索卡片展示（已阅读 N 个网页，可点开列表）\n【含 1.6.0】DeepSeek 独立搜索 API 接入（结果注入 system）",
   "force": false
 }
