@@ -1,9 +1,9 @@
 {
-  "versionCode": 10509,
-  "versionName": "1.5.9",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.5.9/deepseek-1.5.9.apk",
-  "sha256": "375e561ec220ee8ecc1a868c093822d0a2065c7a13b54f5e30dfdb96926641c3",
+  "versionCode": 10600,
+  "versionName": "1.6.0",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.6.0/deepseek-1.6.0.apk",
+  "sha256": "031481dfb916c3a6969d5a3e52b7d7a04fbcab274a474941433ca86c606029a9",
   "size": 12654921,
-  "notes": "1.5.9 定稿：清理历史遗留的旧下载任务\n【下载管理器显示 1.4 / 卡 0%】resumeIfNeeded 之前无条件恢复 prefs 里存的 download_id，\n  而这个 id 很可能是从 1.4.x 时代留下的旧任务（系统下载管理器里那条通知就是它）。\n  现在记录 versionCode；恢复时若 versionCode <= 当前版本（含旧数据 vc=0）就清掉 prefs 和\n  单例里残留的下载态，界面不会再显示正在下载 1.4\n【含 1.5.8】第三方接口 API key 误判（send 无条件检查官方 key）、providers 默认同步、active_id\n【注意】请手动装本版；装好后更新检查会直接给出比当前版本新的包",
+  "notes": "1.6.0 定稿：第三方接口可调用 DeepSeek 搜索 API\n【为什么之前不搜】OpenAiCompatBackend 里发的是 DeepSeek 专有的 deepseek_web_search tool，\n  只有 DeepSeek 官方认；第三方 provider 的 serverToolsSupported 默认 false，等于从来不搜\n【现在】开启搜索 + 使用第三方接口时，先调 DeepSeek 独立搜索接口 POST /v1/tools/search\n  （用设置里的官方 API Key），把标题/URL/摘要注入 system，再发给第三方模型\n  官方接口仍走原来的 server tool 搜索，不重复调用\n【计费】DeepSeek 搜索 API 按次计费（$0.75 / 1K 次），只在开启搜索且用第三方接口时触发\n【含 1.5.9】旧下载任务清理、含 1.5.8 第三方接口 API key 误判修复",
   "force": false
 }
