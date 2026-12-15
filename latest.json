@@ -1,9 +1,9 @@
 {
-  "versionCode": 10409,
-  "versionName": "1.4.9",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.4.9/deepseek-1.4.9.apk",
-  "sha256": "243988ec1ed5b5d426a17d891f5f73360a8bc449627fca42aa865e1f2cd6b7f7",
+  "versionCode": 10500,
+  "versionName": "1.5.0",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.5.0/deepseek-1.5.0.apk",
+  "sha256": "7519431bce4b5757d78b81e0881afc554f45a43832d150294efca3ec7ab2d288",
   "size": 16800185,
-  "notes": "1.4.9 定稿：头像裁剪（可调取景范围）\n【头像裁剪】选图后不再直接压到 512 保存，而是先进入裁剪页：圆形取景区、\n  单指拖动调整位置、双指缩放（1x~4x，带边界限制），确认后按当前取景裁出正方形再保存\n【含 1.4.8】思考区搜索卡片改底部弹层（不再原地展开）、弹层去分隔线、N 个网页文字深灰\n【含 1.4.7】DownloadManager 进度用 info.size 兜底、query 移 IO\n【含 1.4.6】头像加入同步 + 同步后刷新界面",
+  "notes": "1.5.0 定稿：表格宽度自适应屏幕\n【表格宽度】之前每列 clamp 72~240dp，总宽超过屏幕时保持原宽并横向滚动，2 列就可能 480dp。\n  现在：比屏幕窄 → 放大填满；比屏幕宽但压到最小列宽(56dp)能放下 → 压缩到屏幕宽（不再滚动）；\n  只有列太多、压到 56dp 都放不下才横向滚动\n【含 1.4.9】头像裁剪（拖动+双指缩放调取景）\n【含 1.4.8】思考区搜索卡片改底部弹层、弹层去分隔线、N 个网页文字深灰",
   "force": false
 }
