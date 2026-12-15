@@ -1,9 +1,9 @@
 {
-  "versionCode": 10501,
-  "versionName": "1.5.1",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.5.1/deepseek-1.5.1.apk",
-  "sha256": "a6113ca148d95703d6f59ecc52d7ba351f9002c5e0548292c9405139c01cfba7",
+  "versionCode": 10502,
+  "versionName": "1.5.2",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.5.2/deepseek-1.5.2.apk",
+  "sha256": "698b1e70ae44204c1e0ee9c8db3ecab05f59b9bbb6f1b2ae35fe1b553a6f06dc",
   "size": 16800185,
-  "notes": "1.5.1 定稿：流式自动跟随改对路径 + 删除强制回底部\n【自动跟随没效果】之前 snapshotFlow { streamingLength } 监听的是普通局部变量（不是 State），\n  不会重新发射。改用 snapshotFlow { listState.layoutInfo } —— 内容变高时 layoutInfo 一定失效重发；\n  用「最后一项底部与 viewportEndOffset 的差」算 gap，gap>0 且 followBottom 为 true 才 animateScrollBy\n  参考 Stream SDK AIConversation / ente ChatMessages 的「是否在底部」判定\n【删除强制回底部】storeVersion 变化（数据变更/同步）不再 scrollToItem；\n  restoreTick 只在**会话 id 真的变化**时才滚到底 —— 之前 refreshFromStore（从链接返回）\n  也会触发 restore → 强制拉到底，打断用户正在看的位置\n【含 1.5.0】表格宽度自适应（压到列最小宽 56dp，放得下就不横向滚动）",
+  "notes": "1.5.2 定稿：修自动同步不生效\n【自触发死循环】sync 成功后 SessionStoreBus.bump() → storeVersion 变化 → 界面再次 autoSync\n  → 被 15s 节流挡住 → 死循环空转，还会吃掉用户真实变更那次 autoSync 的时间窗。\n  sync 自己不再 bump\n【数据变更传不上去】storeVersion 每次变化都起一个新 LaunchedEffect，多个并发 delay 5s 后\n  一起调 autoSync，15s 节流只放行第一个，后面全被挡。现在变更触发用 force=true 绕过节流\n【进 App 不自动拉】之前要等 3 分钟才有第一次同步；现在进 App 立即同步一次（force）\n【token 过期静默跳过】之前 loggedIn=false 直接 return，用户只看到自动同步不生效。\n  现在检测 expired，记原因并让账号页跳登录页（用户名预填）\n【含 1.5.1】自动跟随改监听 layoutInfo、删除强制回底部",
   "force": false
 }
