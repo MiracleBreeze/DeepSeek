@@ -1,9 +1,9 @@
 {
-  "versionCode": 10608,
-  "versionName": "1.6.8",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.6.8/deepseek-1.6.8.apk",
-  "sha256": "cade87e8885cc6b637bcc28805e39cb854167f11a2e0d189cc9bd27bd0bb7fdc",
+  "versionCode": 10609,
+  "versionName": "1.6.9",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.6.9/deepseek-1.6.9.apk",
+  "sha256": "2e231de2d4283ac1272384c47b1f82aa7915e0ed5b22c89b6138065b40269f44",
   "size": 12654921,
-  "notes": "1.6.8 定稿：思考块区分输出中/输出后 + 滚动跟随恢复\n【思考块】输出中：收起 = 固定高度滚动窗（内容可见、窗内自动滚），展开 = 全文；\n  输出完成后：恢复原样（收起 = 折叠隐藏，展开 = 全文）。\n  默认收起，点整行展开/收回；箭头双箭头 ↔ 向下单箭头\n【滚动跟随】修掉上一版把跟随改没的问题：effect 闭包里直接读 state 参数会一直拿到旧值，\n  导致永远判定「没开始回答」→ 不滚动。改用 rememberUpdatedState(state) 读最新值；\n  正文阶段恢复为单次 animateScrollBy（追当前 gap，上限 700dp）\n【含 1.6.7】滚动曲线、思考块点击交互",
+  "notes": "1.6.9 定稿：第三方搜索改为先搜再答 + 出字限速 + 下载进度\n【搜索】先搜索再回答：搜索移进 stream() 协程，先挂「正在搜索」状态，出结果后再发起对话请求；\n  收尾时把搜索片段和引用角标一并带上（之前 finalMessage 从 reducer 取会丢掉搜索片段 →\n  来源只显示一下就没了）；搜索结果生成 citations → 正文角标和来源列表都能显示\n【出字限速】揭示速率钳到 1 字/40ms（≈25 字/秒），去掉预测延迟>2s 直接跳最新那支 ——\n  淡入 120ms 一定跟得上，不再字跑前面、fade-in 追后面\n【下载进度】日志确认：下载 1 秒内就完成了（22:18:57.857 p=0 → 22:18:58.873 p=100），\n  500ms 轮询只能采到两个点。不是进度逻辑坏了，是下载太快",
   "force": false
 }
