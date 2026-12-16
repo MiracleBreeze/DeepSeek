@@ -1,9 +1,9 @@
 {
-  "versionCode": 10606,
-  "versionName": "1.6.6",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.6.6/deepseek-1.6.6.apk",
-  "sha256": "9f99ba881f47a33bc5c94cd5c1f5cc7acf201bd090923e06b5da211d7ffca25d",
+  "versionCode": 10607,
+  "versionName": "1.6.7",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.6.7/deepseek-1.6.7.apk",
+  "sha256": "039c533133874cbe7f085a171f37e349f1677d10ba3d4287427b1d1f3090942e",
   "size": 12654921,
-  "notes": "1.6.6 定稿：思考阶段四处修复\n1. 官方「正在思考」四字循环扫光特效：用 Brush.linearGradient 在标题文字上做无限循环高光\n2. 思考内容也用正文同一套流式效果（MarkdownText 接 tailAlpha）\n3. 「已思考」标识：思考结束（正文开始）立即显示，不再等正文输出完\n4. 输出中强制回上一条回复前：思考阶段外层列表不再 scrollToItem（瞬跳把列表顶上去），不滚动；\n   正文阶段缓动最多 2 次\n【去掉底部三点加载】正文流式输出时不再在末尾显示 MessageStatusIndicator(Dots)\n【上下双箭头】位置改到「正在思考」后面，且思考开始输出内容后才 fade-in",
+  "notes": "1.6.7 定稿：思考块点击交互 + 滚动曲线\n【思考块】收起 = 固定高度滚动窗（内容仍可见、窗内滚）；展开 = 不限高显示全部。\n  默认收起；点整行（正在思考 + 箭头）展开，再点收回；双箭头 ↔ 向下单箭头\n【滚动曲线】正文跟随改为阻尼滑轨：每帧收敛剩余 gap 的 12%（ease-out），\n  不再是滚两次的离散循环\n【含 1.6.6】正在思考扫光特效、思考内容流式、已思考时机、去掉底部三点、箭头淡入",
   "force": false
 }
