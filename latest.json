@@ -1,9 +1,9 @@
 {
-  "versionCode": 10605,
-  "versionName": "1.6.5",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.6.5/deepseek-1.6.5.apk",
-  "sha256": "8c097d4457669350267a86cb985d870f453e7f1bb0cfa9cdfbaf47926322b7a9",
+  "versionCode": 10606,
+  "versionName": "1.6.6",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.6.6/deepseek-1.6.6.apk",
+  "sha256": "9f99ba881f47a33bc5c94cd5c1f5cc7acf201bd090923e06b5da211d7ffca25d",
   "size": 12654921,
-  "notes": "1.6.5 定稿：发送回底 + 后台输入态 + 思考壳固定高度 + 滚动策略\n【发送后立即回底】之前只把 followBottom 置 true，真正滚动要等另一个 effect 的条件判断\n  （suppressAutoScroll/dragging 都可能拦住）。现在用户消息数变化时直接强制滚到底\n【切后台不保留输入态】官方行为：ON_STOP 清焦点 + 收键盘（之前反而保留了输入态）\n【思考壳】思考中固定高度 260dp，内容在窗内滚动跟随、外层列表不动；标题前加官方上下双箭头\n【滚动跟随】正文阶段缓动最多 2 次（长文本只象征性跟两下）；思考阶段只滚到思考块位置就停\n【排版】列表续行缩进对齐、段落间距 14dp\n【搜索结果】第三方接口 + 搜索时 DeepSeek /v1/tools/search 结果挂成搜索卡片\n【含 1.6.2】列表缩进与间距",
+  "notes": "1.6.6 定稿：思考阶段四处修复\n1. 官方「正在思考」四字循环扫光特效：用 Brush.linearGradient 在标题文字上做无限循环高光\n2. 思考内容也用正文同一套流式效果（MarkdownText 接 tailAlpha）\n3. 「已思考」标识：思考结束（正文开始）立即显示，不再等正文输出完\n4. 输出中强制回上一条回复前：思考阶段外层列表不再 scrollToItem（瞬跳把列表顶上去），不滚动；\n   正文阶段缓动最多 2 次\n【去掉底部三点加载】正文流式输出时不再在末尾显示 MessageStatusIndicator(Dots)\n【上下双箭头】位置改到「正在思考」后面，且思考开始输出内容后才 fade-in",
   "force": false
 }
