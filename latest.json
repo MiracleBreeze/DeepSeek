@@ -1,9 +1,9 @@
 {
-  "versionCode": 10609,
-  "versionName": "1.6.9",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.6.9/deepseek-1.6.9.apk",
-  "sha256": "2e231de2d4283ac1272384c47b1f82aa7915e0ed5b22c89b6138065b40269f44",
+  "versionCode": 10700,
+  "versionName": "1.7.0",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.7.0/deepseek-1.7.0.apk",
+  "sha256": "7e2dc853989e5ea1bc8077faf7b862ea379ece3e4e5e1adbc382e1486100d52f",
   "size": 12654921,
-  "notes": "1.6.9 定稿：第三方搜索改为先搜再答 + 出字限速 + 下载进度\n【搜索】先搜索再回答：搜索移进 stream() 协程，先挂「正在搜索」状态，出结果后再发起对话请求；\n  收尾时把搜索片段和引用角标一并带上（之前 finalMessage 从 reducer 取会丢掉搜索片段 →\n  来源只显示一下就没了）；搜索结果生成 citations → 正文角标和来源列表都能显示\n【出字限速】揭示速率钳到 1 字/40ms（≈25 字/秒），去掉预测延迟>2s 直接跳最新那支 ——\n  淡入 120ms 一定跟得上，不再字跑前面、fade-in 追后面\n【下载进度】日志确认：下载 1 秒内就完成了（22:18:57.857 p=0 → 22:18:58.873 p=100），\n  500ms 轮询只能采到两个点。不是进度逻辑坏了，是下载太快",
+  "notes": "1.7.0 定稿：第三方搜索改为条件式（客户端 function calling）\n【之前的问题】我在 send 里无条件预先调 /v1/tools/search 再注入 system —— 不管问题\n  适不适合搜索都去搜，和官方完全不一样。官方是**声明 tools、由模型自己决定**是否调用。\n【现在】第三方（OpenAI 兼容）走客户端 function calling：请求里声明 web_search 工具\n  （tool_choice=auto），模型返回 tool_calls 时才执行 DeepSeek /v1/tools/search，\n  把结果以 role=tool 回填，再让模型据此作答（最多 3 轮）。\n  官方接口不变：仍走 server tool。\n【搜索卡片】模型真正调用搜索时（StreamChunk.WebSearch）才挂搜索卡片，\n  并生成 citations → 正文角标和来源列表都能显示\n【含 1.6.9】出字限速（1 字/40ms）",
   "force": false
 }
