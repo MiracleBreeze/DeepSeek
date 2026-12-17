@@ -1,9 +1,9 @@
 {
-  "versionCode": 10701,
-  "versionName": "1.7.1",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.7.1/deepseek-1.7.1.apk",
-  "sha256": "723188213df5cb9b221b8c97ba5d8e60aeed0320896c87b9fbc96fabd499f11e",
+  "versionCode": 10702,
+  "versionName": "1.7.2",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.7.2/deepseek-1.7.2.apk",
+  "sha256": "0d74a2f9ec0e4dfa69ce19b199f443b7274c48b60a7a831cb9ea5a60f983606f",
   "size": 12671305,
-  "notes": "1.7.1 定稿：滚动跟随改为「正文开头锚点 clamp」\n【官方机制】不是按次数滚：一直跟随到底，但上界是「正文开头对齐视口顶部」。\n  回答还短时够不着，照常跟随；正文开头到达视口顶部就停住，新文本在下方增长\n  （参考 flutter_gen_ai_chat_ui 的 maintainStreamingPin / scrollToFirstResponseMessage）\n【实现】量出正文块与列表视口顶部的 root y，滚动量取 min(距底 gap, 正文开头到视口顶的距离)；\n  新一轮流式开始时清掉旧锚点\n【含 1.7.0】第三方搜索改为条件式（客户端 function calling，模型自己决定是否搜索）",
+  "notes": "1.7.2 定稿：修下载进度 0% 直接跳 100%（是我上一版的兜底写错了）\n【真正原因】我上一版为了防 COLUMN_BYTES_DOWNLOADED_SO_FAR 不更新，加了\n  maxOf(soFarDm, 文件长度) 兜底。但 AOSP 的 DownloadThread 会先\n  posix_fallocate(outFd, 0, totalBytes) 预分配整个文件 —— 文件长度从下载一开始\n  就是完整大小，于是 maxOf 恒等于 total，进度立刻 100%。\n  日志证据：status=2（STATUS_RUNNING，不是 SUCCESSFUL）时就已经 p=100\n【修复】去掉 File.length() 兜底，只用 DownloadManager 自己的\n  COLUMN_BYTES_DOWNLOADED_SO_FAR；total 仍用 latest.json 的 size 兜底\n【实测】服务端下载同一个 APK 需要约 50 秒（250KB/s），不是 1 秒",
   "force": false
 }
