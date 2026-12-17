@@ -1,9 +1,9 @@
 {
-  "versionCode": 10702,
-  "versionName": "1.7.2",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.7.2/deepseek-1.7.2.apk",
-  "sha256": "0d74a2f9ec0e4dfa69ce19b199f443b7274c48b60a7a831cb9ea5a60f983606f",
+  "versionCode": 10703,
+  "versionName": "1.7.3",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.7.3/deepseek-1.7.3.apk",
+  "sha256": "30a1f9b031bea997fad5ff8838c6abb76891e84fda2da5e4097f29d439094265",
   "size": 12671305,
-  "notes": "1.7.2 定稿：修下载进度 0% 直接跳 100%（是我上一版的兜底写错了）\n【真正原因】我上一版为了防 COLUMN_BYTES_DOWNLOADED_SO_FAR 不更新，加了\n  maxOf(soFarDm, 文件长度) 兜底。但 AOSP 的 DownloadThread 会先\n  posix_fallocate(outFd, 0, totalBytes) 预分配整个文件 —— 文件长度从下载一开始\n  就是完整大小，于是 maxOf 恒等于 total，进度立刻 100%。\n  日志证据：status=2（STATUS_RUNNING，不是 SUCCESSFUL）时就已经 p=100\n【修复】去掉 File.length() 兜底，只用 DownloadManager 自己的\n  COLUMN_BYTES_DOWNLOADED_SO_FAR；total 仍用 latest.json 的 size 兜底\n【实测】服务端下载同一个 APK 需要约 50 秒（250KB/s），不是 1 秒",
+  "notes": "1.7.3 定稿：流式揭示两个问题的修复\n【出字太慢】上一版把揭示速率钳到 1 字/40ms（25 字/秒），明显慢于模型输出、正文积压。\n  现在放回 1 字/6ms（≈167 字/秒）——淡入同步不再靠限速来凑\n【揭示错位（前面已出来、后面一大块没淡入）】根因在淡入时间表的排期方式：\n  之前每个字用 lastWordAt + 8ms 往后预排未来的淡入时刻。一次新到很多字时，\n  前几个 elapsed>0 已开始淡入，后面几十个 startAt 还在未来（elapsed<0 → 被底色完全盖住）。\n  现在每个新字一律从「到达那一刻」开始淡入，同批内只按 i/4 ms 轻微错开，不再预约未来。\n  另删掉不再使用的 CHAR_STAGGER_MS / lastWordAt\n【含 1.7.2】下载进度 0% 直接跳 100% 的修复（去掉 File.length 兜底）",
   "force": false
 }
