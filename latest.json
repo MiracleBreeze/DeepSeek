@@ -1,9 +1,9 @@
 {
-  "versionCode": 10705,
-  "versionName": "1.7.5",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.7.5/deepseek-1.7.5.apk",
-  "sha256": "439ad5e7e3e5a4e8505aa64ec61ac69dcad7026e2bb0859b92e6856979ec5f06",
+  "versionCode": 10706,
+  "versionName": "1.7.6",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.7.6/deepseek-1.7.6.apk",
+  "sha256": "93847bcf78731cfc63a806819aab809545c9e0baa1b109b39219ada7043553a2",
   "size": 12654921,
-  "notes": "1.7.5 定稿：思考栏在正文开始时立即切换为「已思考」\n【问题】正文开始输出后，思考栏仍显示「正在思考」，直到正文全部输出完才显示「已思考」。\n【根因】流式显示的 fragments 被整体替换成只含一个 ResponseFragment，ThinkFragment 被丢掉，\n  正文开始时 ThinkBlock 就不渲染了（思考栏在视觉上消失），等流结束状态变非 WIP 才重新出现。\n【修复】只替换 ResponseFragment 的 content，保留其余片段（ThinkFragment、搜索卡片等）。\n  正文开始的那一刻 thinkFragment 仍在、answerStarted 立即为 true，标题立刻切到「已思考」。\n【含 1.7.4】下载改回自带流式下载（系统 DownloadManager 在 Android 14 上 COLUMN_BYTES_DOWNLOADED_SO_FAR\n  下载期间恒为 0，只有 0%/100% 两态）；流式输出闪动修复（key 按块索引而非块文本）",
+  "notes": "1.7.6 定稿：滚动跟随改成逐帧循环，并按三种情况分别处理\n【为什么不稳定】之前用 snapshotFlow + collectLatest + animateScrollBy：\n  流式时 layoutInfo 每帧都在变，snapshotFlow 重发就把上一段动画取消掉，\n  动画经常没滚完就被打断 —— 表现就是有时跟、有时不跟。\n  现在改成逐帧算 gap 再 scrollBy（不用动画），每帧都是确定的。\n【三档行为】\n  1) 思考阶段（正文未开始）：自动滑到底，让整个思考固定框完整露出\n  2) 短文本（正文高度 < 视口高度）：不套锚点上界，一次滑到底\n  3) 长文本：锚点 clamp，正文开头到达视口顶部就停（上界是正文开头）\n【速度】思考/短文本 2400dp/s（尽快），长文本 900dp/s（缓动）\n【含 1.7.5】思考栏在正文开始时立即切「已思考」；1.7.4 下载改用自带流式下载",
   "force": false
 }
