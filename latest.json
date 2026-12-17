@@ -1,9 +1,9 @@
 {
-  "versionCode": 10700,
-  "versionName": "1.7.0",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.7.0/deepseek-1.7.0.apk",
-  "sha256": "7e2dc853989e5ea1bc8077faf7b862ea379ece3e4e5e1adbc382e1486100d52f",
-  "size": 12654921,
-  "notes": "1.7.0 定稿：第三方搜索改为条件式（客户端 function calling）\n【之前的问题】我在 send 里无条件预先调 /v1/tools/search 再注入 system —— 不管问题\n  适不适合搜索都去搜，和官方完全不一样。官方是**声明 tools、由模型自己决定**是否调用。\n【现在】第三方（OpenAI 兼容）走客户端 function calling：请求里声明 web_search 工具\n  （tool_choice=auto），模型返回 tool_calls 时才执行 DeepSeek /v1/tools/search，\n  把结果以 role=tool 回填，再让模型据此作答（最多 3 轮）。\n  官方接口不变：仍走 server tool。\n【搜索卡片】模型真正调用搜索时（StreamChunk.WebSearch）才挂搜索卡片，\n  并生成 citations → 正文角标和来源列表都能显示\n【含 1.6.9】出字限速（1 字/40ms）",
+  "versionCode": 10701,
+  "versionName": "1.7.1",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.7.1/deepseek-1.7.1.apk",
+  "sha256": "723188213df5cb9b221b8c97ba5d8e60aeed0320896c87b9fbc96fabd499f11e",
+  "size": 12671305,
+  "notes": "1.7.1 定稿：滚动跟随改为「正文开头锚点 clamp」\n【官方机制】不是按次数滚：一直跟随到底，但上界是「正文开头对齐视口顶部」。\n  回答还短时够不着，照常跟随；正文开头到达视口顶部就停住，新文本在下方增长\n  （参考 flutter_gen_ai_chat_ui 的 maintainStreamingPin / scrollToFirstResponseMessage）\n【实现】量出正文块与列表视口顶部的 root y，滚动量取 min(距底 gap, 正文开头到视口顶的距离)；\n  新一轮流式开始时清掉旧锚点\n【含 1.7.0】第三方搜索改为条件式（客户端 function calling，模型自己决定是否搜索）",
   "force": false
 }
