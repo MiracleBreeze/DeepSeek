@@ -1,9 +1,9 @@
 {
-  "versionCode": 10703,
-  "versionName": "1.7.3",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.7.3/deepseek-1.7.3.apk",
-  "sha256": "30a1f9b031bea997fad5ff8838c6abb76891e84fda2da5e4097f29d439094265",
-  "size": 12671305,
-  "notes": "1.7.3 定稿：流式揭示两个问题的修复\n【出字太慢】上一版把揭示速率钳到 1 字/40ms（25 字/秒），明显慢于模型输出、正文积压。\n  现在放回 1 字/6ms（≈167 字/秒）——淡入同步不再靠限速来凑\n【揭示错位（前面已出来、后面一大块没淡入）】根因在淡入时间表的排期方式：\n  之前每个字用 lastWordAt + 8ms 往后预排未来的淡入时刻。一次新到很多字时，\n  前几个 elapsed>0 已开始淡入，后面几十个 startAt 还在未来（elapsed<0 → 被底色完全盖住）。\n  现在每个新字一律从「到达那一刻」开始淡入，同批内只按 i/4 ms 轻微错开，不再预约未来。\n  另删掉不再使用的 CHAR_STAGGER_MS / lastWordAt\n【含 1.7.2】下载进度 0% 直接跳 100% 的修复（去掉 File.length 兜底）",
+  "versionCode": 10705,
+  "versionName": "1.7.5",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.7.5/deepseek-1.7.5.apk",
+  "sha256": "439ad5e7e3e5a4e8505aa64ec61ac69dcad7026e2bb0859b92e6856979ec5f06",
+  "size": 12654921,
+  "notes": "1.7.5 定稿：思考栏在正文开始时立即切换为「已思考」\n【问题】正文开始输出后，思考栏仍显示「正在思考」，直到正文全部输出完才显示「已思考」。\n【根因】流式显示的 fragments 被整体替换成只含一个 ResponseFragment，ThinkFragment 被丢掉，\n  正文开始时 ThinkBlock 就不渲染了（思考栏在视觉上消失），等流结束状态变非 WIP 才重新出现。\n【修复】只替换 ResponseFragment 的 content，保留其余片段（ThinkFragment、搜索卡片等）。\n  正文开始的那一刻 thinkFragment 仍在、answerStarted 立即为 true，标题立刻切到「已思考」。\n【含 1.7.4】下载改回自带流式下载（系统 DownloadManager 在 Android 14 上 COLUMN_BYTES_DOWNLOADED_SO_FAR\n  下载期间恒为 0，只有 0%/100% 两态）；流式输出闪动修复（key 按块索引而非块文本）",
   "force": false
 }
