@@ -1,9 +1,9 @@
 {
-  "versionCode": 10800,
-  "versionName": "1.8.0",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.8.0/deepseek-1.8.0.apk",
-  "sha256": "16ecd163e1d9cdbe0d9b9b7707da7c8332298ce29b182a2c2d9fa24e2cc9b97e",
+  "versionCode": 10801,
+  "versionName": "1.8.1",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.8.1/deepseek-1.8.1.apk",
+  "sha256": "8d5ec14d7cbe639fbbfa92541335e8937ae24e053d827af233692c7e79d3d152",
   "size": 12671305,
-  "notes": "1.8.0：一次覆盖全部问题的诊断版（只加日志，不改行为）\n17 个诊断点，覆盖你提到的每一件事：\n【搜索搜索不到/轮数过多】stage=search：HTTP 状态码、响应体前 200 字、results[] 是否存在、\n  结果条数、异常类型；stage=stream 的 websearch/tool-started 记录每轮 query 与结果数\n【正文不输出/搜索后没正文】stage=stream：first-content 时刻、reducer-after-1st-content\n  的 answerLen 与 fragments 类型、done 时各计数、finish-fail 原因、final-frags 顺序\n【思考后卡住、正文一次性吐出】stage=ui：界面每帧拿到的 live/reveal 长度、ansLen、\n  fragments 类型、status；stage=scroll：step/gap/upper/answerStarted/isShort/\n  answerTop/listTop/h（每 200ms 一条），以及 skip 的 follow/suppress/dragging\n【搜索卡片堆底部】final-frags 的 fragments 顺序 + stream 的 tool-started/websearch 轮次\n测一次发一条消息（最好带搜索），日志在服务器 /var/www/crashlog/ 按时间取。",
+  "notes": "1.8.1：同步修复 + 搜索前置校验 + 正文流式\n【同步：数据同步不过来】prefs 合并前有个门 remoteNewerThanLocalPrefs：只要本地\n  任何 prefs 文件比远端新一次，整块合并（含 API Key、头像、设置）就被跳过。\n  现在无条件按 key 并集合并。\n【同步：感受不到瞬间完成】之前每次都是 HEAD+GET+PUT 三次全量 zip 往返。\n  现在记下上次同步到的版本号：HEAD 版本没变就直接返回（毫秒级），真有新数据才下载。\n  启动同步改走非 force 路径以命中快速路径；本地有改动仍由 storeVersion 触发 force 全量。\n【同步：被操作打断后丢弃】正在同步时的调用之前直接丢弃，现在记待补跑标记，\n  跑完立刻再同步一次；同步完成后通过 syncTick 通知界面刷新（之前拉下来也不刷新）。\n【搜索全空/空转】日志证据：14 次搜索全部 skip blank key/query —— 官方 API Key 为空。\n  模型拿不到结果就一直搜（跑满 8 轮）。现在发消息前先检查：第三方接口+开搜索而\n  官方 Key 为空时直接提示去配 Key，不让它空转。\n【正文一次性吐出】上一版把正文攒成 contentBuf 到轮末才 emit（logger: contentChunks=1）。\n  现在改回逐块即时 emit，过渡话仍归思考区。\n保留全部诊断日志（stage=stream/search/scroll/ui/sync-time）",
   "force": false
 }
