@@ -1,9 +1,9 @@
 {
-  "versionCode": 10802,
-  "versionName": "1.8.2",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.8.2/deepseek-1.8.2.apk",
-  "sha256": "f8522c1f4ff903981b8c892630c129fa317326c0e999e0345153a1e1d17636b3",
+  "versionCode": 10803,
+  "versionName": "1.8.3",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.8.3/deepseek-1.8.3.apk",
+  "sha256": "ec19fd21234abcfd5624e6563d89df1ab34244a17d93e860b23e5edd1e6e7b77",
   "size": 12671305,
-  "notes": "1.8.2：更新下载改成真正的前台服务（之前是假后台）\n【之前】UpdateDownloader 只是把下载跑在全局 CoroutineScope 里 —— 没有前台服务、\n  没有通知、没有申请任何后台权限，App 切后台/锁屏后进程被系统回收，下载就断了。\n【现在】新增 UpdateDownloadService（前台服务）：\n  · manifest 声明 FOREGROUND_SERVICE + FOREGROUND_SERVICE_DATA_SYNC +\n    android:foregroundServiceType 为 dataSync\n  · startForeground 用 FOREGROUND_SERVICE_TYPE_DATA_SYNC（Android 14+ 三处必须一致）\n  · 常驻通知显示下载进度（低优先级渠道，静默）\n  · 下载在服务里跑，切后台/锁屏继续；完成后停服务并写回状态\n【通知权限】13+ 点下载时先申请 POST_NOTIFICATIONS（没有它常驻通知不显示、服务易被结束）\n【状态】isJobActive 现在也看前台服务是否在跑；resumeIfNeeded 在服务还在跑时不误清状态",
+  "notes": "1.8.3：思考固定窗改小 + 滚动跟随「短文本」判定修正\n【思考固定窗太大】固定窗高度 260dp（≈11 行，行高 24sp）改成 192dp（≈8 行，\n  对齐官方思维链滚动窗默认 8 行）。之前一开始输出就把大半个屏幕占掉。\n【滚动跟随规则】第三档「长文本锚点 clamp」没生效：\n  日志实测 isShort=true upper=MAX 一路滚到底。\n  原因是短文本判定用 answerHeightPx in 1f..viewportH —— 只看正文块高度，\n  661px 在 700px 视口里被判成\"短\"。\n  现在改成看整条回答能否一屏放下：answerTop - listTop + answerHeight <= viewportH。\n  三条规则回到原位：思考阶段滑到底 / 短文本一次滑到底 / 长文本锚点 clamp 到正文开头。",
   "force": false
 }
