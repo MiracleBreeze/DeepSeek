@@ -1,9 +1,9 @@
 {
-  "versionCode": 10805,
-  "versionName": "1.8.5",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.8.5/deepseek-1.8.5.apk",
-  "sha256": "5bbe24ec61300683e0e4a0fbb75588a806c3d0c512cd980a2231a7ef992cc00e",
+  "versionCode": 10806,
+  "versionName": "1.8.6",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.8.6/deepseek-1.8.6.apk",
+  "sha256": "d9af6e5dec86f5754014932c4952bab93d255c0507a85596d94c446e2cb03b70",
   "size": 12671305,
-  "notes": "1.8.5：上下文窗口提上去（DeepSeek 官方策略：靠长上下文不靠摘要）\n【对照官方】DeepSeek-V4 起 1M 上下文是所有官方服务标配（api-docs 2026-04-24），\n  官方 App 服务端窗口 1,015,808 —— 官方**不压缩**，整段历史直接喂模型。\n  之前我们默认窗口只有 64k，还额外 /2 砍到 32k，长对话很快被压成有损摘要：\n  摘要里语气/格式/人设最先丢失（社区实测：接近窗口上限时模型会忘记早期硬约束）。\n【改动】\n  · 上下文窗口默认 64k → 256k；设置档位改为 64k / 256k / 512k / 1M\n  · 滑动窗口预算不再 /2：只给输出与 system 留窗口的 1/8（至少 8k）\n  · 自动压缩阈值 0.55 → 0.75：尽量留原文，只在快满时才压\n【配套】压缩摘要提示词保留风格/格式/人设要求（上一版已加）\n【测试】ContextBudgetTest 按新默认窗口/阈值更新（340 项全通过）",
+  "notes": "1.8.6：滚动跟随「一次滑动到位」+ 短文本判定修正\n【长文本多次滑动才到锚点】之前用 collectLatest：流式时内容每帧变 → snapshotFlow\n  每帧发射 → 每帧都取消上一段动画，动画永远走不完，看起来就是滑了好几次。\n  现在改用 collect（不打断）+ 动画结束后按最新目标补一次，视觉上是一次到位。\n【短文本完全没滑到底】isShort 判定用了 (answerTop - listTop + answerHeightPx)\n  <= viewportH —— answerTop 是 root 坐标、会随滚动变小，这个值随滚动跳，\n  正文开始那几帧常判成 false 走锚点 clamp；而锚点已对齐时 upper=0 → 目标 0 不滚。\n  现在改为看「距底还差多少」：gap <= 视口高度 就算短文本（滑到底放得下整条回答），\n  与当前滚动位置无关。",
   "force": false
 }
