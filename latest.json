@@ -1,9 +1,9 @@
 {
-  "versionCode": 10803,
-  "versionName": "1.8.3",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.8.3/deepseek-1.8.3.apk",
-  "sha256": "ec19fd21234abcfd5624e6563d89df1ab34244a17d93e860b23e5edd1e6e7b77",
+  "versionCode": 10804,
+  "versionName": "1.8.4",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.8.4/deepseek-1.8.4.apk",
+  "sha256": "eb74e29988cb5a561d2b794febec9fb15c6a13bb27d8df1105d2ba0b6224a3da",
   "size": 12671305,
-  "notes": "1.8.3：思考固定窗改小 + 滚动跟随「短文本」判定修正\n【思考固定窗太大】固定窗高度 260dp（≈11 行，行高 24sp）改成 192dp（≈8 行，\n  对齐官方思维链滚动窗默认 8 行）。之前一开始输出就把大半个屏幕占掉。\n【滚动跟随规则】第三档「长文本锚点 clamp」没生效：\n  日志实测 isShort=true upper=MAX 一路滚到底。\n  原因是短文本判定用 answerHeightPx in 1f..viewportH —— 只看正文块高度，\n  661px 在 700px 视口里被判成\"短\"。\n  现在改成看整条回答能否一屏放下：answerTop - listTop + answerHeight <= viewportH。\n  三条规则回到原位：思考阶段滑到底 / 短文本一次滑到底 / 长文本锚点 clamp 到正文开头。",
+  "notes": "1.8.4：多端同步改增量 + 长对话压缩保风格人设 + 滚动/间距/缩进\n【多端同步：只同步一台设备】之前是整包 PUT 覆盖（LWW 反模式）：哪台设备最后上传，\n  云端就只剩它那份，另一台的改动被整包冲掉。参考 GitHub 上 WatermelonDB 的\n  pullChanges/pushChanges、SpeakMCP 的跨设备会话同步（按 updatedAt 双向比较 +\n  服务端返回的 updatedAt 回写防振荡）、LibreChat 的 CAS + 单调时间戳：\n  · 服务端新增 /sync/oplog：按会话条目存增量（id/updatedAt/data/seq），seq 服务端分配；\n    同一 id 只保留最新一条；服务端做 LWW（旧的不覆盖新的）\n  · 客户端带上自己的游标（oplogSeq）只拉对方的新条目，按 id 合并（updatedAt 大者胜）\n  · 本地只推送有变化的会话条目，不再整包上传；整包 PUT 已移除\n【长对话压缩导致风格/人设失真】参考 claude-code #34489 / #73280、hermes #162201、\n  openclaw #10456/#11089：摘要默认会丢掉语气、格式和排版，语言还会漂移。\n  · 压缩摘要提示词要求显式保留：回复风格（语气/称呼/分点/标题/加粗/代码块/先结论）、\n    用户对格式的硬性要求逐字保留、人设与性格特征\n  · 摘要注入 system 时补一句「继续保持本对话已形成的风格与人设」\n  · 旧摘要长度限制 600 字，避免多次压缩把风格锚点稀释掉\n【滚动跟随】改成一次性阻尼动画（spring）滑到目标锚点，不再逐帧累加滚动（之前像被\n  一次次顶上来）；短文本判定改为整条回答一屏放得下才算短\n【搜索卡片位置】不再堆在思考窗底部：按触发它的那段思考内容插入（切开 ThinkFragment）\n【正文排版】要点/续行去掉缩进；要点之间的间距 2dp → 10dp（之前太挤）\n【会话级预设】确认已存在（侧边栏会话长按菜单）；本次不加新 UI 入口",
   "force": false
 }
