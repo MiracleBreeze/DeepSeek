@@ -1,9 +1,9 @@
 {
-  "versionCode": 10707,
-  "versionName": "1.7.7",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.7.7/deepseek-1.7.7.apk",
-  "sha256": "f5d4e9ccdcefe9fee53e05ad23e90db6deb2c15dfaf3827c97bad93cd05b1aeb",
-  "size": 12654921,
-  "notes": "1.7.7 定稿：第三方搜索的界面与顺序修复 + 下载无响应修复\n【第三方搜索：过渡正文混进正文】多轮 function calling 时，模型在 tool_calls 之前的\n  过渡话被当成真回答 emit 进正文。现在先攒着，确认本轮有 tool_calls 就\n  按 IntermediateContent 归到思考区（合并进已有 ThinkFragment），最终轮才是正文。\n【搜索卡片跳顶/消失】withSearchOnce 把卡片插到 fragments 最前面 → 流结束跳到顶部。\n  改为追加到末尾；并新增 liveSearchFragments 累加器，把流式期间挂的卡片在\n  finalMessage 收尾时合并回去（之前只存在于 streaming，搜索一完就消失）。\n【卡片顺序与状态】新增 ToolSearchStarted：模型一发出 tool_calls 就挂「正在搜索」WIP 卡片，\n  WebSearch 拿到结果后补全成 DONE —— 与官方「先出卡片、再填结果」一致。\n  同一轮多个 query 合并成一张卡片，URL 去重（已阅读 N 个网页不再重复计数）。\n【无网页缩略图】DeepSeekSearch 里 siteIcon 写死 null → 卡片永远只有兜底图标。\n  现在从 URL 推导站点根域 /favicon.ico，Favicon 组件自带缓存与兜底。\n【下载点击无响应】download() 全是阻塞调用，却在 Dispatchers.Main.immediate 上跑，\n  点下载就把主线程卡死。现在整段放 Dispatchers.IO，进度回调回主线程写状态。",
+  "versionCode": 10708,
+  "versionName": "1.7.8",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.7.8/deepseek-1.7.8.apk",
+  "sha256": "6a4f12f824e8db562a69f836d261ee07d7edb4f1bd93690e454d884e7d9d20e2",
+  "size": 12671305,
+  "notes": "1.7.8 定稿：修复「思考结束后卡住、正文最后一次性吐出」+ 搜索轮数用尽无正文\n【卡住根因】滚动跟随的逐帧循环用 while(true) + withFrameNanos 空转：没有滚动需求时\n  它每帧都醒来，把主线程的帧预算吃光，正文到达时的重组和渲染被饿死 ——\n  思考阶段能滚所以正常，一旦思考结束就卡住，等正文全部到达才一次性显示。\n【改法】改成 snapshotFlow 驱动：有滚动需求时短促地逐帧推进，不需要时挂起等待，\n  不空转。\n【搜索轮数用尽无正文（截图里的三张卡+没正文+已停止）】轮数用尽那一轮仍带\n  tool_choice=auto，模型继续返回 tool_calls、content 为空，直接 Done 就什么都没输出。\n  社区已知（sim #5915 / hermes #36239）。现在轮数用尽时带 tool_choice=none 再请求一次，\n  逼模型给出最终文本；轮数上限从 3 提到 8（深度搜索本来就要连搜多轮）。",
   "force": false
 }
