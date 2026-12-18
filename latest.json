@@ -1,9 +1,9 @@
 {
-  "versionCode": 10706,
-  "versionName": "1.7.6",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.7.6/deepseek-1.7.6.apk",
-  "sha256": "93847bcf78731cfc63a806819aab809545c9e0baa1b109b39219ada7043553a2",
+  "versionCode": 10707,
+  "versionName": "1.7.7",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.7.7/deepseek-1.7.7.apk",
+  "sha256": "f5d4e9ccdcefe9fee53e05ad23e90db6deb2c15dfaf3827c97bad93cd05b1aeb",
   "size": 12654921,
-  "notes": "1.7.6 定稿：滚动跟随改成逐帧循环，并按三种情况分别处理\n【为什么不稳定】之前用 snapshotFlow + collectLatest + animateScrollBy：\n  流式时 layoutInfo 每帧都在变，snapshotFlow 重发就把上一段动画取消掉，\n  动画经常没滚完就被打断 —— 表现就是有时跟、有时不跟。\n  现在改成逐帧算 gap 再 scrollBy（不用动画），每帧都是确定的。\n【三档行为】\n  1) 思考阶段（正文未开始）：自动滑到底，让整个思考固定框完整露出\n  2) 短文本（正文高度 < 视口高度）：不套锚点上界，一次滑到底\n  3) 长文本：锚点 clamp，正文开头到达视口顶部就停（上界是正文开头）\n【速度】思考/短文本 2400dp/s（尽快），长文本 900dp/s（缓动）\n【含 1.7.5】思考栏在正文开始时立即切「已思考」；1.7.4 下载改用自带流式下载",
+  "notes": "1.7.7 定稿：第三方搜索的界面与顺序修复 + 下载无响应修复\n【第三方搜索：过渡正文混进正文】多轮 function calling 时，模型在 tool_calls 之前的\n  过渡话被当成真回答 emit 进正文。现在先攒着，确认本轮有 tool_calls 就\n  按 IntermediateContent 归到思考区（合并进已有 ThinkFragment），最终轮才是正文。\n【搜索卡片跳顶/消失】withSearchOnce 把卡片插到 fragments 最前面 → 流结束跳到顶部。\n  改为追加到末尾；并新增 liveSearchFragments 累加器，把流式期间挂的卡片在\n  finalMessage 收尾时合并回去（之前只存在于 streaming，搜索一完就消失）。\n【卡片顺序与状态】新增 ToolSearchStarted：模型一发出 tool_calls 就挂「正在搜索」WIP 卡片，\n  WebSearch 拿到结果后补全成 DONE —— 与官方「先出卡片、再填结果」一致。\n  同一轮多个 query 合并成一张卡片，URL 去重（已阅读 N 个网页不再重复计数）。\n【无网页缩略图】DeepSeekSearch 里 siteIcon 写死 null → 卡片永远只有兜底图标。\n  现在从 URL 推导站点根域 /favicon.ico，Favicon 组件自带缓存与兜底。\n【下载点击无响应】download() 全是阻塞调用，却在 Dispatchers.Main.immediate 上跑，\n  点下载就把主线程卡死。现在整段放 Dispatchers.IO，进度回调回主线程写状态。",
   "force": false
 }
