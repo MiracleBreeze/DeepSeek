@@ -1,9 +1,9 @@
 {
-  "versionCode": 10709,
-  "versionName": "1.7.9",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.7.9/deepseek-1.7.9.apk",
-  "sha256": "e880bdfd3e574ed86a5b97e5e24d630ca60d1951740cca1551b652241b4b5a1f",
+  "versionCode": 10800,
+  "versionName": "1.8.0",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.8.0/deepseek-1.8.0.apk",
+  "sha256": "16ecd163e1d9cdbe0d9b9b7707da7c8332298ce29b182a2c2d9fa24e2cc9b97e",
   "size": 12671305,
-  "notes": "1.7.9：加搜索诊断日志（为定位「搜索全空」收集证据）\n【本轮只加诊断，不改行为】第三方搜索搜不到任何内容：DeepSeekSearch.search 把\n  HTTP 失败 / 响应异常全吞掉、一律返回空列表，所以界面看到的就是空卡片，\n  而模型拿不到结果就会一直继续搜 —— 这就是「轮数过多 + 搜不到信息」的同一个原因。\n  现在把 http 状态码 / 响应体前 200 字 / 结果条数 / 异常打进 crashlog，\n  下一版据此定位（是 key 权限、接口变更还是响应字段变了）。\n【另】恢复 auto-scroll 诊断日志（重构滚动时被删掉，之前无法验证跟随是否执行）",
+  "notes": "1.8.0：一次覆盖全部问题的诊断版（只加日志，不改行为）\n17 个诊断点，覆盖你提到的每一件事：\n【搜索搜索不到/轮数过多】stage=search：HTTP 状态码、响应体前 200 字、results[] 是否存在、\n  结果条数、异常类型；stage=stream 的 websearch/tool-started 记录每轮 query 与结果数\n【正文不输出/搜索后没正文】stage=stream：first-content 时刻、reducer-after-1st-content\n  的 answerLen 与 fragments 类型、done 时各计数、finish-fail 原因、final-frags 顺序\n【思考后卡住、正文一次性吐出】stage=ui：界面每帧拿到的 live/reveal 长度、ansLen、\n  fragments 类型、status；stage=scroll：step/gap/upper/answerStarted/isShort/\n  answerTop/listTop/h（每 200ms 一条），以及 skip 的 follow/suppress/dragging\n【搜索卡片堆底部】final-frags 的 fragments 顺序 + stream 的 tool-started/websearch 轮次\n测一次发一条消息（最好带搜索），日志在服务器 /var/www/crashlog/ 按时间取。",
   "force": false
 }
