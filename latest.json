@@ -1,9 +1,9 @@
 {
-  "versionCode": 10801,
-  "versionName": "1.8.1",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.8.1/deepseek-1.8.1.apk",
-  "sha256": "8d5ec14d7cbe639fbbfa92541335e8937ae24e053d827af233692c7e79d3d152",
+  "versionCode": 10802,
+  "versionName": "1.8.2",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.8.2/deepseek-1.8.2.apk",
+  "sha256": "f8522c1f4ff903981b8c892630c129fa317326c0e999e0345153a1e1d17636b3",
   "size": 12671305,
-  "notes": "1.8.1：同步修复 + 搜索前置校验 + 正文流式\n【同步：数据同步不过来】prefs 合并前有个门 remoteNewerThanLocalPrefs：只要本地\n  任何 prefs 文件比远端新一次，整块合并（含 API Key、头像、设置）就被跳过。\n  现在无条件按 key 并集合并。\n【同步：感受不到瞬间完成】之前每次都是 HEAD+GET+PUT 三次全量 zip 往返。\n  现在记下上次同步到的版本号：HEAD 版本没变就直接返回（毫秒级），真有新数据才下载。\n  启动同步改走非 force 路径以命中快速路径；本地有改动仍由 storeVersion 触发 force 全量。\n【同步：被操作打断后丢弃】正在同步时的调用之前直接丢弃，现在记待补跑标记，\n  跑完立刻再同步一次；同步完成后通过 syncTick 通知界面刷新（之前拉下来也不刷新）。\n【搜索全空/空转】日志证据：14 次搜索全部 skip blank key/query —— 官方 API Key 为空。\n  模型拿不到结果就一直搜（跑满 8 轮）。现在发消息前先检查：第三方接口+开搜索而\n  官方 Key 为空时直接提示去配 Key，不让它空转。\n【正文一次性吐出】上一版把正文攒成 contentBuf 到轮末才 emit（logger: contentChunks=1）。\n  现在改回逐块即时 emit，过渡话仍归思考区。\n保留全部诊断日志（stage=stream/search/scroll/ui/sync-time）",
+  "notes": "1.8.2：更新下载改成真正的前台服务（之前是假后台）\n【之前】UpdateDownloader 只是把下载跑在全局 CoroutineScope 里 —— 没有前台服务、\n  没有通知、没有申请任何后台权限，App 切后台/锁屏后进程被系统回收，下载就断了。\n【现在】新增 UpdateDownloadService（前台服务）：\n  · manifest 声明 FOREGROUND_SERVICE + FOREGROUND_SERVICE_DATA_SYNC +\n    android:foregroundServiceType 为 dataSync\n  · startForeground 用 FOREGROUND_SERVICE_TYPE_DATA_SYNC（Android 14+ 三处必须一致）\n  · 常驻通知显示下载进度（低优先级渠道，静默）\n  · 下载在服务里跑，切后台/锁屏继续；完成后停服务并写回状态\n【通知权限】13+ 点下载时先申请 POST_NOTIFICATIONS（没有它常驻通知不显示、服务易被结束）\n【状态】isJobActive 现在也看前台服务是否在跑；resumeIfNeeded 在服务还在跑时不误清状态",
   "force": false
 }
