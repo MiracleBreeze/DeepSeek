@@ -1,9 +1,9 @@
 {
-  "versionCode": 10708,
-  "versionName": "1.7.8",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.7.8/deepseek-1.7.8.apk",
-  "sha256": "6a4f12f824e8db562a69f836d261ee07d7edb4f1bd93690e454d884e7d9d20e2",
+  "versionCode": 10709,
+  "versionName": "1.7.9",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.7.9/deepseek-1.7.9.apk",
+  "sha256": "e880bdfd3e574ed86a5b97e5e24d630ca60d1951740cca1551b652241b4b5a1f",
   "size": 12671305,
-  "notes": "1.7.8 定稿：修复「思考结束后卡住、正文最后一次性吐出」+ 搜索轮数用尽无正文\n【卡住根因】滚动跟随的逐帧循环用 while(true) + withFrameNanos 空转：没有滚动需求时\n  它每帧都醒来，把主线程的帧预算吃光，正文到达时的重组和渲染被饿死 ——\n  思考阶段能滚所以正常，一旦思考结束就卡住，等正文全部到达才一次性显示。\n【改法】改成 snapshotFlow 驱动：有滚动需求时短促地逐帧推进，不需要时挂起等待，\n  不空转。\n【搜索轮数用尽无正文（截图里的三张卡+没正文+已停止）】轮数用尽那一轮仍带\n  tool_choice=auto，模型继续返回 tool_calls、content 为空，直接 Done 就什么都没输出。\n  社区已知（sim #5915 / hermes #36239）。现在轮数用尽时带 tool_choice=none 再请求一次，\n  逼模型给出最终文本；轮数上限从 3 提到 8（深度搜索本来就要连搜多轮）。",
+  "notes": "1.7.9：加搜索诊断日志（为定位「搜索全空」收集证据）\n【本轮只加诊断，不改行为】第三方搜索搜不到任何内容：DeepSeekSearch.search 把\n  HTTP 失败 / 响应异常全吞掉、一律返回空列表，所以界面看到的就是空卡片，\n  而模型拿不到结果就会一直继续搜 —— 这就是「轮数过多 + 搜不到信息」的同一个原因。\n  现在把 http 状态码 / 响应体前 200 字 / 结果条数 / 异常打进 crashlog，\n  下一版据此定位（是 key 权限、接口变更还是响应字段变了）。\n【另】恢复 auto-scroll 诊断日志（重构滚动时被删掉，之前无法验证跟随是否执行）",
   "force": false
 }
