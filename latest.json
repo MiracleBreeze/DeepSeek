@@ -1,9 +1,9 @@
 {
-  "versionCode": 10811,
-  "versionName": "1.8.11",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.8.11/deepseek-1.8.11.apk",
-  "sha256": "2d5a6288ae450b34108c9594dce8eedc1099b2cf5c3e09e57121eb46c71de2e0",
+  "versionCode": 10812,
+  "versionName": "1.8.12",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.8.12/deepseek-1.8.12.apk",
+  "sha256": "5fb44062d9ce7276a9d8232d4b8ec25939ed10586939ba5dad3a0864f670b402",
   "size": 12687689,
-  "notes": "1.8.11：滚动改为帧驱动阻尼跟随 + 菜单按真实按压点定位\n【滚动：不再被底部顶上来】之前用 scrollBy 一次性跳（每来一截内容就跳一次 = 被顶上来），\n  更早用 animateScrollBy 又会被后续内容打断成多次滑动。现在改成帧驱动的反馈滚动：\n  每帧算「离目标还差多少」，按 1-exp(-dt/τ) 指数收敛走一步（τ=55ms，单帧速度上限\n  2800px/s，最小步 2dp），用 dispatchRawDelta 提交（绕开 MutatorMutex，不跟用户拖动抢）。\n  误差大走得快、误差小走得慢，观感接近人手拖动。参照 newo-ether/Agora 的\n  RobustLazyListScroll + MessageListTailEffects（coalescedScrollStep）。\n【菜单固定在右边】根因是我上一版把 pressLocalX 写死成消息框中线。现在行级手势把\n  真实按压点 x（行左边界 + 行内偏移）一起上报，菜单按按压点定位。\n【菜单定位算法】参照 slopus/happy 的 copyMenuPosition：纵向上方优先、放不下翻到下方、\n  最后夹 12dp 边距；横向右边缘对齐按压点、再夹进左右边距（不再一路贴右）。\n【日志】computeTarget 现在每帧调用，clamped/skip 日志加了 500ms 限流。",
+  "notes": "1.8.12：锚点上移排除「已思考」+ 兼容多种思考字段名\n【锚点】长文本停住的位置改为「正文块顶部再往上 6dp」（= ThinkBlock 的 bottom padding）：\n  正文顶部落在视口顶下方 6dp，上面 6dp 是空白，「已思考」那一行刚好被顶出视口。\n  之前 upper = 正文顶部到视口顶的距离，正文会紧贴视口顶没有呼吸位。\n【思考栏不显示】日志里出现 afterReasoning=-1ms / reasoningChars=0，说明那一轮\n  根本没有收到思考内容 —— 之前只认 reasoning_content 一个字段名，\n  别的网关用 reasoning / reasoning_text 或 reasoning_details[] 就会整段丢失。\n  参照 OpenMinis 的 ReasoningDetails：字符串字段 reasoning_content / reasoning /\n  reasoning_text 依次取，另外解析 reasoning_details[]（reasoning.text / reasoning.summary）。",
   "force": false
 }
