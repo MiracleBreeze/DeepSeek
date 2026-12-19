@@ -1,9 +1,9 @@
 {
-  "versionCode": 10812,
-  "versionName": "1.8.12",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.8.12/deepseek-1.8.12.apk",
-  "sha256": "5fb44062d9ce7276a9d8232d4b8ec25939ed10586939ba5dad3a0864f670b402",
+  "versionCode": 10813,
+  "versionName": "1.8.13",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.8.13/deepseek-1.8.13.apk",
+  "sha256": "9aabf4e009ec0a17cb343a730375e6b216788e4ab00c2bab98f671d3e4de1ca9",
   "size": 12687689,
-  "notes": "1.8.12：锚点上移排除「已思考」+ 兼容多种思考字段名\n【锚点】长文本停住的位置改为「正文块顶部再往上 6dp」（= ThinkBlock 的 bottom padding）：\n  正文顶部落在视口顶下方 6dp，上面 6dp 是空白，「已思考」那一行刚好被顶出视口。\n  之前 upper = 正文顶部到视口顶的距离，正文会紧贴视口顶没有呼吸位。\n【思考栏不显示】日志里出现 afterReasoning=-1ms / reasoningChars=0，说明那一轮\n  根本没有收到思考内容 —— 之前只认 reasoning_content 一个字段名，\n  别的网关用 reasoning / reasoning_text 或 reasoning_details[] 就会整段丢失。\n  参照 OpenMinis 的 ReasoningDetails：字符串字段 reasoning_content / reasoning /\n  reasoning_text 依次取，另外解析 reasoning_details[]（reasoning.text / reasoning.summary）。",
+  "notes": "1.8.13：滚动统一为一条帧驱动通道 + 编辑态重做\n【长短文本不再分开】目标统一取 min(距末尾, 距锚点)：短文本锚点距离很大→先到底自然停；\n  长文本锚点先归零→停在正文顶部上方 6dp。参照 arafatamim/Ferngeist 的 glideDistance。\n  之前靠 isShort 分支判定，判定一错整段行为就错。\n【一顿一顿的根因】删掉三处残留的「瞬跳到底」旧机制，它们一直在跟帧驱动循环抢：\n  · 视口变矮（键盘/面板）时 scrollToItem+scrollBy(100000)\n  · imeVisible 变化时同样瞬跳\n  · 发送消息后瞬跳\n  现在只有一条循环：空闲时挂在 layoutInfo 上，视口/内容一变就醒，按指数收敛滑过去。\n【没到锚点就停】循环不再随 streaming 结束而退出，生成完继续收尾直到误差稳定。\n【编辑态：跟键盘一起抬起】被编辑那条的目标改为「底部贴到视口底上方 16dp」，每帧重算，\n  键盘逐帧压矮视口时持续跟随（之前只在进编辑时量一次，键盘还没动就量完了）。\n  编辑态还忽略 suppressAutoScroll，避免被滑动标记冻结。\n【编辑态：点其他消息只退出编辑】非被编辑项改用 Initial 阶段指针拦截，吞掉全部触摸，\n  抬手只执行退出编辑；之前是普通 clickable，被气泡/文字自己的手势先消费，所以仍走原流程。",
   "force": false
 }
