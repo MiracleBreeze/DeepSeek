@@ -1,9 +1,9 @@
 {
-  "versionCode": 10815,
-  "versionName": "1.8.15",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.8.15/deepseek-1.8.15.apk",
-  "sha256": "d8c6d3c3d1ddefb3477fab1109c31c9ea025c21443421ab6cf05a7d590235e5f",
+  "versionCode": 10816,
+  "versionName": "1.8.16",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.8.16/deepseek-1.8.16.apk",
+  "sha256": "f832a70780ca0e0347aff816534a138eee3f51b97299a6df9ade77831524dbb9",
   "size": 12687689,
-  "notes": "1.8.15：滚动子系统整体重写（照抄成熟实现，删掉所有旧机制）\n【为什么之前全错】我一直在用「逐帧位移增量」跟内容，本质上就是跟着内容一小步一小步挪，\n  必然一顿一顿；再加各种自造的兜底和瞬跳，越堆越乱。\n【现在照抄 arafatamim/Ferngeist 的 ChatScrollHandle + ScrollMotion 结构】三条事件通道：\n  1) 跟随贴底 = requestScrollToItem(最后一个索引)。位置请求在**同一帧的 measure** 里生效\n     （作者原话：applied in this frame's measure, after the content grew, so the end\n     never trails a frame behind），内容长多少就跟多少，掉不了一帧、也就没有台阶。\n  2) 长文本到锚点 = 一次 animateScrollBy(tween 220ms, EaseOutCubic)，滑到\n     「正文顶部在视口顶下方 6dp」后钉住不再跟随（6dp = ThinkBlock 的 bottom padding，\n     所以「已思考」那行被顶出视口）。\n  3) 编辑态 = 官方 BringIntoViewRequester（Compose 1.2 起稳定，取代已废弃的\n     RelocationRequester），由 LazyColumn 自己做最小滚动让被编辑那条完整可见；\n     键盘每改一次视口高度就重新请求一次，所以消息跟键盘一起抬起来。\n【互斥关系】requestScrollToItem 会取消进行中的滚动（AOSP 源码注释），所以锚点动画期间\n  通道 1 让路；用户输入用 NestedScrollConnection 捕获（照 Ferngeist 的 userScrollDetector），\n  惯性滑动也算用户输入，不会被位置请求打断。\n【删除的旧机制】逐帧 dispatchRawDelta / scrollBy 增量、coalescedScrollStep、\n  视口变小瞬跳、imeVisible 瞬跳、发送后瞬跳、编辑态手算 overflow 的兜底。\n【编辑态点击范围】整行 Main 阶段监听、本体 Initial 阶段吞触摸：点本体不退出，\n  点其他任何地方（含被编辑行的空白）退出编辑并收起键盘。",
+  "notes": "1.8.16：消息列表翻转为反向布局 + 流式内容自平滑（照抄社区生产实现）\n【整体思路换掉】之前一直在用逐帧位移去追内容，必然一顿一顿。现在改用反向列表：\n  LazyColumn(reverseLayout = true)，index 0 = 最新（视觉底部），内容从底部长出来，\n  「跟随」这件事本身就不需要滚动。依据 Android 官方 lists 文档的 reverseLayout 语义。\n【流式长高】照抄 OpenMinis/StreamGrowReveal.kt：生成中的正文块挂\n  clipToBounds + animateContentSize(tween 200ms, CubicBezierEasing(0,0,0.58,1), TopStart)，\n  让行自己平滑长高。该作者实测把每轮 ~16 次跳动降到 0；他第一版手写逐帧缓动高度\n  被推翻（行不重新布局、段落重叠），所以这里只用官方 API。\n【跟随策略】照抄 OpenMinis/ChatScreen.kt 五次迭代后的四条结论：\n  1) 信任 reverseLayout 的底部锚点，不每个 token 调 scrollToItem(0)\n  2) 只在终止事件（发消息 / 流式结束）滚一次\n  3) userScrolledAway 用 derivedStateOf 派生（index==0 且 offset≤32dp 视为在底部），\n     不用手势状态机\n  4) 保留「转至底部」按钮作为出口\n【删除】三条自造通道、anchorHeld/anchorGliding、coalescedScrollStep、\n  userScrollDetector、所有逐帧位移与瞬跳。\n【定位改正】会话切换/搜索跳转/滚到底按钮/转至底部按钮全部按反向语义重算\n  （列表下标偏移考虑 tail 与流式项；canScrollForward → canScrollBackward）。",
   "force": false
 }
