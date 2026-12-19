@@ -1,9 +1,9 @@
 {
-  "versionCode": 10813,
-  "versionName": "1.8.13",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.8.13/deepseek-1.8.13.apk",
-  "sha256": "9aabf4e009ec0a17cb343a730375e6b216788e4ab00c2bab98f671d3e4de1ca9",
+  "versionCode": 10814,
+  "versionName": "1.8.14",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.8.14/deepseek-1.8.14.apk",
+  "sha256": "64bd15324a4b6674d15c72c1fd1605e31d5e343c15995bd92bbb5514f9d63ab1",
   "size": 12687689,
-  "notes": "1.8.13：滚动统一为一条帧驱动通道 + 编辑态重做\n【长短文本不再分开】目标统一取 min(距末尾, 距锚点)：短文本锚点距离很大→先到底自然停；\n  长文本锚点先归零→停在正文顶部上方 6dp。参照 arafatamim/Ferngeist 的 glideDistance。\n  之前靠 isShort 分支判定，判定一错整段行为就错。\n【一顿一顿的根因】删掉三处残留的「瞬跳到底」旧机制，它们一直在跟帧驱动循环抢：\n  · 视口变矮（键盘/面板）时 scrollToItem+scrollBy(100000)\n  · imeVisible 变化时同样瞬跳\n  · 发送消息后瞬跳\n  现在只有一条循环：空闲时挂在 layoutInfo 上，视口/内容一变就醒，按指数收敛滑过去。\n【没到锚点就停】循环不再随 streaming 结束而退出，生成完继续收尾直到误差稳定。\n【编辑态：跟键盘一起抬起】被编辑那条的目标改为「底部贴到视口底上方 16dp」，每帧重算，\n  键盘逐帧压矮视口时持续跟随（之前只在进编辑时量一次，键盘还没动就量完了）。\n  编辑态还忽略 suppressAutoScroll，避免被滑动标记冻结。\n【编辑态：点其他消息只退出编辑】非被编辑项改用 Initial 阶段指针拦截，吞掉全部触摸，\n  抬手只执行退出编辑；之前是普通 clickable，被气泡/文字自己的手势先消费，所以仍走原流程。",
+  "notes": "1.8.14：修「直接冲到底」与编辑态点击范围\n【为什么直接到底而不是停在锚点】锚点 answerTopRoot 之前只有流式那条会上报；\n  流式一结束（或看的是历史）它就是 null，computeTarget 于是退回「跟到底」→ 冲到底。\n  现在最后一条消息始终上报锚点，锚点任何时刻都有效。\n【顿挫】上一版加了「到位后挂起等 layoutInfo 变化」，两次内容增长之间会反复\n  醒→走一步→挂起，这就是顿挫来源。现在改成纯每帧循环（同 ZalithLauncher\n  CardGridAutoScroll / Agora RobustLazyListScroll 的 while(true)+withFrameNanos）。\n【编辑态点击范围】改为：整行在 Main 阶段监听，本体在 Initial 阶段吞掉触摸。\n  · 点消息本体 → 事件已被消费 → 不退出编辑，也不会触发它原本的手势\n  · 点其他任何地方（含被编辑那行的空白）→ 退出编辑并收起键盘\n  之前把被编辑那一行整体排除，所以本行空白点不动；\n  上一版又改成整行吞掉，本体点了也退出。两头都不对。\n【编辑回答也能顶起来】之前只处理 editingIndex，编辑 AI 回答（editingAnswerIndex）时\n  那条不会被顶到输入框上方；压暗也只认 editingIndex。现在两者统一。",
   "force": false
 }
