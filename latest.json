@@ -1,9 +1,9 @@
 {
-  "versionCode": 10810,
-  "versionName": "1.8.10",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.8.10/deepseek-1.8.10.apk",
-  "sha256": "726eb00e6e30c750e0f90a59099486cd7958f9e458029b1fc298bcf9bb22faee",
+  "versionCode": 10811,
+  "versionName": "1.8.11",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.8.11/deepseek-1.8.11.apk",
+  "sha256": "2d5a6288ae450b34108c9594dce8eedc1099b2cf5c3e09e57121eb46c71de2e0",
   "size": 12687689,
-  "notes": "1.8.10：长按菜单定位/动画恢复 + 滚动跟随一次到位\n【长按长文本下半部分弹不出/位置不对】文字行的手势 detectTapGestures 会吃掉长按事件，\n  外层 Box 的 onLongPress 收不到 → pressLocalX/Y 停在旧值（长文本里常是 0）→ 菜单\n  定到屏幕外。现在改为用行级手势给的坐标定位（pressLocalY = 行顶部，X 取消息框中线）。\n  另外 alignAxis 现在先把锚点 coerceIn 到窗口内（长文本 anchorBounds.top 可能为负）。\n【菜单动画】上一版为了阴影直接删掉了进场动画，这版恢复：参照 AOSP\n  DropdownMenuPopupContent 用 MutableTransitionState + updateTransition 同时驱动\n  scale(0.86→1) 与 alpha(0.35→1)，阴影随 scale 一起变化，不再等 alpha 到 1 才出现。\n【滚动跟随】参考 gpt_mobile 的 ChatBottomAutoScroller 与 Stream Chat 的\n  requestScrollToItem：内容变化时用 scrollBy 一次应用位移（不用 animateScrollBy），\n  不再出现「被一次次推上去」。\n【isShort 判定】之前用 gap <= viewportH：离底部不到一屏就判成短文本 → 长文本也被\n  一路滚到底（越过锚点）；正文滚到视口上方时 upper = answerTop-listTop <= 0 → 不滚。\n  现在改用正文块自身高度 <= 视口来判断。",
+  "notes": "1.8.11：滚动改为帧驱动阻尼跟随 + 菜单按真实按压点定位\n【滚动：不再被底部顶上来】之前用 scrollBy 一次性跳（每来一截内容就跳一次 = 被顶上来），\n  更早用 animateScrollBy 又会被后续内容打断成多次滑动。现在改成帧驱动的反馈滚动：\n  每帧算「离目标还差多少」，按 1-exp(-dt/τ) 指数收敛走一步（τ=55ms，单帧速度上限\n  2800px/s，最小步 2dp），用 dispatchRawDelta 提交（绕开 MutatorMutex，不跟用户拖动抢）。\n  误差大走得快、误差小走得慢，观感接近人手拖动。参照 newo-ether/Agora 的\n  RobustLazyListScroll + MessageListTailEffects（coalescedScrollStep）。\n【菜单固定在右边】根因是我上一版把 pressLocalX 写死成消息框中线。现在行级手势把\n  真实按压点 x（行左边界 + 行内偏移）一起上报，菜单按按压点定位。\n【菜单定位算法】参照 slopus/happy 的 copyMenuPosition：纵向上方优先、放不下翻到下方、\n  最后夹 12dp 边距；横向右边缘对齐按压点、再夹进左右边距（不再一路贴右）。\n【日志】computeTarget 现在每帧调用，clamped/skip 日志加了 500ms 限流。",
   "force": false
 }
