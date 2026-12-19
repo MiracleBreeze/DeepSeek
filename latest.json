@@ -1,9 +1,9 @@
 {
-  "versionCode": 10814,
-  "versionName": "1.8.14",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.8.14/deepseek-1.8.14.apk",
-  "sha256": "64bd15324a4b6674d15c72c1fd1605e31d5e343c15995bd92bbb5514f9d63ab1",
+  "versionCode": 10815,
+  "versionName": "1.8.15",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.8.15/deepseek-1.8.15.apk",
+  "sha256": "d8c6d3c3d1ddefb3477fab1109c31c9ea025c21443421ab6cf05a7d590235e5f",
   "size": 12687689,
-  "notes": "1.8.14：修「直接冲到底」与编辑态点击范围\n【为什么直接到底而不是停在锚点】锚点 answerTopRoot 之前只有流式那条会上报；\n  流式一结束（或看的是历史）它就是 null，computeTarget 于是退回「跟到底」→ 冲到底。\n  现在最后一条消息始终上报锚点，锚点任何时刻都有效。\n【顿挫】上一版加了「到位后挂起等 layoutInfo 变化」，两次内容增长之间会反复\n  醒→走一步→挂起，这就是顿挫来源。现在改成纯每帧循环（同 ZalithLauncher\n  CardGridAutoScroll / Agora RobustLazyListScroll 的 while(true)+withFrameNanos）。\n【编辑态点击范围】改为：整行在 Main 阶段监听，本体在 Initial 阶段吞掉触摸。\n  · 点消息本体 → 事件已被消费 → 不退出编辑，也不会触发它原本的手势\n  · 点其他任何地方（含被编辑那行的空白）→ 退出编辑并收起键盘\n  之前把被编辑那一行整体排除，所以本行空白点不动；\n  上一版又改成整行吞掉，本体点了也退出。两头都不对。\n【编辑回答也能顶起来】之前只处理 editingIndex，编辑 AI 回答（editingAnswerIndex）时\n  那条不会被顶到输入框上方；压暗也只认 editingIndex。现在两者统一。",
+  "notes": "1.8.15：滚动子系统整体重写（照抄成熟实现，删掉所有旧机制）\n【为什么之前全错】我一直在用「逐帧位移增量」跟内容，本质上就是跟着内容一小步一小步挪，\n  必然一顿一顿；再加各种自造的兜底和瞬跳，越堆越乱。\n【现在照抄 arafatamim/Ferngeist 的 ChatScrollHandle + ScrollMotion 结构】三条事件通道：\n  1) 跟随贴底 = requestScrollToItem(最后一个索引)。位置请求在**同一帧的 measure** 里生效\n     （作者原话：applied in this frame's measure, after the content grew, so the end\n     never trails a frame behind），内容长多少就跟多少，掉不了一帧、也就没有台阶。\n  2) 长文本到锚点 = 一次 animateScrollBy(tween 220ms, EaseOutCubic)，滑到\n     「正文顶部在视口顶下方 6dp」后钉住不再跟随（6dp = ThinkBlock 的 bottom padding，\n     所以「已思考」那行被顶出视口）。\n  3) 编辑态 = 官方 BringIntoViewRequester（Compose 1.2 起稳定，取代已废弃的\n     RelocationRequester），由 LazyColumn 自己做最小滚动让被编辑那条完整可见；\n     键盘每改一次视口高度就重新请求一次，所以消息跟键盘一起抬起来。\n【互斥关系】requestScrollToItem 会取消进行中的滚动（AOSP 源码注释），所以锚点动画期间\n  通道 1 让路；用户输入用 NestedScrollConnection 捕获（照 Ferngeist 的 userScrollDetector），\n  惯性滑动也算用户输入，不会被位置请求打断。\n【删除的旧机制】逐帧 dispatchRawDelta / scrollBy 增量、coalescedScrollStep、\n  视口变小瞬跳、imeVisible 瞬跳、发送后瞬跳、编辑态手算 overflow 的兜底。\n【编辑态点击范围】整行 Main 阶段监听、本体 Initial 阶段吞触摸：点本体不退出，\n  点其他任何地方（含被编辑行的空白）退出编辑并收起键盘。",
   "force": false
 }
