@@ -1,9 +1,9 @@
 {
-  "versionCode": 10809,
-  "versionName": "1.8.9",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.8.9/deepseek-1.8.9.apk",
-  "sha256": "a2f9ddff0371645b77b397a8593a32d36368e69fadfdf243ba96bde3aa49f20a",
-  "size": 12671305,
-  "notes": "1.8.9：修复长按菜单/编辑定位/滚动跟随/重新生成四处\n1) 菜单阴影「弹出来后才出现」：MenuEntrance 用 graphicsLayer{alpha} 包住整个 Surface，\n   阴影由同一图层绘制，alpha<1 时合成器不画阴影，动画到 1 才突然出现。改为直接渲染（无 alpha 动画）。\n2) 编辑消息定位：不再 animateScrollToItem 顶到视口顶部（会弹过头/滚出屏幕）。\n   改为等键盘动画稳定后，只滚「被键盘盖住的那部分」+16dp 呼吸位；不在屏内才滚过去并留底部偏移。\n3) 滚动跟随失效：1.8.7 去掉 len 后，suppressAutoScroll/dragging 从 true 恢复 false 时\n   gap 没变 → snapshotFlow 不重发 → 再也不滚。现在 key 包含 blocked 状态。\n4) 长按 AI 回复有时弹不出菜单：selectedBlock 非空时走「改选」分支不弹菜单。现在长按一律弹菜单。\n   重新生成改为针对长按的那条：截断其后所有消息，用该条前面最近的 user 输入重新回答；\n   history 同步按 current.messages 重建（之前只按下标删，和过滤后的 history 对不上）。",
+  "versionCode": 10810,
+  "versionName": "1.8.10",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.8.10/deepseek-1.8.10.apk",
+  "sha256": "726eb00e6e30c750e0f90a59099486cd7958f9e458029b1fc298bcf9bb22faee",
+  "size": 12687689,
+  "notes": "1.8.10：长按菜单定位/动画恢复 + 滚动跟随一次到位\n【长按长文本下半部分弹不出/位置不对】文字行的手势 detectTapGestures 会吃掉长按事件，\n  外层 Box 的 onLongPress 收不到 → pressLocalX/Y 停在旧值（长文本里常是 0）→ 菜单\n  定到屏幕外。现在改为用行级手势给的坐标定位（pressLocalY = 行顶部，X 取消息框中线）。\n  另外 alignAxis 现在先把锚点 coerceIn 到窗口内（长文本 anchorBounds.top 可能为负）。\n【菜单动画】上一版为了阴影直接删掉了进场动画，这版恢复：参照 AOSP\n  DropdownMenuPopupContent 用 MutableTransitionState + updateTransition 同时驱动\n  scale(0.86→1) 与 alpha(0.35→1)，阴影随 scale 一起变化，不再等 alpha 到 1 才出现。\n【滚动跟随】参考 gpt_mobile 的 ChatBottomAutoScroller 与 Stream Chat 的\n  requestScrollToItem：内容变化时用 scrollBy 一次应用位移（不用 animateScrollBy），\n  不再出现「被一次次推上去」。\n【isShort 判定】之前用 gap <= viewportH：离底部不到一屏就判成短文本 → 长文本也被\n  一路滚到底（越过锚点）；正文滚到视口上方时 upper = answerTop-listTop <= 0 → 不滚。\n  现在改用正文块自身高度 <= 视口来判断。",
   "force": false
 }
