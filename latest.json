@@ -1,9 +1,9 @@
 {
-  "versionCode": 10807,
-  "versionName": "1.8.7",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.8.7/deepseek-1.8.7.apk",
-  "sha256": "c226238f8c735075ac7953f3f0a42df457f19cddf4c7afa0f9c4429c1ca01a76",
+  "versionCode": 10808,
+  "versionName": "1.8.8",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.8.8/deepseek-1.8.8.apk",
+  "sha256": "ab4e365c700b7c286f6f0ab4e3e2b09734de3aebcc6849cbe2b3f4af3487180a",
   "size": 12671305,
-  "notes": "1.8.7：滚动一步到位 + 流式跳闪修复\n【滚动一步到位】之前有两个毛病：\n  · snapshotFlow 里带了 len（内容长度），流式时每帧变 → 每帧都触发动画；\n  · 动画用 Spring.StiffnessMediumLow + damping 0.95 → 又慢又抖。\n  现在只发 gap + followBottom（内容变化不再打断），动画改 StiffnessHigh、\n  damping 1.0：短文本一次滑到底，长文本一次滑到锚点，不拖沓。\n【流式跳闪】thinkParts 的 remember key 原来是 message.fragments —— 流式时\n  正文每帧变长都会产生新列表，导致思考区 MarkdownText 每帧重解析重排。\n  现在只依赖非正文片段的内容签名（思考文本 hash / 搜索卡 id+状态+结果数），\n  已定稿的思考块不再每帧重算 —— 参考 Telegram 的做法：delta 只重绘流式那一行。",
+  "notes": "1.8.8：编辑历史消息时，自动把被编辑那条滚进可视区\n之前进入编辑态后键盘弹起占掉下半屏，列表没有任何滚动 —— 被编辑的消息就被挡住。\n现在 editingIndex 变化时，用 animateScrollToItem 把那条滚到视口顶部附近\n（先等 120ms 让键盘/布局稳定），参照 Compose 的 BringIntoView 思路。",
   "force": false
 }
