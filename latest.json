@@ -1,9 +1,9 @@
 {
-  "versionCode": 10808,
-  "versionName": "1.8.8",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.8.8/deepseek-1.8.8.apk",
-  "sha256": "ab4e365c700b7c286f6f0ab4e3e2b09734de3aebcc6849cbe2b3f4af3487180a",
+  "versionCode": 10809,
+  "versionName": "1.8.9",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.8.9/deepseek-1.8.9.apk",
+  "sha256": "a2f9ddff0371645b77b397a8593a32d36368e69fadfdf243ba96bde3aa49f20a",
   "size": 12671305,
-  "notes": "1.8.8：编辑历史消息时，自动把被编辑那条滚进可视区\n之前进入编辑态后键盘弹起占掉下半屏，列表没有任何滚动 —— 被编辑的消息就被挡住。\n现在 editingIndex 变化时，用 animateScrollToItem 把那条滚到视口顶部附近\n（先等 120ms 让键盘/布局稳定），参照 Compose 的 BringIntoView 思路。",
+  "notes": "1.8.9：修复长按菜单/编辑定位/滚动跟随/重新生成四处\n1) 菜单阴影「弹出来后才出现」：MenuEntrance 用 graphicsLayer{alpha} 包住整个 Surface，\n   阴影由同一图层绘制，alpha<1 时合成器不画阴影，动画到 1 才突然出现。改为直接渲染（无 alpha 动画）。\n2) 编辑消息定位：不再 animateScrollToItem 顶到视口顶部（会弹过头/滚出屏幕）。\n   改为等键盘动画稳定后，只滚「被键盘盖住的那部分」+16dp 呼吸位；不在屏内才滚过去并留底部偏移。\n3) 滚动跟随失效：1.8.7 去掉 len 后，suppressAutoScroll/dragging 从 true 恢复 false 时\n   gap 没变 → snapshotFlow 不重发 → 再也不滚。现在 key 包含 blocked 状态。\n4) 长按 AI 回复有时弹不出菜单：selectedBlock 非空时走「改选」分支不弹菜单。现在长按一律弹菜单。\n   重新生成改为针对长按的那条：截断其后所有消息，用该条前面最近的 user 输入重新回答；\n   history 同步按 current.messages 重建（之前只按下标删，和过滤后的 history 对不上）。",
   "force": false
 }
