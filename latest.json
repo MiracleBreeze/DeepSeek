@@ -1,9 +1,9 @@
 {
-  "versionCode": 10816,
-  "versionName": "1.8.16",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.8.16/deepseek-1.8.16.apk",
-  "sha256": "f832a70780ca0e0347aff816534a138eee3f51b97299a6df9ade77831524dbb9",
+  "versionCode": 10817,
+  "versionName": "1.8.17",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.8.17/deepseek-1.8.17.apk",
+  "sha256": "2da551d46fe46a7b417cc6c3b9efd8e4f73c3a85c86a71d65aec35a3845b8838",
   "size": 12687689,
-  "notes": "1.8.16：消息列表翻转为反向布局 + 流式内容自平滑（照抄社区生产实现）\n【整体思路换掉】之前一直在用逐帧位移去追内容，必然一顿一顿。现在改用反向列表：\n  LazyColumn(reverseLayout = true)，index 0 = 最新（视觉底部），内容从底部长出来，\n  「跟随」这件事本身就不需要滚动。依据 Android 官方 lists 文档的 reverseLayout 语义。\n【流式长高】照抄 OpenMinis/StreamGrowReveal.kt：生成中的正文块挂\n  clipToBounds + animateContentSize(tween 200ms, CubicBezierEasing(0,0,0.58,1), TopStart)，\n  让行自己平滑长高。该作者实测把每轮 ~16 次跳动降到 0；他第一版手写逐帧缓动高度\n  被推翻（行不重新布局、段落重叠），所以这里只用官方 API。\n【跟随策略】照抄 OpenMinis/ChatScreen.kt 五次迭代后的四条结论：\n  1) 信任 reverseLayout 的底部锚点，不每个 token 调 scrollToItem(0)\n  2) 只在终止事件（发消息 / 流式结束）滚一次\n  3) userScrolledAway 用 derivedStateOf 派生（index==0 且 offset≤32dp 视为在底部），\n     不用手势状态机\n  4) 保留「转至底部」按钮作为出口\n【删除】三条自造通道、anchorHeld/anchorGliding、coalescedScrollStep、\n  userScrollDetector、所有逐帧位移与瞬跳。\n【定位改正】会话切换/搜索跳转/滚到底按钮/转至底部按钮全部按反向语义重算\n  （列表下标偏移考虑 tail 与流式项；canScrollForward → canScrollBackward）。",
+  "notes": "1.8.17：思考阶段贴底跟随 + 正文阶段钉到正文顶部（两套现成实现各管一段）\n【阶段 A 思考中 → 贴底跟随】照抄 Hy4ri/hermes-mobile 的 ChatScrollController：\n  tailContentKey 把 isThinking 纳入 key，状态一变就触发一次；\n  scrollToBottomAwaitingLayout 先 yield 两次（等重组、等布局）再滚到底，\n  避开它注释里写的竞态——layoutInfo.totalItemsCount 还是旧条数，滚到旧的末尾，\n  新内容布局到视口下方，跟随就断了。\n【阶段 B 正文开始 → 钉到正文顶部】照抄 hooshyar/flutter_gen_ai_chat_ui 的\n  pinDuringStreaming（responseStart 模式），原文规则：算出让锚点视觉顶部对齐\n  视口视觉顶部的滚动位置，clamp 进可滚范围，只朝它滚、永不越过。短回答时这个位置\n  够不着，列表照旧跟随（自然到底）；锚点一旦到顶就钉住，新内容在视口下方生长。\n  → 所以不需要判断长短文本，短文本自动到底、长文本自动停在正文顶部。\n  用户用手指滚动即释放 pin（照 releaseStreamingPin 语义）；\n  释放后反向列表按内容增长量精确补偿，保持正在看的内容不动。\n【位置请求】统一用官方 API requestScrollToItem（下一次 remeasure 生效，\n  且覆盖“按 key 保持位置”的默认行为）。反向列表下的偏移关系取自\n  AndroidX 官方测试 LazyListRequestScrollTest 的聊天用例断言。\n【思考区高度】192dp（8 行）→ 120dp（5 行），不再一开头就占掉大半屏。\n【删除】旧的“只在终止事件滚一次”策略与所有残留瞬跳。",
   "force": false
 }
