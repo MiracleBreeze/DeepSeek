@@ -1,9 +1,9 @@
 {
-  "versionCode": 10817,
-  "versionName": "1.8.17",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.8.17/deepseek-1.8.17.apk",
-  "sha256": "2da551d46fe46a7b417cc6c3b9efd8e4f73c3a85c86a71d65aec35a3845b8838",
+  "versionCode": 10819,
+  "versionName": "1.8.19",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.8.19/deepseek-1.8.19.apk",
+  "sha256": "77a95c38028139bbd33785d2abeb0684304b7e5e82ac4089774195c02a9ff0e7",
   "size": 12687689,
-  "notes": "1.8.17：思考阶段贴底跟随 + 正文阶段钉到正文顶部（两套现成实现各管一段）\n【阶段 A 思考中 → 贴底跟随】照抄 Hy4ri/hermes-mobile 的 ChatScrollController：\n  tailContentKey 把 isThinking 纳入 key，状态一变就触发一次；\n  scrollToBottomAwaitingLayout 先 yield 两次（等重组、等布局）再滚到底，\n  避开它注释里写的竞态——layoutInfo.totalItemsCount 还是旧条数，滚到旧的末尾，\n  新内容布局到视口下方，跟随就断了。\n【阶段 B 正文开始 → 钉到正文顶部】照抄 hooshyar/flutter_gen_ai_chat_ui 的\n  pinDuringStreaming（responseStart 模式），原文规则：算出让锚点视觉顶部对齐\n  视口视觉顶部的滚动位置，clamp 进可滚范围，只朝它滚、永不越过。短回答时这个位置\n  够不着，列表照旧跟随（自然到底）；锚点一旦到顶就钉住，新内容在视口下方生长。\n  → 所以不需要判断长短文本，短文本自动到底、长文本自动停在正文顶部。\n  用户用手指滚动即释放 pin（照 releaseStreamingPin 语义）；\n  释放后反向列表按内容增长量精确补偿，保持正在看的内容不动。\n【位置请求】统一用官方 API requestScrollToItem（下一次 remeasure 生效，\n  且覆盖“按 key 保持位置”的默认行为）。反向列表下的偏移关系取自\n  AndroidX 官方测试 LazyListRequestScrollTest 的聊天用例断言。\n【思考区高度】192dp（8 行）→ 120dp（5 行），不再一开头就占掉大半屏。\n【删除】旧的“只在终止事件滚一次”策略与所有残留瞬跳。",
+  "notes": "1.8.19：正文锚点改用 openclaw 的 correct() 算法（相对修正，不追距离）\n【为什么之前长文本也直接到底】我一直在用“相对当前滚动的距离”当目标\n  （answerTop - listTop），每滚一次这个距离就变小，目标跟着缩水，\n  永远收敛不到锚点，最后被 clamp 成“到底”。\n【现在的算法】照抄 openclaw/openclaw 的 ChatReaderAnchors.correct()：\n  requested = (targetY - y)，y 是锚点当前在屏幕上的实际位置，\n  targetY 是它该停的位置（正文顶部对齐视口顶部 = 0）。\n  每帧用**实测位置**重算，不是累积增量，所以内容怎么长都能自愈；\n  requested 为 0 时直接停，这就是“钉住”。\n  滚动用 listState.scroll{} + scrollBy（相对写入），不用 dispatchRawDelta\n  ——后者在布局过期时会丢 delta。\n【短文本为什么到底】短文本时 requested 会把列表推到底部就滚不动了\n  （clamp 到上限），效果等于一次到底。没有长短判断分支。\n【配套资料】LodyAI/Lody 的对话滚动引擎文档也印证同一公式：\n  desiredScrollTop = rowTop(anchor) + offsetPx - screenY，screenY=0 即对齐顶部。\n【思考阶段】沿用 hermes-mobile 的贴底跟随（tailContentKey 含 isThinking，\n  yield 两次避开 layoutInfo 旧条数竞态）。思考区高度 192dp→120dp。",
   "force": false
 }
