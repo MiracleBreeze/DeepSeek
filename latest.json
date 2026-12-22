@@ -1,9 +1,9 @@
 {
-  "versionCode": 10820,
-  "versionName": "1.8.20",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.8.20/deepseek-1.8.20.apk",
-  "sha256": "43c62234b7f6a4d86d41913976ce8db69433dc900f13de76ba031dbb53f127eb",
-  "size": 12687689,
-  "notes": "1.8.20：修掉 pin 状态被阶段 A 每 token 清空、pin 下标指向历史消息、\n思考窗内滚动永远追不上三处问题\n【一】阶段 A 的 LaunchedEffect key 含 thinkLen，思考每来一个 token 就重跑，\n  每次都把 pinnedResponseIndex/pinReleased/pinLastResponseHeight 清空，\n  导致阶段 B 的 pin 永远建立不起来（正文一长就没人钉了）。\n  现在阶段 A 只管贴底，不碰任何 pin 状态。\n【二】pin 的目标下标原来是 listOffset + messages.lastIndex，那是历史消息的\n  下标，不是流式那条。流式那条永远是列表下标 1（0 是尾部 Spacer），\n  正文块在它内部，锚点直接用正文块实测屏幕 y，不需要锚点下标。\n【三】历史消息与流式消息同时往 answerTopRoot 写，流式期间历史那条会盖掉\n  正在钉的正文位置。现在只有流式期间由流式 item 上报，其余时间由最后一条上报。\n【四】思考窗内的自动贴底原来读 thinkScroll.maxValue 读到的是上一帧高度，\n  每次只滚到上一次的底部、要滚好几次才到底；改成 snapshotFlow 订阅 maxValue，\n  布局一变就在同一帧贴到底。思考窗高度 192dp→120dp 维持不变。\n【五】正文锚点继续用 openclaw correct() 的统一语义：requested = -y，\n  由 LazyListState 自己 clamp，短文本自然停到底部，不做长短判断分支。\n  pin 被用户手势释放后按回答高度增量补偿，保持读者正在看的文字不动。",
+  "versionCode": 10828,
+  "versionName": "1.8.28",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.8.28/deepseek-1.8.28.apk",
+  "sha256": "bd7a2a96a80ba1138a59370cbadfe16c5325719c1435d4b7c4c85de72653b187",
+  "size": 12704073,
+  "notes": "1.8.28\n· 同步：预设改为按条目 LWW（id + updatedAt），不再被云端旧整包 prefs 整键覆盖；\n  服务端 oplog 改成 STATE 游标（seq 单调、不再每次读写 60MB 日志）；加密前 gzip；\n  时钟偏差下本地修改用 prev+1 保证能覆盖；拉取后重算推送水位；\n  编辑中/有草稿时同步不再重读磁盘，不会冲掉正在输入的文字。\n· 流式：思考贴底与正文锚点统一用逐帧阻尼滑行（剩余距离指数衰减），\n  删除“到底自动放 pin”；短文本自然停到底部，长文本停在正文顶部；\n  停止生成立即取消底层 HTTP 调用并在 finally 收尾，不再卡三点。\n· 编辑态：整页模态遮罩，点气泡以外区域退出编辑并收键盘、事件不透传；\n  编辑中输入卡以外的控件禁用；进入编辑强制文字模式；点被编辑的气泡只闪一下反馈。\n· 会话列表：长按/点击有按压反馈；长按菜单带缩放淡入淡出动画。",
   "force": false
 }
