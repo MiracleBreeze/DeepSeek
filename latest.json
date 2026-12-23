@@ -1,9 +1,9 @@
 {
-  "versionCode": 10833,
-  "versionName": "1.8.33",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.8.33/deepseek-1.8.33.apk",
-  "sha256": "3228ed09cc339159d17adf7e1545e4baba9ff5a4253f10f0a03407c07f11e41c",
+  "versionCode": 10834,
+  "versionName": "1.8.34",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.8.34/deepseek-1.8.34.apk",
+  "sha256": "38ae4285e8c7e56a947e6696236291cb323d455f76422d3517db9cda6d6091eb",
   "size": 12704073,
-  "notes": "1.8.33\n【修：回复输出完那一刻列表被甩到底】根因不是滚动跟随，而是 item key 变了：\n流式那条用 key=\"streaming\"，定稿后换成 key=messageId，LazyColumn 因此把整行销毁重建，\n行内异步内容（图片解码、mermaid、代码块）第一帧变空 → 该行先塌再弹 →\nreverseLayout 底部锚定下就表现为「内容往下跳」。现在两边共用同一个 key\n（m-<定稿id>），那一行不再重建，图片也不会重新闪一遍。\n另修一条独立路径：搜索命中定位的 effect 把 messages.size 放进了 key，而\nsearchTarget 赋值后从不重置 —— 于是每轮提问、每条回复完成都会重放一次定位，\n把列表硬拽回旧的命中位置。现在只在点搜索结果那一刻执行一次。\n另加收尾帧位移补偿：替换前后正文顶部若有位移，隔两帧实测后原样补回。\n【修：跟随阶段钉不住锚点】补偿门控里 !isScrollInProgress 会被自己的\ndispatchRawDelta 触发，导致隔帧失效、退化成一路贴底；已去掉。\n【修：关掉深度思考仍然思考】两层：请求侧 NONE/OPENAI 风格此前关闭时一个参数都不发，\n而服务端思考模式默认打开；显示侧 emit(Reasoning) 完全不看开关，网关无视参数时照渲染。\n现在除通义风格外一律显式发 thinking.type，且关闭时直接丢弃 reasoning 分块。\n【修：同步把接口配置冲掉】整包 blob 此前以 remoteWins 覆盖除预设外的所有 prefs 文件，\n把第三方接口的 thinkingStyle / 模型映射 / API Key 打回 12-21 的旧快照。\n改为通用规则（不是按文件名的豁免名单）：blob 只作首次迁移种子，\n本地已存在的 prefs 文件与资源一律不碰。\n【新增：诊断轨迹】滚动/揭示/同步/请求各端点打结构化轨迹，2 秒合批上传到\n现有 /crash 通道（只含数值与字段名，不含聊天正文），用于定位真机时序问题。",
+  "notes": "1.8.34\n【修：编辑消息重发后，模型仍带着被改掉的旧历史】send() 的编辑分支截断 messages 之后\n调的是 restore(current) —— 那是 launch(Dispatchers.Default) 的异步重建，函数立刻返回，\n而同一调用栈里紧接着就 stream(requestText, ...)，那一刻 history 成员还是截断前的完整历史，\n于是旧轮次原样发给了服务端。改为与 regenerate 一致的同步 rebuildHistoryFromCurrent()。\n同时：截断后若压缩摘要覆盖的轮次已不存在，作废该摘要（否则 system 里带着一段描述\n已删内容的旧总结）。\n【修：诊断轨迹 JSON 非法】客户端拼 kind 时漏了闭合引号，写出来是\n\"k\":\"reveal,\"live\":105，整行解析失败 —— 服务器上数据一直在传，但一条都读不出来。\n已修；查看器侧也加了容错，让 1.8.33 已上传的历史数据仍然可读。\n【新增埋点】req.context（本轮实际发出的轮数/角色分布/字符量/history 与 messages 条数对比，\n用来核对截断是否生效）、pin.check（每 500ms 报锚点还差多少 px）、pin.release（谁释放了钉住）。\n【1.8.33 实机数据结论】OPPO OPD2301 / Android 14 三轮轨迹：keyMatch=true、收尾位移 0.0\n（整行销毁重建已消除）；scroll.skip=sameSession（同步刷新不再重置阅读位置）；\npayload 含 thinking 字段、turn.done 的 thinkLen=0 reasoningChars=0（关思考端到端生效）。",
   "force": false
 }
