@@ -1,9 +1,9 @@
 {
-  "versionCode": 10834,
-  "versionName": "1.8.34",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.8.34/deepseek-1.8.34.apk",
-  "sha256": "38ae4285e8c7e56a947e6696236291cb323d455f76422d3517db9cda6d6091eb",
+  "versionCode": 10835,
+  "versionName": "1.8.35",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.8.35/deepseek-1.8.35.apk",
+  "sha256": "5325827f3cc1c1f5062e63acef5d5fabb3f6e930ad1f893e0321eaef493b919d",
   "size": 12704073,
-  "notes": "1.8.34\n【修：编辑消息重发后，模型仍带着被改掉的旧历史】send() 的编辑分支截断 messages 之后\n调的是 restore(current) —— 那是 launch(Dispatchers.Default) 的异步重建，函数立刻返回，\n而同一调用栈里紧接着就 stream(requestText, ...)，那一刻 history 成员还是截断前的完整历史，\n于是旧轮次原样发给了服务端。改为与 regenerate 一致的同步 rebuildHistoryFromCurrent()。\n同时：截断后若压缩摘要覆盖的轮次已不存在，作废该摘要（否则 system 里带着一段描述\n已删内容的旧总结）。\n【修：诊断轨迹 JSON 非法】客户端拼 kind 时漏了闭合引号，写出来是\n\"k\":\"reveal,\"live\":105，整行解析失败 —— 服务器上数据一直在传，但一条都读不出来。\n已修；查看器侧也加了容错，让 1.8.33 已上传的历史数据仍然可读。\n【新增埋点】req.context（本轮实际发出的轮数/角色分布/字符量/history 与 messages 条数对比，\n用来核对截断是否生效）、pin.check（每 500ms 报锚点还差多少 px）、pin.release（谁释放了钉住）。\n【1.8.33 实机数据结论】OPPO OPD2301 / Android 14 三轮轨迹：keyMatch=true、收尾位移 0.0\n（整行销毁重建已消除）；scroll.skip=sameSession（同步刷新不再重置阅读位置）；\npayload 含 thinking 字段、turn.done 的 thinkLen=0 reasoningChars=0（关思考端到端生效）。",
+  "notes": "1.8.35\n【修：生成过程中碰一次屏幕，这一轮就再也不跟随了】pinReleased 原来是单向标志，\n一旦被拖动置起，判锚的协程就 return 且本轮永不重试 —— 这正是「锚点停下压根没生效」\n的主要来源之一。现在改成三态语义：用户重新滚回实时底部即自动重新接管跟随\n（对齐 llama.cpp #31311 与 LodyAI 的 follow/anchored/free 模式）。\n【修：诊断轨迹会丢】轨迹只在内存队列、2 秒冲一次，进程被系统冻结或杀掉就整批丢失\n（真机已复现：一轮 600 字回复的全部事件一条都没上来）。现在改为先落盘再上传、\nActivity 暂停时强制冲刷、积压上限 20→200，并每 20 秒发一条心跳（带版本号与队列深度），\n这样「设备没数据」能立刻区分是没装新版、被冻结、还是上传失败。\n【新增埋点】pin.rearm（回到底部重新接管）、pin.check（每 500ms 报锚点剩余像素）、\npin.release（释放来源）、req.context（本轮实际发出的轮数/角色分布/字符量，\n用于核对 1.8.34 修的「编辑重发带旧历史」是否生效）。\n【承接 1.8.34】编辑消息重发时 history 异步重建竞态已修（改为同步 rebuild）；\n轨迹 JSON 缺闭合引号导致服务端一条都解析不出的问题已修。",
   "force": false
 }
