@@ -1,9 +1,9 @@
 {
-  "versionCode": 10836,
-  "versionName": "1.8.36",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.8.36/deepseek-1.8.36.apk",
-  "sha256": "74df7f161dfa5be985888794998b8648c58a3f87964dd0e58ca3c3b2d516ea71",
+  "versionCode": 10837,
+  "versionName": "1.8.37",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.8.37/deepseek-1.8.37.apk",
+  "sha256": "f7cd12f8d80aa0ceb4507c4674b9ba2e304dcdb47403b842b9dfe2d551ea093d",
   "size": 12704073,
-  "notes": "1.8.36\n【修：新会话不该从底部开始】反向列表的 verticalArrangement 默认是 Arrangement.Bottom，\n内容不足一屏时整块被压到屏幕底部。改成 Arrangement.Top（Compose 官方参数，\nLazyColumn KDoc 明写 reverseLayout 不改变 verticalArrangement 的语义）：\n内容短 → 从视觉顶部往下排（旧在上、最新在下）；内容超过一屏 → 由 reverseLayout\n的原生底部锚点接管。\n【改：只在发送消息的那一刻回到底部】新增 ChatViewModel.sendTick，send() 校验通过、\n消息入列后自增一次，ChatScreen 只在这个 tick 变化时 scrollToItem(0)。\nAI 开始回复之后任何时刻都不再有强制回底 —— 之前「回复完自动回到底部」的观感\n来自多个会强制回底的路径，这次把时机收敛到唯一一处。\n【撤：滚回底部自动恢复跟随】删除 1.8.35 加入的 pin.rearm（snapshotFlow canScrollBackward\n自动把 pinReleased 复位）。用户碰过屏幕后本轮不再跟随，只能靠「转至底部」或下一轮发送重新接管。\n【保留】pin 阶段 A/B（思考贴底、正文顶到视口顶即钉住、按住一帧同帧补偿）、\nturn.finish/turn.after 收尾取证、req.context 历史核对埋点。",
+  "notes": "1.8.37\n【修：回复结束时最后一下「瞬移到底」】根因是逐字揭示的驱动挂错了位置。\n原来循环挂在流式 item 内、key 是 status == \"WIP\"：收尾那一帧 status 变 FINISHED，\n协程被取消 → revealed 直接等于全文 → 行高一次涨几千像素；同时收尾分支把 pinHeld\n置 false，streamAnchorHold 的补偿门当场失效；反向列表按底部锚定，视图被甩到答案末尾。\n（实测：收尾时 924 字只显示了 341 字，缺口 583 字一次性补齐。）\n改法照社区实现 smooth-stream-text 的 phaseOf() 语义：closed 但光标没追平是 \"settling\"，\n不是 done。逐字揭示循环上移到列表层（revealActive 驱动），跨过「流式行 → 正式行」这一次\n换行；收尾后剩下的字在同一行里继续追平，期间 pin 不释放。\n· 参数取上游默认值：targetLatency 180ms / adapt 250ms / 下限 12 字每秒 /\n  上限 900 字每秒 / settleMs 400ms / maxLatency 2000ms / maxFrameMs 100ms。\n· 上限从 167 字每秒放回 900：模型实测到达约 370 字每秒，之前被限死在 167，\n  每轮都稳定积压几百字 —— 积压就是收尾那一跳的全部来源。\n· 收尾后 target 在 settleMs 内线性衰减到 0（不设目标延迟 → 全力追平）；\n  预测延迟 > 2000ms 或超过 800ms 仍未追平才直接跳（上游 advance() 的两个判据）。\n· 追平后先切回正式样式（Markdown + 操作行），等 4 帧让「按住一帧 + 同帧补偿」落地，\n  再释放 pin；这一帧的增高也还挂在 streamAnchorHold 上。\n【改：收尾后那一行按流式样式继续画】正式消息行在 revealTargetId 期间以 WIP 样式渲染\n（纯文本 + 尾部淡入、无操作行/来源胶囊/继续生成），并用与流式行同一个 item key（\"m-<id>\"）\n原地换样式，不换行。\n【删：重复补偿】turn.finish 里两帧后的 dispatchRawDelta 去掉（同一份增高补两遍会把\n正文顶部推走），改为只取证（shift / held）。\n【修：阶段 A 轮询跨过收尾那一帧】跟随判定从 streamingNow 改为 followActive\n（流式期间 + 收尾后逐字追平期间），否则收尾时正文顶部还没到顶就再也不会进钉住阶段。\n【保留】verticalArrangement = Arrangement.Top（新会话从顶部开始）、只在发送那一刻回底、\n碰屏幕后本轮不跟随、拖动/「转至底部」才释放 pin。",
   "force": false
 }
