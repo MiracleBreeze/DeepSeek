@@ -1,9 +1,9 @@
 {
-  "versionCode": 10840,
-  "versionName": "1.8.40",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.8.40/deepseek-1.8.40.apk",
-  "sha256": "ac12ca2953d6ae711607eb1dc7aeedb0ae3490b7b340657a467d5224cd11f34d",
+  "versionCode": 10841,
+  "versionName": "1.8.41",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.8.41/deepseek-1.8.41.apk",
+  "sha256": "9460770b4902123b758e48f03810c5e8c751eb805d9e41fa2ac368eca59a8d23",
   "size": 12736841,
-  "notes": "1.8.40\n【修：输出完那一下「跳闪」，这次是真根因】1.8.39 的真机轨迹（run ea2771）把现象拍死在帧级证据上：\n  turn.done 时正文钉在视口顶（anchor=281，钉住工作正常），\n  50ms 后 anchor.snap gap=-2392 / turn.finish ansH=3973（此刻只揭示了约一半字数！），\n  25ms 后 turn.after ansH=1776 落回来。\n  也就是说：输出结束那一帧，收尾的正式行按「定稿全文」排版了一次（比正在揭示的内容高出\n  约 2200px），下一帧又被截断回来 —— 一爆一缩就是用户看到的跳闪；锚点本身从头到尾没坏。\n  根因：正式行「是否正在揭示」的判据依赖 revealTargetId，而它是在 LaunchedEffect 的\n  else 分支里赋值的 —— effect 跑在这一帧布局完成之后。于是 streaming 变 null 的第一个\n  组合帧里它还是 null → revealing=false → 整行按全文排版。\n  改法：判据改成组合期就能成立的条件（最新一条 assistant 消息 = 本轮定稿那条），\n  完全不依赖任何要等 effect 写入的状态；这一行从第一个帧起就按 revealCount 截断渲染。\n【修：揭示截断两处不一致，都是同一类帧级高度突变】\n  · 流式行与正式行现在共用同一个截断函数（依次分配字数额度）：原来流式行把整段\n    revealed 塞进每一个正文片段，正文被搜索卡片切成多段时文字直接重复、行高翻倍。\n  · 流式行不再有 revealed.isEmpty() 兜底：revealCount=0 时那条兜底会把已到达的全文\n    画出来，同样与正式行不是一份文本。\n【探测器】正式行 onAnswerMeasured 增加(row.full) 事件：揭示期间若行高比 revealCount\n  推算值高出 900px 以上就打日志 —— 以后抓日志一眼确认超高度帧是否真的根除。\n【沿用】1.8.39 的限幅守锚（每帧最多回正 48px）、释放 pin 前确认锚点稳住、\n  1.8.38 的 AnchorHold 记账修正、慢速揭示（160 字/秒）；破甲功能不变。",
+  "notes": "1.8.41\n【修：会话不在底部时，弹起键盘/附件面板会把整屏会话顶起来】\n  根因不在滚动代码，在布局：列表是 reverseLayout，锚定边是**视口下沿**；\n  ChatScreen 那一列用 imePadding() 让位键盘，附件面板又是输入条里长出来的兄弟节点，\n  两者都直接削掉列表盒子的高度 → 下沿上移 Δ → 贴下沿排布的整列内容跟着上移 Δ。\n  贴底时这是对的（最新一条本该骑在键盘上方），但读者已经翻上去看历史或停在锚点时，\n  他要的是「我看的这一屏别动」，键盘只该盖住下面看不见的部分。\n【改法：给列表自己加一层视口高度冻结】不在底部时按「该状态下的稳定高度」排版\n  （父层给多高都在 measure 里改回冻结值），多出来的一截向下溢出、被后画的输入条/键盘盖住，\n  节点对外仍只占父层给的高度，所以浮钮和整页布局都不受影响；回到贴底即解冻跟随视口。\n  取 max 而不是记首帧：面板/键盘是分帧动画，冻结首帧会把动画中间态冻住；\n  这类 inset 只会「变小再长回原值」，max 恰好就是原值 —— 所以收起键盘时同样一步都不动。\n  解冻条件：贴底、编辑态（bringIntoView 依赖真实视口判断可视区，冻结会把气泡滚到键盘底下）、\n  宽度变化（旋转/分屏）、或高度暴涨两倍以上（真布局重排，不是 inset 动画）。\n【清理】删掉 MessageList 里没人读的 imeVisible / suppressAutoScroll 两个入参 ——\n  旧的「键盘变化→贴底」滚动早已删除，位移纯粹来自布局，所以从布局修；\n  ChatScreen 内部那两个状态仍在用（即时关闭面板），只是不再往列表里传。\n【取证】新增 vp.freeze / vp.thaw 日志（want/box/bottom），真机日志能直接看到\n  键盘弹起时冻结了多少像素、什么时候解冻。\n【沿用】1.8.40 的跳闪修复（收尾首帧不再按全文排版）、1.8.39 的限幅守锚、\n  1.8.38 的 AnchorHold 记账修正与慢速揭示、破甲（提示词注入）功能。",
   "force": false
 }
