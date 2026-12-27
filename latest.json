@@ -1,9 +1,9 @@
 {
-  "versionCode": 10907,
-  "versionName": "1.9.7",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.9.7/deepseek-1.9.7.apk",
-  "sha256": "a6a209dab8b91fb5b01e6c5e4ddcee00539b2aa3610f23d7b9e2fa14777a8ba7",
+  "versionCode": 10908,
+  "versionName": "1.9.8",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.9.8/deepseek-1.9.8.apk",
+  "sha256": "c09a08be5a371176036f04e6e5161484d382b445eab3cac28b2fecc07e963148",
   "size": 12954097,
-  "notes": "1.9.7：根治流光不动与琉璃玻璃不生效（两个问题的根因一起除掉）\n【查到的两个代码级根因】\n  1) 琉璃没生效：之前把 Modifier.layerBackdrop(glassBackdrop) 挂在一个空 Box 上，真正的极光画在\n     旁边的兄弟节点里，玻璃去折射了一张空白图层；再加上玻璃上面叠了厚重的深色罩层，完全看不出折射。\n  2) 流光不动：光带横向起伏幅度只有 ±1.6% 屏高，且画面被包在录屏式 layerBackdrop 图层下。\n【本版方案（对照官方 FAQ/教程与库字节码核实）】\n  1) 彻底不用屏幕录制层 layerBackdrop：改用库自带的 rememberCanvasBackdrop 作为琉璃的折射源——\n     它不是录一张静态图，而是每次玻璃绘制时现场调用同一个极光绘制函数实时画一帧，琉璃里看到的就是\n     真实的流动极光折射（角色主题单色，带 vibrancy 饱和增强 + blur 磨砂 + lens 折射与 RGB 色散）。\n  2) 琉璃用在两处：顶栏角色铭牌胶囊（蒙层 alpha 去掉厚重遮盖）与底部输入卡（官方输入卡原尺寸不变，\n     内部叠一层 0.24 半透明角色染色，玻璃折射与高光边直接透出）。\n  3) 屏幕背景流光用 Compose 官方 rememberInfiniteTransition 时钟驱动（每帧强制重绘，不靠手写协程），\n     形状改成三道沿横向快速跑动的光峰（2 秒横穿屏幕）+ 贴合输入卡下沿奔跑的光带（对话区上方严格无漏光）。\n  已在电脑 Skia 引擎按 0.4 秒间隔渲染四帧验证：帧间像素变化量明显，三道光峰肉眼清晰可见在跑动。\n【验证】全量单测 354/354 通过；门禁 38/38 通过；APK 内确认无录屏式背景层引用。",
+  "notes": "1.9.8：背景与流光整体重做（满屏动态弥散极光，不再是输入框旁的横条）+ 琉璃玻璃折射同一极光背景\n【背景全部换掉】\n  废弃了之前「输入卡上方横着平移的光条」思路。改用 Compose 开源社区最热方向之一的弥散 Mesh Gradient\n  算法（参考 AndroidPoet/mirage MeshGradient，Apache-2.0）：四个同角色色相的光团沿各自椭圆轨迹在整屏\n  移动、旋转拉扯融合，铺满整屏形成缓慢流动的色雾背景，与角色主题色完全一致。\n  去掉了原来的渐变底色层与底部光带层，整个背景只剩这一层统一的弥散极光；正文区做了压暗处理，白字清晰。\n【琉璃材质（采用官方 Kyant0 AndroidLiquidGlass 标准写法）】\n  按官方仓库 LiquidButton 示例调整 drawBackdrop：vibrancy + blur(1.5dp) + lens 折射与 RGB 色散 +\n  极淡遮罩（alpha 0.12~0.14），去掉厚重深色底与自绘边，官方高光效果透出来。\n  琉璃折射源直接画同一片 Mesh 极光，并通过玻璃图层订阅动画时钟触发重绘，玻璃里能看到极光流过。\n【性能】极光背景与时钟在 Canvas/graphicsLayer 绘制阶段读取，只触发图层重绘、不触发界面重组。\n【验证】桌面 Skia 编译打包内原样 shader 字符串通过；多色相（紫/蓝/青/暖）渲染核对正文对比度；\n  全量单测 354/354 通过、门禁 38/38 通过。",
   "force": false
 }
