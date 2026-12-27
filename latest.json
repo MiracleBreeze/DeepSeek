@@ -1,9 +1,9 @@
 {
-  "versionCode": 11000,
-  "versionName": "1.9.10",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.9.10/deepseek-1.9.10.apk",
-  "sha256": "afe6eb5c73362883e584cd1fe4087a75bc38bd15c0594de5d9eeb8fff4ed88f3",
-  "size": 13052401,
-  "notes": "1.9.10：流光彻底换成成熟开源库 Mirage（Paper Shaders 丝绸波浪），不再自造任何着色器公式\n【为什么之前不对】上一版用的 MeshGradient 是反距离权重色团，算出来色块边界像塑料圆片，且轨道一圈要二三十秒。\n【这版做法：零自造公式，直接依赖成熟库】\n  直接通过 Maven 接入开源库 io.github.androidpoet:mirage:0.1.0（Apache-2.0，纯 Compose AGSL 着色器库），\n  调用它原生的 GrainGradient 组件并固定使用其 Wave（正弦波浪）预设——上游是 Paper Shaders 最经典的\n  全屏丝绸波浪背景：整条柔和的色浪在深底上起伏流动，与背景浑然一体，没有圆、没有硬边。\n【色板与阅读】\n  色板全部取自当前角色主题色相的 4 个明暗色阶（非彩虹色），并按相对亮度精确反推色阶亮度——\n  无论蓝紫还是暖橙黄色相，波峰亮度一致压低，保证正文白字高对比。\n【琉璃同步折射】\n  琉璃玻璃折射的就是这块正在流动的波浪背景本身：背景通过官方 LayerBackdrop 录制，并在玻璃自身的\n  onDrawSurface 里直接订阅同一时钟 state，让玻璃每帧同步重采样折射。\n【性能与验证】仅在秘境且流光开启时运行动画时钟，普通模式零动画开销；关闭流光档位时背景与玻璃同步静止。\n  离线全量单测 354/354 通过；镜像级 shader 已在桌面 Skia 按真机 1080×2340 分辨率渲染 4 帧确认流动与观感；\n  签名验证通过。",
+  "versionCode": 11001,
+  "versionName": "1.9.11",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.9.11/deepseek-1.9.11.apk",
+  "sha256": "93231a662104930e740014d229887cd0e6892a5f3118b49a9a8a70a510a725d1",
+  "size": 13109802,
+  "notes": "1.9.11：琉璃磨砂质感换社区成熟 Haze 材质库；流光压低成「时隐时现」的含蓄微光\n【琉璃磨砂质感：改用社区标准库 Haze】\n  琉璃不再使用我手调的 drawBackdrop 折射参数，改用 Compose 生态最权威的磨砂背景模糊库\n  chrisbanes/haze 1.7.2（Apache-2.0，专为背景磨砂设计，minCompileSdk=1 完全兼容当前构建配置）。\n  采用它官方 HazeMaterials.thin 材质配方（24dp 实时背景模糊 + 材质遮罩），容器色用当前角色色：\n  作用在顶栏角色铭牌、底部输入卡（尺寸位置原样不变，内部换磨砂玻璃）、以及秘境抽屉面板——\n  抽屉打开时背后的微光也会透过 24dp 磨砂显出来。\n  锁死了 activity-compose 与 Compose 版本（保持原版 1.9.3 / 现有版本不变），卸载了旧玻璃库，\n  移除了自造的磨砂玻璃绘制代码。普通模式不创建 Haze 采样状态，完全走原版输入卡与抽屉。\n【流光：不喧宾夺主，时隐时现】\n  继续用成熟库 Mirage 的 Paper Shaders Wave 丝绸波浪原码（零自造公式），但大幅压低色浪与暗底的亮度差，\n  只留同角色色相的极淡色雾起伏；再叠加慢速呼吸透明度包络（11 秒一轮缓慢浮现、缓慢淡入暗底，\n  剧场档为 8 秒、幅度稍明显一点），让流光在背景里时隐时现，绝不抢正文的视线。\n【验证】全量单元测试 354/354 通过；门禁 38/38 通过；APK 内确认含 Haze/Mirage 类且无旧玻璃库残留；签名验证通过。",
   "force": false
 }
