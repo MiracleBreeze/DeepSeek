@@ -1,9 +1,9 @@
 {
-  "versionCode": 11006,
-  "versionName": "1.9.16",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.9.16/deepseek-1.9.16.apk",
-  "sha256": "fee3a71c193e63549dd7d828cd7d29a4aa76a6f4232f82c07dbdb833cc0f8b08",
-  "size": 13142570,
-  "notes": "1.9.16：定位到设备端 AGSL 不可用，光效改为纯 Compose 原生绘制（任何设备都能出效果）\n【为什么前几版「一点效果都没有」】\n  Mirage 流光与 Kyant0 折射都依赖 AGSL RuntimeShader。目标设备上 RuntimeShader 实际不可用，\n  Mirage 的宿主在拿不到程序时直接「什么都不画」，于是背景只剩平色；玻璃下面是一片平色，\n  磨砂自然看起来像一张贴图。这不是参数问题，是渲染后端问题。\n【这版做法：光效回归 Compose 原生绘制】\n  新增纯 Compose 绘制的丝带流光：近黑底 + 4 条不同相位的旋转柔光带（两端渐隐、带内叠柔和高光）\n  + 中心径向柔雾 + 9~12 秒呼吸。只用 Canvas 与 Brush，不碰 shader、不依赖任何 GPU 着色能力，\n  所有 Android 版本与设备都能渲染；深浅两套配色、低饱和、剧场档更快更亮。\n【玻璃】保留 Haze 1.7.2 的 24dp 背景磨砂（走系统 RenderEffect，不依赖 AGSL）+ 1.2dp 顶部偏亮高光边；\n  Kyant0 折射层仍叠加（设备支持 AGSL 时额外获得边缘弯折与色散，不支持时自动跳过）。\n  现在磨砂层下方是有结构的丝带光带，磨砂里能看到被模糊的光带纹理，不再是均匀灰板。\n【验证】全量单元测试 355/355 通过；签名通过；纯 Compose 绘制路径不含任何 shader 编译依赖。",
+  "versionCode": 11007,
+  "versionName": "1.9.17",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.9.17/deepseek-1.9.17.apk",
+  "sha256": "972c8c287da88d3b633d03c2c624284198365c3152d851303c4f4377c9eea586",
+  "size": 13011498,
+  "notes": "1.9.17：查到设备根因——鸿蒙 4.2 底层是 Android 12(API 31)，而 AGSL 着色器自 Android 13(API 33) 才提供\n【为什么前几版完全没效果：不是参数，是系统 API 不到】\n  你给的设备信息（荣耀 30 Pro+ / 麒麟 990 / 鸿蒙 4.2 / 底层 Android 12）直接定位了问题：\n  · Android 官方文档：RuntimeShader（AGSL）标注 ApiSince=33，Android 12 上不存在；\n  · 之前用的 Mirage 流光、Kyant0 折射都属于 AGSL 着色器链路，在 API 31 上取不到程序，\n    宿主库的实现是「拿不到就什么都不画」——所以背景只剩平色、玻璃下面没有可模糊的内容，\n    看起来就是「一坨紫雾 / 死灰 / 贴图」。不是漏依赖，是这台机器的系统不提供该能力。\n【这版：每一层都换成 API 31 上确定可用的实现】\n  · 背景：纯 Compose 绘制（Canvas + Brush）的丝带流光——近黑底 + 多条不同相位旋转的柔光带\n    （两端渐隐 + 带内柔和高光）+ 中心径向雾 + 9~12 秒呼吸；不碰 shader，任何设备都能画出来；\n  · 玻璃：Haze 1.7.2。其官方文档明确「Android 12 & 12L（SDK 31/32）Blur 默认开启」，\n    走 RenderEffect 真高斯模糊；材质色用半透明（深 30% / 浅 42%），不盖死模糊；\n    顶栏角色铭牌、底部输入卡（位置尺寸不变）、抽屉面板都挂在这条链路上，另加 1dp 顶部高光边。\n  · 依赖清理：从构建里移除 mirage 与 backdrop（AGSL 链路在本机无效），APK 体积因此下降约 0.13MB，\n    包内已确认不含任何 AGSL 着色器字符串。\n【验证】全量单元测试 355/355 通过；签名校验通过；DEX 内 RoleFlowBands/Haze 存在、kyant 与 mirage 为 0。",
   "force": false
 }
