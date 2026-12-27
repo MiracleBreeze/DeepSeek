@@ -1,9 +1,9 @@
 {
-  "versionCode": 11005,
-  "versionName": "1.9.15",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.9.15/deepseek-1.9.15.apk",
-  "sha256": "abd2daca7c09f3135750df78364485969047a34fbfe702a2982bd463c0b59b33",
+  "versionCode": 11006,
+  "versionName": "1.9.16",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.9.16/deepseek-1.9.16.apk",
+  "sha256": "fee3a71c193e63549dd7d828cd7d29a4aa76a6f4232f82c07dbdb833cc0f8b08",
   "size": 13142570,
-  "notes": "1.9.15：流光换成 Swirl 丝带扭转光带（有结构、有层次），玻璃改为「磨砂 + 折射」双保险\n【背景：Swirl 丝带流光】改用 Mirage 官方 Swirl（Apache-2.0，Paper Shaders 上游）：\n  角色色丝带在近黑底上扭转、螺旋、缓慢漂移（bandCount 3.5 / twist 0.35 / softness 0.45 + 细噪点），\n  三帧之间丝带位置明显变化；低饱和、带 9~12 秒呼吸，不再是一团糊住的雾。\n【玻璃：两条成熟链路叠加，不再依赖单一路径】\n  · Haze 1.7.2 官方 HazeMaterials 配方提供 24dp 背景磨砂（半透明材质色，绝不盖死背景）；\n  · Kyant0 backdrop 的 lens 折射 + 色散叠加在磨砂之上（设备支持则出现边缘弯折与彩虹碎边）；\n  · 两者之上再叠 1.2dp「顶部偏亮」的渐变高光边，强化「这是一层玻璃」的观感。\n  这样即使某台设备 AGSL 折射不可用，磨砂纹理 + 高光边也保证不会是一块纯灰板。\n【色卡继续低饱和】强调色 0.50 / 实心按钮 0.55 / 胶囊与用户气泡 0.26 / 描边 0.28，\n  流光色板 0.30~0.38，浅色档同步；不出现扎眼的高饱和块。\n【验证】Swirl 用官方 AAR 原码 shader 在桌面 Skia 渲三帧核对（丝带明显流动、低饱和、白字清晰）；\n  全量单元测试 355/355 通过；签名通过。",
+  "notes": "1.9.16：定位到设备端 AGSL 不可用，光效改为纯 Compose 原生绘制（任何设备都能出效果）\n【为什么前几版「一点效果都没有」】\n  Mirage 流光与 Kyant0 折射都依赖 AGSL RuntimeShader。目标设备上 RuntimeShader 实际不可用，\n  Mirage 的宿主在拿不到程序时直接「什么都不画」，于是背景只剩平色；玻璃下面是一片平色，\n  磨砂自然看起来像一张贴图。这不是参数问题，是渲染后端问题。\n【这版做法：光效回归 Compose 原生绘制】\n  新增纯 Compose 绘制的丝带流光：近黑底 + 4 条不同相位的旋转柔光带（两端渐隐、带内叠柔和高光）\n  + 中心径向柔雾 + 9~12 秒呼吸。只用 Canvas 与 Brush，不碰 shader、不依赖任何 GPU 着色能力，\n  所有 Android 版本与设备都能渲染；深浅两套配色、低饱和、剧场档更快更亮。\n【玻璃】保留 Haze 1.7.2 的 24dp 背景磨砂（走系统 RenderEffect，不依赖 AGSL）+ 1.2dp 顶部偏亮高光边；\n  Kyant0 折射层仍叠加（设备支持 AGSL 时额外获得边缘弯折与色散，不支持时自动跳过）。\n  现在磨砂层下方是有结构的丝带光带，磨砂里能看到被模糊的光带纹理，不再是均匀灰板。\n【验证】全量单元测试 355/355 通过；签名通过；纯 Compose 绘制路径不含任何 shader 编译依赖。",
   "force": false
 }
