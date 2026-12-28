@@ -1,9 +1,9 @@
 {
-  "versionCode": 11008,
-  "versionName": "1.9.18",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.9.18/deepseek-1.9.18.apk",
-  "sha256": "9022a18a8d4379df53d4872769c1ebcd3c199375044937714b11257840a97ceb",
-  "size": 13027882,
-  "notes": "1.9.18：流光换成 3×3 网格渐变极光（成品级规格）；输入卡改用半分辨率采样，修键盘弹起卡顿\n【为什么不沿用上一版】上一版是矩形光带 + 旋转，出来是棱角分明的条状物，不是流光。\n【这版：3×3 网格渐变（Apple Weather / SwiftUI MeshGradient 同规格）】\n  · 引擎：ComposeMeshGradient 0.3.0，用 **OpenGL ES** 渲染（GLSurfaceView），不依赖 AGSL，\n    因此在本机 Android 12（API 31）上真实可用——这是关键，AGSL 要 Android 13+；\n  · 动画：库官方推荐的 SimplexNoise 流体路径——9 个控制点里内点按噪声缓慢漂移、边点固定，\n    逐帧 snapAllPoints 更新，相邻点之间用 lerp 平滑，60fps；\n  · 配色遵循 premium mesh 规范：一个暖色焦点控制点 + 周围冷色收拢，颜色经中性中间色过渡，\n    不产生糖果色调；饱和度整体压低；深浅两套（暗色近黑、浅色近白）保证正文可读。\n【修卡顿】键盘弹起/打字时 Haze 会在每次快照变化时重新捕获并模糊，之前是 24dp 全分辨率，\n  在 API 31 上成本偏高。现在输入卡改为 14dp 模糊 + `HazeInputScale.Fixed(0.5f)` 半分辨率采样，\n  视觉差异极小但每帧成本显著下降；静态小面板（顶栏铭牌等）仍保持全分辨率。\n【验证】全量单元测试 355/355 通过；签名通过；DEX 内已确认包含 RoleMeshAurora 与新渲染库、无 AGSL 残留。",
+  "versionCode": 11009,
+  "versionName": "1.9.19",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.9.19/deepseek-1.9.19.apk",
+  "sha256": "8a30f854c63e291f488a73cad53bfdecb395047520e8f0593ff48485bd9b8155",
+  "size": 12990261,
+  "notes": "1.9.19：【真·成品级网格极光】用 Android 官方 MeshGradientPainter + 双三次插值，修复「一块一块」\n【上一版为什么是一块一块的】查官方源码确认：`MeshGradientPainter` 的 `hasBicubicColor` 默认是 **false**，\n  走线性插值（Gouraud）——颜色在三角形边界上连续、但**变化率不连续**，人眼会放大这种断差（Mach band），\n  表现就是明显的斜向硬带和网格块。官方文档写明：设为 true 后改用 **Catmull-Rom 插值**，过渡平滑连续。\n  本版已开启，这是修复块状的唯一关键参数。\n【现在的实现】直接使用 Compose 官方 `MeshGradientPainter`（不是第三方库）：本机 API 31 < 34，\n  官方自动走 `Canvas.drawVertices(TRIANGLES)` 路径（API 29 起硬件加速），顶点色插值铺满整屏，天然无缝。\n  4×4 顶点 + 内点慢速漂移，暗色近黑紫蓝多层次、浅色近白淡彩；参数经真机分辨率离线渲染校验：\n  帧间差 14~44（流动清晰可见）、顶点色标准差 ~21（有层次），且无硬边无缺口。\n【性能：效果与流畅同时满足】\n  · 时间轴只在生命周期 RESUMED 时推进——退到后台/息屏立刻停止，不产生任何渲染成本；\n  · 顶点写入在绘制阶段完成，不触发重组；16 个顶点 + 一次 drawVertices，插值在 GPU；\n  · 输入卡保留 Haze 半分辨率采样（之前的键盘卡顿修复），静态面板全分辨率。\n【工具链升级（为拿到官方 MeshGradient，必需）】AGP 8.7.3 → 9.1.1、Gradle 8.13 → 9.3.1、\n  compileSdk/targetSdk 36 → 37、Compose BOM 2026.06 → 2026.09（Compose 1.12.1）。\n  同时移除了全部 AGSL 依赖（Mirage/Kyant0）与 GLSurfaceView 方案（后者默认 RENDERMODE_CONTINUOUSLY，\n  息屏/后台仍满速渲染，是明确的耗电来源）。\n【验证】355/355 单元测试通过；签名校验通过；DEX 内 MeshGradientPainter/RoleMeshAurora/Haze 均在，\n  旧 GLSurfaceView 库已为 0。",
   "force": false
 }
