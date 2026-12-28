@@ -1,9 +1,9 @@
 {
-  "versionCode": 11007,
-  "versionName": "1.9.17",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.9.17/deepseek-1.9.17.apk",
-  "sha256": "972c8c287da88d3b633d03c2c624284198365c3152d851303c4f4377c9eea586",
-  "size": 13011498,
-  "notes": "1.9.17：查到设备根因——鸿蒙 4.2 底层是 Android 12(API 31)，而 AGSL 着色器自 Android 13(API 33) 才提供\n【为什么前几版完全没效果：不是参数，是系统 API 不到】\n  你给的设备信息（荣耀 30 Pro+ / 麒麟 990 / 鸿蒙 4.2 / 底层 Android 12）直接定位了问题：\n  · Android 官方文档：RuntimeShader（AGSL）标注 ApiSince=33，Android 12 上不存在；\n  · 之前用的 Mirage 流光、Kyant0 折射都属于 AGSL 着色器链路，在 API 31 上取不到程序，\n    宿主库的实现是「拿不到就什么都不画」——所以背景只剩平色、玻璃下面没有可模糊的内容，\n    看起来就是「一坨紫雾 / 死灰 / 贴图」。不是漏依赖，是这台机器的系统不提供该能力。\n【这版：每一层都换成 API 31 上确定可用的实现】\n  · 背景：纯 Compose 绘制（Canvas + Brush）的丝带流光——近黑底 + 多条不同相位旋转的柔光带\n    （两端渐隐 + 带内柔和高光）+ 中心径向雾 + 9~12 秒呼吸；不碰 shader，任何设备都能画出来；\n  · 玻璃：Haze 1.7.2。其官方文档明确「Android 12 & 12L（SDK 31/32）Blur 默认开启」，\n    走 RenderEffect 真高斯模糊；材质色用半透明（深 30% / 浅 42%），不盖死模糊；\n    顶栏角色铭牌、底部输入卡（位置尺寸不变）、抽屉面板都挂在这条链路上，另加 1dp 顶部高光边。\n  · 依赖清理：从构建里移除 mirage 与 backdrop（AGSL 链路在本机无效），APK 体积因此下降约 0.13MB，\n    包内已确认不含任何 AGSL 着色器字符串。\n【验证】全量单元测试 355/355 通过；签名校验通过；DEX 内 RoleFlowBands/Haze 存在、kyant 与 mirage 为 0。",
+  "versionCode": 11008,
+  "versionName": "1.9.18",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.9.18/deepseek-1.9.18.apk",
+  "sha256": "9022a18a8d4379df53d4872769c1ebcd3c199375044937714b11257840a97ceb",
+  "size": 13027882,
+  "notes": "1.9.18：流光换成 3×3 网格渐变极光（成品级规格）；输入卡改用半分辨率采样，修键盘弹起卡顿\n【为什么不沿用上一版】上一版是矩形光带 + 旋转，出来是棱角分明的条状物，不是流光。\n【这版：3×3 网格渐变（Apple Weather / SwiftUI MeshGradient 同规格）】\n  · 引擎：ComposeMeshGradient 0.3.0，用 **OpenGL ES** 渲染（GLSurfaceView），不依赖 AGSL，\n    因此在本机 Android 12（API 31）上真实可用——这是关键，AGSL 要 Android 13+；\n  · 动画：库官方推荐的 SimplexNoise 流体路径——9 个控制点里内点按噪声缓慢漂移、边点固定，\n    逐帧 snapAllPoints 更新，相邻点之间用 lerp 平滑，60fps；\n  · 配色遵循 premium mesh 规范：一个暖色焦点控制点 + 周围冷色收拢，颜色经中性中间色过渡，\n    不产生糖果色调；饱和度整体压低；深浅两套（暗色近黑、浅色近白）保证正文可读。\n【修卡顿】键盘弹起/打字时 Haze 会在每次快照变化时重新捕获并模糊，之前是 24dp 全分辨率，\n  在 API 31 上成本偏高。现在输入卡改为 14dp 模糊 + `HazeInputScale.Fixed(0.5f)` 半分辨率采样，\n  视觉差异极小但每帧成本显著下降；静态小面板（顶栏铭牌等）仍保持全分辨率。\n【验证】全量单元测试 355/355 通过；签名通过；DEX 内已确认包含 RoleMeshAurora 与新渲染库、无 AGSL 残留。",
   "force": false
 }
