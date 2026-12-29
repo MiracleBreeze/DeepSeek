@@ -1,9 +1,9 @@
 {
-  "versionCode": 11011,
-  "versionName": "1.9.21",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.9.21/deepseek-1.9.21.apk",
-  "sha256": "6df4b20791fc3ec17416f596d20f9fbc759e32ece0cf459b13b2d6abf27bf917",
+  "versionCode": 11012,
+  "versionName": "1.9.22",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.9.22/deepseek-1.9.22.apk",
+  "sha256": "53db9b024ae2588a926c14f6d52e769c128c248fd0803bcabea206d2bd998e96",
   "size": 12990261,
-  "notes": "1.9.21：【修复荣耀上点进秘境疯狂闪屏、什么都看不清】\n【症状】荣耀（HarmonyOS 4.2 = Android 12 / API 31）进入沉浸模式后闪屏，内容不可见。\n【根因分析】两个可疑因素，本版同时消除：\n  1) 上一版背景逐帧重绘（用 withFrameNanos 每帧推进呼吸时间、每帧重绘 Canvas）。\n     而外层 ImmersiveBackdropSlot 用 Modifier.hazeSource 把这个节点作为磨砂玻璃的采样源——\n     Haze 在 API 31 上每次快照变化都会重新捕获整个图层。逐帧重绘 = 逐帧重捕获 = 每帧新建\n     一张全屏纹理（1600x2560 约 16MB），60fps 就是近 1GB/s 的分配，直接引发 GC 风暴、\n     渲染线程被饿死，表现为疯狂闪屏且看不清任何内容。\n  2) 上一版自行实现了 Canvas.drawVertices 顶点色网格，这条路径在麒麟 + HarmonyOS 上未经验证。\n【本版做法：回到原项目验证过的实现】\n  背景严格照抄 zts5202/GlassDemo 的 NewChatGlow —— 它用的就是\n  Brush.verticalGradient + Brush.radialGradient + drawRect，没有任何 drawVertices、没有 AGSL。\n  这两个都是 Skia 原生渐变，API 24 起全支持、硬件加速、无版本分支。\n  · 竖向 4 段渐变：0.00/0.50 纯底色 → 0.70 → 0.85 → 1.00（照原项目实测的 P3 值换算到 sRGB）\n  · 左下角径向光：center (0, 0.9h)、radius 0.9w、alpha 0.45\n  · 静态绘制：无时间轴、无 State 读取，Canvas 的绘制 lambda 只执行一次，Haze 只捕获一次。\n【关于动效】上一版的呼吸只有 8% 振幅（0.92~1.00），视觉上几乎察觉不到，却要付出每帧重捕获的\n  代价。本版先去掉它，优先保证画面稳定可见。若之后需要动效，会改用不影响 Haze 采样的独立图层。\n【档位】SpaceStore.glowLevel 的 0/1/2 现在真正生效：0 = 关闭光效只留纯底色（上一版没有这个保护）。\n【验证】355/355 单元测试通过；编译通过；drawVertices 已从实现中完全移除（仅注释里留存说明）。\n【未验证】手上没有荣耀真机，闪屏是否彻底消除需要你在设备上确认。",
+  "notes": "1.9.22：【荣耀闪屏根治 + 三团呼吸光 + 去硬环 + 玻璃感】\n【闪屏的真正根因，这次有官方依据】查了 Haze 官方 platforms 文档：\n  在 Android 12（API 31/32）上，RenderNode 不会随内容变化可靠重绘，Haze v1.6+ 因此改用\n  「监听宿主 View 的 pre-draw 事件」手动失效图层——只要屏幕上任何内容在动（光标闪烁、打字、\n  消息滚动、背景呼吸），Haze 就会重新捕获整张背景图层并跑一遍离屏模糊。\n  也就是说上一版「把背景改静态」只能治标：只要输入框里光标在闪，Haze 照样每帧重捕获，\n  在荣耀这颗麒麟 GPU 上就是持续掉帧/闪屏。\n【本版做法：按 API 分档，从源头拆掉 Haze 的重捕获路径】\n  · API 31/32（荣耀 Android 12）：**完全不调用 hazeEffect**，玻璃全部改由纯视觉层绘制\n    （半透明渐层 + 底部内暗 + 上亮下暗渐变描边 + 顶部受光线），零离屏捕获、零 RenderEffect。\n  · API 33+（OPPO 等 Android 13/14）：保留 Haze 真模糊（输入卡半分辨率采样）。\n  · 因此背景光效在荣耀上可以自由呼吸漂移，不会再触发任何捕获。\n【背景：调参台确认的三团光球呼吸】\n  · 三团椭圆径向光（左上主色 / 右侧暖辅色 / 左下 +120° 色），11 档 smoothstep 衰减——\n    末档 0.104 → 0.028 → 0，末端导数趋近 0，彻底消除球体边缘的硬边界；\n  · 呼吸只做 ±10% 透明度起伏，三个光球周期互错（6.4 / 7.8 / 8.6 秒），另有极慢的微位置游走；\n  · 双层暗角：上下压暗保文字可读 + 四角径向压暗，让光像从内部透出而不是贴上去的色块；\n  · 色标数组预分配缓存，动画状态只在绘制阶段读取（不触发重组），API 31/32/34 全通用（纯 Brush）。\n【去硬环】真机上那个「头像硬边框」找到出处了：SpaceTheme.kt 的 PresetAvatar 原本画的是\n  1.5dp 的 border 实环（所有 ringAlpha 调用点都在用）。现已改为头像外圈的柔和径向柔光，\n  ringAlpha 语义保留（越大越亮），所有引用处一次性生效。\n【玻璃输入框】补上方向性渐变描边（上亮→中弱→下暗）与顶部中央受光细线，去掉旧 Surface 的\n  第二圈实色 border（避免双框塑料感），玻璃厚度用半透渐层与底部内暗撑起来。\n【验证】355/355 单元测试通过；编译打包通过；签名校验通过；\n  非 Haze 库代码中仅剩两处 hazeSource（不做模糊，无重采样），全部 hazeEffect 收口在 SpaceGlass 内。\n【未验证】手上无荣耀真机，观感与流畅度仍需你在荣耀和 OPPO 两台机器上确认。",
   "force": false
 }
