@@ -1,9 +1,9 @@
 {
-  "versionCode": 11017,
-  "versionName": "1.9.27",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.9.27/deepseek-1.9.27.apk",
-  "sha256": "d1bc57aebe9c4360fe306e3a12e3236b975f8c181b9f5946292f48e9c3a9cd75",
-  "size": 13080485,
-  "notes": "1.9.27：【按真机反馈修四处：附件面板不弹出、背景太暗、玻璃不透、动效缺失】\n【1. 秘境点「＋」附件面板直接不弹出（真机反馈，已修）】\n  根因：面板高度 = 满高 −（键盘高度 − 18dp），键盘不腾地方就会被算成 0。\n  普通模式那颗 ＋ 早就写了「先 clearFocus + 收键盘」并留了注释说明这个失效模式，\n  但上一版把输入栏抽成共用块时，秘境分支的 ＋ 只调了 onToggleAttach()，漏掉整段收键盘逻辑。\n  现在两个分支走同一个 toggleAttachPanel()，不再是复制两份。\n  补了回归测试：把修复撤掉，该测试立刻失败（已实测反向对照）。\n【2. 秘境背景整体偏暗、呼吸看不出来（1.9.20 起就存在的换算 bug）】\n  光球的径向 alpha 剖面是照 Chrome 实测 blur(56px) 的 0..135% 半径取的，\n  但代码把色标除以 1.35 归一化后，画笔半径却只用了 r —— 等于把整支剖面压进 r 以内，\n  每个点都在读更外圈的数值（0.5r 处本该 .446、实际读到 .29），整屏暗约 35%，\n  而且 1r..1.35r 那段辉光直接消失。补回 1.35 倍后，卡片周围页面亮度 33.2 → 38.6（demo 41.2）。\n  同时把每帧 3×28 个 Color 对象的重建改成按色缓存剖面、峰值走 drawCircle alpha，中低端机掉帧会明显缓解。\n【3. 玻璃质感】\n  API 31/32 之前完全没有模糊（1.9.22 为止闪屏把 Haze 整个关掉，只剩半透明渐变，所以不像玻璃）。\n  现在按卡片在窗口里的真实位置，解析式重画「背景光场被 blur 之后」的那层增益并叠\n  demo 的 saturate(180%) brightness(1.08)；不捕获图层、不用 RenderEffect，API 24 起一致。\n  另外接上了聚焦环：liquidGlassInputSurface 的 focused 参数此前根本没被传过，.cbar:focus 从未生效。\n【4. 动效补齐（上一版写了工具函数但没有调用点）】\n  · 消息入场 msgIn：opacity 0→1 + 14px 上浮，450ms；滚出视口再回来不重播。\n  · 快捷胶囊：状态色 .18s 过渡 + 按压 scale(.92) 走 demo 的 cubic(.34,1.56,.64,1) 回弹。\n  · 抽屉阶梯入场：照 demo .d-body>*:nth-child 的 .10s 起每条 +45ms（第 8 条封顶）。\n  · 秘境 ＋ 号现在和普通模式一样随面板展开旋转成 ×（同一根动画曲线驱动）。\n【5. 稳定性】\n  API 31/32 不再挂 Modifier.hazeSource。查证 Haze 1.7.2 源码：HazeSourceNode.draw() 不读\n  HazeState.blurEnabled，只要挂上就每帧把整层 record 进 GraphicsLayer，而秘境背景是无限呼吸动画\n  —— 这正是 1.9.21 荣耀闪屏的同源机制，上一版只关了 hazeEffect 那一半。已加双 SDK 回归测试\n  （实测 sdk=31 不挂载、sdk=34 仍挂载，磨砂玻璃在 33+ 不受影响）。\n【验证】371 个单元测试全部通过（含 4 个新增）；签名校验通过；GitHub 服务端 sha256 校验一致。\n  截图验证方式也修了：原来的状态截图只 advanceTimeBy 不 flush Robolectric 调度器，\n  LaunchedEffect 里的动画协程压根不会启动——所以入场动画一验证就把消息全遮成透明，\n  现在每步 flush，并额外采样了入场中途帧（140ms）与落定帧做量化对比。",
+  "versionCode": 11018,
+  "versionName": "1.9.28",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.9.28/deepseek-1.9.28.apk",
+  "sha256": "8a38f24ca2c2398510eb18fb319d5f86c106c4868197dde10b46a21e1faf6169",
+  "size": 13096869,
+  "notes": "1.9.28：【按真机截图逐项修细节】\n· 气泡与文本占比：秘境正文基准从原版 17sp 降到 demo 的 15sp/行高 25.8sp（只在秘境生效，普通模式仍 17/28）；\n  用户气泡最大宽度从写死的 300dp 改成行宽的 80%（demo .u-bub max-width:80%），单行气泡最低高度\n  由 26dp 收到 22dp（原来加上下 padding 是 46dp，比 demo 的 42dp 高 4dp）。\n· 顶栏「我的预设」胶囊：径向渐变那层以前没裁成胶囊，看着是块发光的歪椭圆——现在按 demo 的\n  border-radius:999px 裁切，动画的按压反馈仍在。\n· 抽屉底部图标大小不齐：这批 vector 的实际笔画占比差很多（实测 29/21/27/24/25px @ xhdpi），\n  按各自 glyph 光学归一到 26px（盒子仍是 16dp，不改变行排版）。\n· 没有自定义头像时的星云光球改成一个圆形底色 + 名字首字（真机上那团柔光看着像渲染坏了的球）；\n  顶栏、抽屉、消息头像、空间设置、角色选择页都传了名字。\n· 消息外边距按 demo：用户消息 13/18dp、助手消息 0/16dp（原版统一 12dp）。\n· 助手动作条按 demo .acts：图标 13dp + 28dp 点击盒 + 2dp 间隙（原版是 20dp 图标、20dp 间隙），\n  只在秘境生效。\n【验证】371 个单元测试全通过；JVM 真实 Compose 截图与 demov_main/demov_drawer 并排核对；\n  签名校验通过；GitHub 服务端 digest 校验一致。",
   "force": false
 }
