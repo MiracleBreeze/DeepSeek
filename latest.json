@@ -1,9 +1,9 @@
 {
-  "versionCode": 11018,
-  "versionName": "1.9.28",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.9.28/deepseek-1.9.28.apk",
-  "sha256": "8a38f24ca2c2398510eb18fb319d5f86c106c4868197dde10b46a21e1faf6169",
+  "versionCode": 11019,
+  "versionName": "1.9.29",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.9.29/deepseek-1.9.29.apk",
+  "sha256": "c3fd2d0fd53e938f12b0d52f66802a35ca7abeb56e4ac774ae1ed58f018e439f",
   "size": 13096869,
-  "notes": "1.9.28：【按真机截图逐项修细节】\n· 气泡与文本占比：秘境正文基准从原版 17sp 降到 demo 的 15sp/行高 25.8sp（只在秘境生效，普通模式仍 17/28）；\n  用户气泡最大宽度从写死的 300dp 改成行宽的 80%（demo .u-bub max-width:80%），单行气泡最低高度\n  由 26dp 收到 22dp（原来加上下 padding 是 46dp，比 demo 的 42dp 高 4dp）。\n· 顶栏「我的预设」胶囊：径向渐变那层以前没裁成胶囊，看着是块发光的歪椭圆——现在按 demo 的\n  border-radius:999px 裁切，动画的按压反馈仍在。\n· 抽屉底部图标大小不齐：这批 vector 的实际笔画占比差很多（实测 29/21/27/24/25px @ xhdpi），\n  按各自 glyph 光学归一到 26px（盒子仍是 16dp，不改变行排版）。\n· 没有自定义头像时的星云光球改成一个圆形底色 + 名字首字（真机上那团柔光看着像渲染坏了的球）；\n  顶栏、抽屉、消息头像、空间设置、角色选择页都传了名字。\n· 消息外边距按 demo：用户消息 13/18dp、助手消息 0/16dp（原版统一 12dp）。\n· 助手动作条按 demo .acts：图标 13dp + 28dp 点击盒 + 2dp 间隙（原版是 20dp 图标、20dp 间隙），\n  只在秘境生效。\n【验证】371 个单元测试全通过；JVM 真实 Compose 截图与 demov_main/demov_drawer 并排核对；\n  签名校验通过；GitHub 服务端 digest 校验一致。",
+  "notes": "1.9.29：【修真机截图继续暴露的 5 处渲染细节】\n1) 上方导航栏下方、下方输入框上方各有一条贯穿全宽的整齐分割线：\n   来自背景暗角（.vig）。demo 的 radial-gradient(120% 78% at 50% 44%) 里 120%/78% 是椭圆的两个**半径**\n   （x=1.2×宽、y=0.78×高），旧代码把 120% 当成直径（r=0.6w）并只铺了一块 2r×4r 的小矩形——\n   矩形边界外没有暗角，就在 67dp 和 675dp 处留下直角接缝。现在按 CSS 半径、整屏铺满。\n2) 顶栏「我的预设」胶囊不像椭圆：.role-pill 的 radial-gradient(150% 200%) 同样是半径，\n   旧代码用 0.75w 半径 + drawOval，两端渐变为 0→只有中间亮，看着像是发光的歪块。现在按 1.5w×2h 半径画。\n3) 头像外发光像描边而不是发光：hero 的 .halo 应为「135° 三色渐变 + 径向 alpha 蒙版」的柔光环，\n   旧实现是一段 0.86→0.85 的实心描边。已改为 --grad + mask(0.50/0.63/0.75/0.88/1.0 五档) + opacity .34+.55*live；\n   外圈 .glow 也改回 inset-16%（121.4dp）+ CSS 的 blur(16px) + opacity .30+.22*live。\n4) 玻璃过于实心：API 31/32 没有 backdrop-filter（Compose 1.12.1 没有 Modifier.backdropBlur，\n   那是 1.14.0-alpha03 才加的；Haze 1.7.2 在 API 31 上会每帧重录全屏图层导致闪屏）。\n   所以仍用解析式重画背景光场，但把增益层从 0.14 提到 0.55，并按 demo 做 saturate(180%)+brightness(1.08)。\n   卡片从「灰黑实心块」变回能透出背后紫光的半透明玻璃。\n5) 顺带：暗角变正确后背景亮度也回到 demo 附近（全图均亮 34.4 vs demo 29.3，原为偏暗）。\n【验证】371 单元测试全通过；parity/state/input 截图重新生成，用图逐项比对（无接缝、胶囊为胶囊形、\n  光晕变柔光、卡片透出紫光）；apksigner 校验通过；GitHub 服务端 digest 回读一致。",
   "force": false
 }
