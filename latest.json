@@ -1,9 +1,9 @@
 {
-  "versionCode": 11020,
-  "versionName": "1.9.30",
-  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.9.30/deepseek-1.9.30.apk",
-  "sha256": "708506ec0bed572314c3393cf114eca1e51f38d82247aa81c3a372366c9d32c8",
-  "size": 13096869,
-  "notes": "1.9.30：【玻璃：从「叠一层提亮」改成按 backdrop-filter 的语义重画背后的那一层】\n上一版把提亮层 alpha 从 0.14 提到 0.55，用户反馈「质感依旧不对」。\n问题不在亮度，在做法：在已有背景上再叠一层提亮副本 = 同一份光加了两次，看着像蒙了一层灰。\n这一版改成「替换」：卡片内部先铺背景底色把底下的原场盖掉，再把光场按 demo 的\nsaturate(180%) brightness(1.08) 重画一遍，并补回同位置的 scrim + 暗角（坐标按卡片在窗口里的偏移对齐），\n最后叠 `.cbar` 的三段渐变与高光/描边/阴影。这样卡片里的光斑与卡片外的背景严格接得上，\n且严格等于 backdrop-filter 的效果。\n【查证】Compose 1.12.1 没有 Modifier.backdropBlur / graphicsLayer.backdropRenderEffect\n（那是 1.14.0-alpha03 才加的，本地 Gradle 缓存也只有 1.7.5/1.11.4/1.12.1 三个版本）；\nAndroid 12+ 的 RenderNode + RenderEffect 方案我评估过：背景是我们自己按公式画的渐变，\n对平滑渐变做 26px 高斯约等于「半径 ×1.06、峰值 ×0.94」，已用这个等价变换近似；\nHaze 1.7.2 在 API 31 每帧重录全屏图层会闪屏（1.9.21 事故），不能用。\n模糊半径 26dp 的等价变换、saturate 的色矩阵等价式（c' = lum + (c-lum)*1.8）、brightness 1.08 均已核对。\n【验证】371 单元测试全通过；parity 截图重新生成并与 demo 对比（卡片内亮度 41,30,45 / 35,26,36，\ndemo 为 29,22,26 / 40,33,39，同一量级）；apksigner 校验通过；GitHub 服务端 digest 回读一致。",
+  "versionCode": 11021,
+  "versionName": "1.9.31",
+  "apkUrl": "https://github.com/MiracleBreeze/DeepSeek/releases/download/v1.9.31/deepseek-1.9.31.apk",
+  "sha256": "9ecd01350624a3d226950b042a5e4077d2a4cbf973bf6d65a97a8424fdd68d95",
+  "size": 13990102,
+  "notes": "1.9.31：【输入卡改成「直接取所在位置的背景色」+ 顶边高光收敛 + Compose 1.13.1】\n1) 输入卡不再画自己的底色（用户：卡片不该有背景色，应该直接等于所在位置的背景色，但别把 UI 元素透进来）：\n   · 删掉 `.cbar` 的三段渐变填充与底部内暗；卡内重画背景光场时改铺同位置、同相位的背景\n     （新增 AuroraPhase 通过 CompositionLocal 由 ChatScreen 提供：3 团呼吸、3 团漂移、色相过渡与背景本体共用同一份），\n     先铺不透明底再画光场与 scrim/暗角，保证下层 UI（消息、chips）不透进来。\n   · 之前卡内重画用的是固定中值相位（breath=1、drift=0.5），和会动的背景差半拍，看着就是一块色调不同的孤岛。\n2) 顶边高光收敛：去掉满宽 1dp 的 .18 白线，受光线峰值从 .48 降到 .16（.38→.10），\n   峰值亮度 128 → 72（去掉填充后 .48 单独浮在背景上像一圈「框」，真机反馈「高光怎么这么怪」）。\n3) Compose 升到 1.13.1（BOM 2026.12.00，Material3 1.5.0）；compileSdk 加 compileSdkMinor=1 并装了\n   platforms;android-37.1；AGP 9.1.1、Kotlin 2.4.21 满足要求。ue测试 371 全绿。\n   （最新稳定 BOM 2026.12.00 里还没有 backdropBlur——它在 1.14.0-alpha03，未采用）\n【验证】371 单元测试全部通过；apksigner 校验通过；GitHub 服务端 digest 回读一致。\n  parity 截图：输入卡内部 (18,16,16) 与卡外背景 (16,13,15) 基本一致，已不再是独立色块。",
   "force": false
 }
